@@ -1,0 +1,19 @@
+docs/social-media-plan.zh-CN.md
+  s_f47cf0e8729e9e::t_c4d257d3c31031 1-256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "803d0cfd533e877c5f1239b62c3a2f12bb71da62",
+  "prompts": {},
+  "sessions": {
+    "s_f47cf0e8729e9e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0e769-ad6b-7ab1-a13c-3b94e9ae02be",
+        "model": "unknown"
+      },
+      "human_author": "yipeng-git <63670789+yipeng-git@users.noreply.github.com>"
+    }
+  }
+}
