@@ -1,0 +1,19 @@
+docs/universal-clipboard-research.md
+  s_587d942c0a576b::t_9b38536af66b14 1-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "c2017ed674fab659b1e0254414b4a0e486e97f5f",
+  "prompts": {},
+  "sessions": {
+    "s_587d942c0a576b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0e722-e4b1-7290-9ae1-85cdf3de5705",
+        "model": "unknown"
+      },
+      "human_author": "yipeng-git <63670789+yipeng-git@users.noreply.github.com>"
+    }
+  }
+}
