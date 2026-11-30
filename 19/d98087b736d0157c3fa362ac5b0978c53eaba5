@@ -1,0 +1,26 @@
+Sources/PasteIt/App/AppDelegate.swift
+  s_68b87cae73f746::t_06d1a1fab0360d 9-11
+Sources/PasteItCore/ModuleResourceBundle.swift
+  s_68b87cae73f746::t_5caec0aa7a661f 34-37
+  s_68b87cae73f746::t_5f280d6d957b13 1-33,38-74
+Tests/PasteItTests/ModuleResourceBundleTests.swift
+  s_68b87cae73f746::t_f98902a02e00dd 1-84
+docs/mac-packaging.md
+  s_68b87cae73f746::t_25fc5b65d18411 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.5",
+  "base_commit_sha": "19d98087b736d0157c3fa362ac5b0978c53eaba5",
+  "prompts": {},
+  "sessions": {
+    "s_68b87cae73f746": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b23e9a6b-9e2e-4396-a97a-2b658ef0e8b0",
+        "model": "headless"
+      },
+      "human_author": "yipeng-git <63670789+yipeng-git@users.noreply.github.com>"
+    }
+  }
+}
