@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 import PasteItCore
 
@@ -120,6 +121,7 @@ struct TimelineView: View {
                     clips: clips, version: appState.visibleClipsVersion,
                     selectedIDs: selectedIDs, query: appState.searchHighlight,
                     scrollRequest: appState.scrollToStartRequest,
+                    keyboardSelectionScrollRequests: appState.keyboardSelectionScrollRequests,
                     historyRevision: historyStore.revision, tab: appState.selectedTab
                 ) { item in
                     card(item, quickIndex: quickIndexes[item.id], isSelected: selectedIDs.contains(item.id))
@@ -740,6 +742,7 @@ private struct TimelineCardStrip<Card: View>: View, Equatable {
     let selectedIDs: Set<UUID>
     let query: String
     let scrollRequest: Int
+    let keyboardSelectionScrollRequests: PassthroughSubject<UUID, Never>
     let historyRevision: UInt64
     let tab: TimelineTab
     @ViewBuilder let card: (ClipItem) -> Card
@@ -751,14 +754,19 @@ private struct TimelineCardStrip<Card: View>: View, Equatable {
     }
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(spacing: 14) {
-                ForEach(clips) { item in card(item) }
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 14) {
+                    ForEach(clips) { item in card(item).id(item.id) }
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 18)
+                .padding(.top, 8)
+                .background(TimelineScrollReset(request: scrollRequest))
             }
-            .padding(.horizontal, 18)
-            .padding(.bottom, 18)
-            .padding(.top, 8)
-            .background(TimelineScrollReset(request: scrollRequest))
+            .onReceive(keyboardSelectionScrollRequests) { id in
+                proxy.scrollTo(id)
+            }
         }
     }
 }

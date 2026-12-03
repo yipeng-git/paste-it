@@ -35,6 +35,10 @@ enum TimelineTab: Equatable, Hashable, Identifiable, Sendable {
     }
 }
 
+enum TimelineSelectionDirection {
+    case previous, next
+}
+
 @MainActor
 final class AppState: ObservableObject {
     /// Live search draft. Not `@Published`: keystrokes must not rebuild the card strip.
@@ -74,6 +78,7 @@ final class AppState: ObservableObject {
     @Published var searchBlurRequest: Int = 0
     /// Bumped when the timeline should scroll back to the first card (panel show / promote).
     @Published var scrollToStartRequest: Int = 0
+    let keyboardSelectionScrollRequests = PassthroughSubject<UUID, Never>()
     /// When set, the timeline shows the space-bar quick preview for this item.
     @Published var previewClip: ClipItem?
     /// Bumped to ask the open preview bubble to enter text-editing mode.
@@ -349,6 +354,20 @@ final class AppState: ObservableObject {
     func selectOnly(_ id: UUID) {
         if selectedClipID != id { selectedClipID = id }
         if selectedClipIDs != [id] { selectedClipIDs = [id] }
+    }
+
+    func moveTimelineSelection(_ direction: TimelineSelectionDirection) {
+        let targetIndex: Int
+        if let index = visibleClips.firstIndex(where: { $0.id == selectedClipID }) {
+            targetIndex = direction == .previous ? index - 1 : index + 1
+        } else {
+            targetIndex = visibleClips.startIndex
+        }
+        guard visibleClips.indices.contains(targetIndex) else { return }
+
+        let id = visibleClips[targetIndex].id
+        selectOnly(id)
+        keyboardSelectionScrollRequests.send(id)
     }
 
     func selectClipsForRecovery(_ ids: [UUID]) {
