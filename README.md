@@ -40,6 +40,7 @@ Image OCR runs in the background and automatically detects the language using ma
 | Shortcut | Action |
 |----------|--------|
 | **⇧⌘V** | Open / close timeline |
+| **← / →** | Select the previous / next clip outside text fields |
 | **⌘1…9** | Primary action on that card |
 | **Return** | Primary action on selection |
 | **⇧Return** | Paste as plain text |

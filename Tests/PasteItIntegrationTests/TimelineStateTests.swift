@@ -62,6 +62,62 @@ struct TimelineStateTests {
         token.cancel()
     }
 
+    @Test func keyboardSelectionMovesInDisplayOrderAndStopsAtTheEnds() throws {
+        let (store, state) = fixture(count: 12)
+        defer { store.destroyEphemeralFiles() }
+        let ids = state.visibleClips.map(\.id)
+        try #require(ids.count == 12)
+        var scrollTargets: [UUID] = []
+        let token = state.keyboardSelectionScrollRequests.sink { scrollTargets.append($0) }
+        defer { token.cancel() }
+
+        state.selectFirst()
+        state.moveTimelineSelection(.previous)
+        #expect(state.selectedClipID == ids.first)
+        #expect(scrollTargets.isEmpty)
+
+        state.toggleMultiSelect(ids[1])
+        state.moveTimelineSelection(.next)
+        #expect(state.orderedSelectedClips.map(\.id) == [ids[2]])
+
+        for _ in ids.dropFirst(3) {
+            state.moveTimelineSelection(.next)
+        }
+        state.moveTimelineSelection(.next)
+        #expect(state.selectedClipID == ids.last)
+        #expect(scrollTargets == Array(ids.dropFirst(2)))
+
+        state.moveTimelineSelection(.previous)
+        #expect(state.selectedClipID == ids[10])
+        #expect(scrollTargets.last == ids[10])
+    }
+
+    @Test func keyboardSelectionUsesTheFilteredBoardAndHandlesNoResults() async throws {
+        let (store, state) = fixture(count: 12)
+        defer { store.destroyEphemeralFiles() }
+        let board = store.pinnedPinboard
+        for text in ["Synthetic 11", "Synthetic 10", "Synthetic 2"] {
+            let clip = try #require(store.clips.first { $0.plainText == text })
+            store.pin(clip, to: board)
+        }
+        await settleNotifications()
+
+        state.selectedTab = .pinned
+        state.setQueryFromExternal("Synthetic 1")
+        await state.awaitSearchResults()
+        let ids = state.visibleClips.map(\.id)
+        try #require(ids.count == 2)
+
+        state.selectFirst()
+        state.moveTimelineSelection(.next)
+        #expect(state.selectedClipID == ids.last)
+
+        state.setQueryFromExternal("no match")
+        await state.awaitSearchResults()
+        state.moveTimelineSelection(.next)
+        #expect(state.selectedClipID == nil)
+    }
+
     @Test func contentEditsRefreshSearchAndCardSummary() async throws {
         let (store, state) = fixture(count: 2)
         defer { store.destroyEphemeralFiles() }

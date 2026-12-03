@@ -1,4 +1,5 @@
 import AppKit
+import Carbon
 import QuartzCore
 import SwiftUI
 
@@ -276,6 +277,9 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.contentViewController = hostingController
+        panel.onMoveSelection = { [weak appState] direction in
+            appState?.moveTimelineSelection(direction)
+        }
         panel.delegate = self
         panel.isMovableByWindowBackground = false
         panel.backgroundColor = .clear
@@ -412,6 +416,27 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
 }
 
 private final class FloatingTimelinePanel: NSPanel {
+    var onMoveSelection: ((TimelineSelectionDirection) -> Void)?
+
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, isKeyWindow, attachedSheet == nil,
+           !(firstResponder is NSText),
+           event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty,
+           let onMoveSelection {
+            switch Int(event.keyCode) {
+            case kVK_LeftArrow:
+                onMoveSelection(.previous)
+                return
+            case kVK_RightArrow:
+                onMoveSelection(.next)
+                return
+            default:
+                break
+            }
+        }
+        super.sendEvent(event)
+    }
 }
