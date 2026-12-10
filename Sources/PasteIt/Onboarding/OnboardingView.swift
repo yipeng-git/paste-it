@@ -7,6 +7,7 @@ final class OnboardingAnalyticsHandle {
     private(set) var lastStep: String = OnboardingPageID.capture.analyticsName
     private(set) var didComplete = false
     private var didStart = false
+    private var lastReportedStep: String?
 
     init(source: String) {
         self.source = source
@@ -20,6 +21,8 @@ final class OnboardingAnalyticsHandle {
 
     func markStep(_ step: String) {
         lastStep = step
+        guard lastReportedStep != step else { return }
+        lastReportedStep = step
         Analytics.onboardingStepViewed(step: step)
     }
 
@@ -190,7 +193,6 @@ struct OnboardingView: View {
     }
 
     private func finish(outcome: String) {
-        analytics.markStep(currentPage.analyticsName)
         analytics.markFinished(outcome: outcome)
         stampCompletion()
         onFinished()

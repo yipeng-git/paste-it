@@ -235,12 +235,25 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
         _ updater: SPUUpdater,
         didAbortWithError error: Error
     ) {
-        Analytics.updateInteraction(
-            action: "fail",
-            source: cycleSource,
-            fromVersion: currentVersion(),
-            result: "aborted"
-        )
+        let nsError = error as NSError
+        switch SparkleUpdateAbortDisposition.classify(domain: nsError.domain, code: nsError.code) {
+        case .ignore:
+            return
+        case .dismiss(let result):
+            Analytics.updateInteraction(
+                action: "dismiss",
+                source: cycleSource,
+                fromVersion: currentVersion(),
+                result: result
+            )
+        case .fail(let result):
+            Analytics.updateInteraction(
+                action: "fail",
+                source: cycleSource,
+                fromVersion: currentVersion(),
+                result: result
+            )
+        }
     }
 
     // MARK: - Private

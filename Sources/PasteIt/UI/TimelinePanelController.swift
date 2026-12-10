@@ -177,11 +177,21 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     }
 
     private var preserveContextForHide = false
+    private var shouldEndAnalyticsSessionOnHide = true
 
-    func hide(preserveContext: Bool = false, completion: (@Sendable () -> Void)? = nil) {
+    func hide(
+        preserveContext: Bool = false,
+        endAnalyticsSession: Bool = true,
+        completion: (@Sendable () -> Void)? = nil
+    ) {
         appState.removalFeedback.dismiss()
         removalToastController.hide(animated: false)
-        if panelAnimation != .hiding { preserveContextForHide = preserveContext }
+        if panelAnimation != .hiding {
+            preserveContextForHide = preserveContext
+            shouldEndAnalyticsSessionOnHide = endAnalyticsSession
+        } else if !endAnalyticsSession {
+            shouldEndAnalyticsSessionOnHide = false
+        }
         isPreparingShow = false
         if let completion {
             pendingHideCompletions.append(completion)
@@ -243,7 +253,11 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
                 panel.orderOut(nil)
                 panel.alphaValue = 1
                 self.panelAnimation = .none
-                Analytics.endPanelSession()
+                let endAnalytics = self.shouldEndAnalyticsSessionOnHide
+                self.shouldEndAnalyticsSessionOnHide = true
+                if endAnalytics {
+                    Analytics.endPanelSession()
+                }
                 if !self.preserveContextForHide { self.appState.prepareForNextPanelShow() }
                 self.flushHideCompletions()
             }

@@ -17,7 +17,9 @@ enum AnalyticsCatalog {
         ("platform", "\"macos\""),
         ("os / $os", "\"macOS\""),
         ("os_version / $os_version", "OS version (custom field is full; $os_version is major)"),
-        ("first_open_utc", "First analytics-enabled open time (ISO8601)")
+        ("first_open_utc", "First analytics-enabled open time (ISO8601)"),
+        ("preferred_language", "First macOS preferred language (e.g. zh-Hans-CN, en-US)"),
+        ("system_locale", "macOS current locale identifier (e.g. zh_CN, en_US)")
     ]
 
     static let lifecycleEvents: [Event] = [

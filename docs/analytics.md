@@ -59,22 +59,23 @@ The PostHog SDK may also attach its own library/device fields (including `$local
 - `action`: `check` · `found` · `download` · `shown` · `install` · `dismiss` · `not_found` · `fail`.
 - `shown` records presentation of Sparkle's update prompt. Its `result` is `ready_to_install` when the update is prepared, or `update_available` when downloading or preparation is still needed.
 - Automatic reminders use `source: auto`, including when a completed background download opens the install-and-relaunch prompt. Menu and Settings checks retain their respective sources.
-- Only version numbers and the fixed action, source, and result values are sent; update payloads and release-note contents are not collected. Existing download, choice, installation, and error events are unchanged.
+- Sparkle's `SUNoUpdateError` is not reported as `fail` (already reported via `not_found` / `no_update`). User-canceled or deferred authorization maps to `dismiss` (`install_cancelled` or `authorize_later`), and real abort failures use fixed low-cardinality `result` values: `appcast_failed`, `running_from_dmg`, `download_failed`, `validation_failed`, `install_failed`, `config_error`, `network_failed`, or `aborted`.
+- Only version numbers and the fixed action, source, and result values are sent; update payloads and release-note contents are not collected. Existing download, choice, and installation events are unchanged.
 
 ### Buckets (fixed cardinality)
 
 - `history_count_bucket`: `0` · `1-10` · `11-50` · `51-200` · `200+`
 - `duration_ms_bucket`: `<1s` · `1-3s` · `3-10s` · `10-30s` · `30-60s` · `60s+`
-- `age_bucket`: `<1m` · `<1h` · `<1d` · `<1w` · `older`
+- `age_bucket`: `<1m` · `<1h` · `<1d` · `<1w` · `older` · `multi`
 - `collected_count_bucket` (Paste Stack): `0` · `1-3` · `4-10` · `11+`
 
 ### `clip_type` values
 
-`text` · `richText` · `html` · `image` · `file` · `url` · `mixed`
+`text` · `richText` · `html` · `image` · `file` · `url` · `mixed` · `multi`
 
 ### `clip_staged.trigger` values
 
-`double_click` · `hotkey_1_9` · `return` · `shift_return` · `cmd_c` · `context_menu`
+`double_click` · `card_hover` · `hotkey_1_9` · `return` · `shift_return` · `cmd_c` · `context_menu`
 
 ### `paste_stack_session` notes
 

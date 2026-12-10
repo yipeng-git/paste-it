@@ -59,6 +59,7 @@ enum Analytics {
         guard didSetup else { return }
         if enabled {
             PostHogSDK.shared.optIn()
+            trackInstallIfNeeded()
             capture("app_open")
         } else {
             PostHogSDK.shared.optOut()

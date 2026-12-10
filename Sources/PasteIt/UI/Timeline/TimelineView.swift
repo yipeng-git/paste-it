@@ -537,7 +537,14 @@ struct TimelineView: View {
         let mode = resolvedMode(mode)
         let target = NSWorkspace.shared.frontmostApplication
         Task { @MainActor in
-            defer { isWorking = false }
+            var deferredPanelSession = false
+            var didRecoverPanel = false
+            defer {
+                if deferredPanelSession && !didRecoverPanel {
+                    Analytics.endPanelSession()
+                }
+                isWorking = false
+            }
             // Prepare/write the first clip while recovery feedback is still visible.
             guard let first = ordered.first,
                   await pasteController.copyToPasteboardAsync(first, mode: mode) else {
@@ -547,7 +554,8 @@ struct TimelineView: View {
             let stack = appState.pasteStackController
             stack?.suspendPasteIntercept()
             defer { stack?.resumePasteIntercept() }
-            await dismissTimelinePanel()
+            deferredPanelSession = true
+            await dismissTimelinePanel(endAnalyticsSession: false)
             try? await Task.sleep(nanoseconds: 100_000_000)
             for (index, item) in ordered.enumerated() {
                 guard SystemPasteSynthesizer.isAccessibilityTrusted,
@@ -555,11 +563,13 @@ struct TimelineView: View {
                       target.processIdentifier != ProcessInfo.processInfo.processIdentifier,
                       NSWorkspace.shared.frontmostApplication?.processIdentifier == target.processIdentifier else {
                     actionIssue = L10n.tr("action.focusChanged", default: "Paste stopped because the destination or permission changed. Focus your destination and try the remaining clips again.")
+                    didRecoverPanel = true
                     recoverSelection(Array(ordered.dropFirst(index)))
                     return
                 }
                 if index > 0, !(await pasteController.copyToPasteboardAsync(item, mode: mode)) {
                     reportFailure { pasteSelectionSequentially(mode: mode, trigger: trigger) }
+                    didRecoverPanel = true
                     recoverSelection(Array(ordered.dropFirst(index)))
                     return
                 }
@@ -596,10 +606,10 @@ struct TimelineView: View {
     }
 
     /// Starts the panel slide-out immediately and returns after it has orderOut.
-    private func dismissTimelinePanel() async {
+    private func dismissTimelinePanel(endAnalyticsSession: Bool = true) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             if let panelController = appState.panelController {
-                panelController.hide(preserveContext: true) {
+                panelController.hide(preserveContext: true, endAnalyticsSession: endAnalyticsSession) {
                     continuation.resume()
                 }
             } else {
