@@ -506,6 +506,198 @@ BATCH_CJK.update({
     "settings.group.help": {
         "zh-Hant": "輔助說明",
         "ko": "도움말"
+    },
+    "settings.featureGuide": {
+        "zh-Hant": "功能指南…",
+        "ko": "기능 가이드…"
+    },
+    "onboarding.skip": {
+        "zh-Hant": "略過",
+        "ko": "건너뛰기"
+    },
+    "onboarding.back": {
+        "zh-Hant": "返回",
+        "ko": "뒤로"
+    },
+    "onboarding.interactive.sampleClip": {
+        "zh-Hant": "Paste It 會將你複製的內容保存在本機，隨時隨地取用。",
+        "ko": "Paste It은 복사한 내용을 로컬에 저장해 필요할 때 바로 꺼내 쓸 수 있습니다."
+    },
+    "onboarding.v2.copy.title": {
+        "zh-Hant": "複製這段範例內容來儲存",
+        "ko": "이 예시 문구를 복사해 저장해 보세요"
+    },
+    "onboarding.v2.copy.subtitle": {
+        "zh-Hant": "現在按下 ⌘C —— 看鍵帽亮起，選單列中的 ⌘C 也會同步閃爍。",
+        "ko": "지금 ⌘C를 눌러 보세요. 키캡이 켜지고 메뉴 막대의 ⌘C도 함께 깜박입니다."
+    },
+    "onboarding.v2.copy.badge": {
+        "zh-Hant": "範例片段",
+        "ko": "예시 클립"
+    },
+    "onboarding.v2.copy.captured": {
+        "zh-Hant": "已儲存！",
+        "ko": "저장됨!"
+    },
+    "onboarding.v2.copy.button": {
+        "zh-Hant": "複製範例",
+        "ko": "예시 복사"
+    },
+    "onboarding.v2.or": {
+        "zh-Hant": "或",
+        "ko": "또는"
+    },
+    "onboarding.v2.step.copy": {
+        "zh-Hant": "複製內容",
+        "ko": "복사하기"
+    },
+    "onboarding.v2.step.open": {
+        "zh-Hant": "叫出面板",
+        "ko": "패널 열기"
+    },
+    "onboarding.v2.step.paste": {
+        "zh-Hant": "一鍵貼上",
+        "ko": "붙여넣기"
+    },
+    "onboarding.v2.input.label": {
+        "zh-Hant": "練習輸入框",
+        "ko": "연습용 입력창"
+    },
+    "onboarding.v2.focus.title": {
+        "zh-Hant": "先點擊下方輸入框放好游標",
+        "ko": "먼저 아래 입력창을 클릭해 커서를 놓으세요"
+    },
+    "onboarding.v2.focus.subtitle": {
+        "zh-Hant": "就像平時在備忘錄或聊天室貼上一樣：先點一下文字要貼進去的位置。",
+        "ko": "메모나 메신저에 붙여넣을 때처럼 먼저 텍스트가 들어갈 위치를 클릭합니다."
+    },
+    "onboarding.v2.focus.clickTag": {
+        "zh-Hant": "第 1 步：點此放游標",
+        "ko": "1단계: 여기를 클릭"
+    },
+    "onboarding.v2.focus.cursorReadyTag": {
+        "zh-Hant": "游標閃爍中",
+        "ko": "커서 깜박임"
+    },
+    "onboarding.v2.focus.placeholderTap": {
+        "zh-Hant": "點這裡放好輸入游標…",
+        "ko": "여기를 클릭해 커서를 놓으세요…"
+    },
+    "onboarding.v2.focus.placeholderReady": {
+        "zh-Hant": "待會貼上的內容會直接出現在這裡…",
+        "ko": "붙여넣은 내용이 바로 여기에 표시됩니다…"
+    },
+    "onboarding.v2.focus.inlineBeforeFocus": {
+        "zh-Hant": "點擊上方輸入框放好游標後，按 ⇧⌘V 打開剪貼簿：",
+        "ko": "위 입력창을 클릭해 커서를 놓은 뒤 ⇧⌘V를 누르세요:"
+    },
+    "onboarding.v2.open.title": {
+        "zh-Hant": "現在按 ⇧⌘V 叫出剪貼簿面板",
+        "ko": "이제 ⇧⌘V를 눌러 클립보드 패널을 여세요"
+    },
+    "onboarding.v2.open.subtitle": {
+        "zh-Hant": "游標已在輸入框內閃爍。按住 ⇧ 與 ⌘ 再按 V，叫出底部面板。",
+        "ko": "입력창에서 커서가 깜박이고 있습니다. ⇧와 ⌘를 누른 채 V를 누르세요."
+    },
+    "onboarding.v2.open.inlinePrompt": {
+        "zh-Hant": "現在按住 ⇧ + ⌘，再按 V 打開剪貼簿面板：",
+        "ko": "지금 ⇧ + ⌘를 누른 상태에서 V를 눌러 패널을 여세요:"
+    },
+    "onboarding.v2.open.conflict": {
+        "zh-Hant": "⇧⌘V 可能正被其他 App 佔用。",
+        "ko": "⇧⌘V를 다른 앱이 사용 중일 수 있습니다."
+    },
+    "onboarding.v2.open.fallback": {
+        "zh-Hant": "開啟時間軸",
+        "ko": "타임라인 열기"
+    },
+    "onboarding.v2.pick.title": {
+        "zh-Hant": "把下方卡片貼進上面的輸入框",
+        "ko": "아래 카드를 위 입력창에 붙여넣으세요"
+    },
+    "onboarding.v2.pick.subtitle": {
+        "zh-Hant": "在下方彈出的面板中按 Return 或點兩下卡片，內容就會直接貼入上方輸入框。",
+        "ko": "아래 패널에서 Return을 누르거나 카드를 이중 클릭하면 위 입력창에 바로 들어갑니다."
+    },
+    "onboarding.v2.pick.targetTag": {
+        "zh-Hant": "等待貼入…",
+        "ko": "붙여넣기 대기 중…"
+    },
+    "onboarding.v2.pick.inlinePrompt": {
+        "zh-Hant": "在下方彈出的面板中，按 Return 或點兩下剛才的卡片：",
+        "ko": "아래 패널에서 Return을 누르거나 방금 복사한 카드를 이중 클릭하세요:"
+    },
+    "onboarding.v2.pick.alt": {
+        "zh-Hant": "按 Return、按 ⌘1 或點兩下下方卡片",
+        "ko": "Return, ⌘1을 누르거나 아래 카드를 이중 클릭하세요"
+    },
+    "onboarding.v2.ax.title": {
+        "zh-Hant": "開啟一步直貼權限",
+        "ko": "원스텝 붙여넣기 활성화"
+    },
+    "onboarding.v2.ax.subtitle": {
+        "zh-Hant": "授權輔助使用一次，即可在所有 Mac App 中選卡後直接貼入。",
+        "ko": "손쉬운 사용을 한 번만 허용하면 모든 Mac 앱에 바로 붙여넣을 수 있습니다."
+    },
+    "onboarding.v2.ax.step1": {
+        "zh-Hant": "1. 點擊下方「授權輔助使用…」（若系統跳出提示，請選「打開系統設定」）。",
+        "ko": "1. 아래 ‘손쉬운 사용 허용…’을 클릭하세요(시스템 알림이 뜨면 시스템 설정 열기 선택)."
+    },
+    "onboarding.v2.ax.step2": {
+        "zh-Hant": "2. 在「隱私權與安全性 → 輔助使用」中開啟 Paste It，隨後會自動返回並完成貼上。",
+        "ko": "2. ‘개인정보 보호 및 보안 → 손쉬운 사용’에서 Paste It을 켜면 자동으로 돌아와 붙여넣습니다."
+    },
+    "onboarding.v2.ax.waiting": {
+        "zh-Hant": "等待授權中 —— 同時解鎖 ⌃⌘V 純文字貼上與貼上堆疊",
+        "ko": "권한 대기 중 — ⌃⌘V 서식 없이 붙여넣기와 붙여넣기 스택도 함께 열립니다"
+    },
+    "onboarding.v2.ax.grantButton": {
+        "zh-Hant": "授權輔助使用…",
+        "ko": "손쉬운 사용 허용…"
+    },
+    "onboarding.v2.ax.skipButton": {
+        "zh-Hant": "暫不授權，改用僅複製模式",
+        "ko": "권한 없이 복사 전용으로 계속"
+    },
+    "onboarding.v2.manual.title": {
+        "zh-Hant": "貼到輸入框中",
+        "ko": "입력 상자에 붙여넣기"
+    },
+    "onboarding.v2.manual.subtitle": {
+        "zh-Hant": "已複製到剪貼簿！在下方輸入框按 ⌘V 即可完成。",
+        "ko": "복사되었습니다! 아래 입력 상자에서 ⌘V를 눌러 완료하세요."
+    },
+    "onboarding.v2.manual.placeholder": {
+        "zh-Hant": "點這裡並按 ⌘V 貼上…",
+        "ko": "여기를 클릭하고 ⌘V를 눌러 붙여넣기…"
+    },
+    "onboarding.v2.manual.targetTag": {
+        "zh-Hant": "在此按 ⌘V",
+        "ko": "여기서 ⌘V"
+    },
+    "onboarding.v2.done.pastedTag": {
+        "zh-Hant": "已貼入！",
+        "ko": "붙여넣기 완료!"
+    },
+    "onboarding.v2.done.title": {
+        "zh-Hant": "全部就緒！",
+        "ko": "모두 준비되었습니다!"
+    },
+    "onboarding.v2.done.subtitle": {
+        "zh-Hant": "已掌握複製、⇧⌘V 叫出與貼上全流程。Paste It 會在選單列安靜待命。",
+        "ko": "복사, ⇧⌘V 열기, 붙여넣기까지 완료했습니다. Paste It은 메뉴 막대에서 조용히 대기합니다."
+    },
+    "onboarding.v2.done.modeDirect": {
+        "zh-Hant": "已啟用直接貼上 —— 選卡即可一步貼入目標 App",
+        "ko": "직접 붙여넣기 활성화됨 — 원스텝 붙여넣기 준비 완료"
+    },
+    "onboarding.v2.done.modeCopyOnly": {
+        "zh-Hant": "目前為僅複製模式 —— 隨時可在設定中開啟直接貼上",
+        "ko": "복사 전용 모드 — 설정에서 언제든 직접 붙여넣기를 켤 수 있습니다"
+    },
+    "onboarding.v2.done.startButton": {
+        "zh-Hant": "開始使用 Paste It",
+        "ko": "Paste It 시작하기"
     }
 })
 

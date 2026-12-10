@@ -112,6 +112,14 @@ final class AppRuntime: NSObject {
         configureStatusItem()
         startCmdCVFlashMonitor()
         LaunchAtLoginManager.syncAtStartup(enabled: settings.launchAtLogin)
+        panelController.onboardingWindowController = OnboardingWindowController.shared
+        OnboardingWindowController.shared.configure(
+            appState: appState,
+            pasteController: pasteController,
+            pasteboardMonitor: pasteboardMonitor,
+            panelController: panelController,
+            hotkeyManager: hotkeyManager
+        )
         // Retain Sparkle updater for automatic background checks.
         _ = UpdateChecker.shared
         Analytics.start(enabled: settings.analyticsEnabled)

@@ -14,6 +14,7 @@ final class PasteboardMonitor: NSObject {
     private var lastChangeCount: Int
     private var suppressedChangeCounts = Set<Int>()
     private var isCapturing = false
+    var onClipCaptured: (() -> Void)?
 
     init(
         settings: AppSettings,
@@ -85,6 +86,7 @@ final class PasteboardMonitor: NSObject {
         )
         if let captured {
             historyStore.add(captured)
+            onClipCaptured?()
             if pasteStackController.isCollecting {
                 pasteStackController.append(captured)
             }

@@ -218,6 +218,13 @@ struct SettingsView: View {
                         source: "settings"
                     )
                 }
+                Button(L10n.tr("settings.featureGuide", default: "Feature Guide…")) {
+                    OnboardingWindowController.shared.show(
+                        settings: settings,
+                        flow: .guide,
+                        source: "settings"
+                    )
+                }
                 Button(L10n.tr("settings.whatsNew", default: "What's New…")) {
                     OnboardingWindowController.shared.show(
                         settings: settings,

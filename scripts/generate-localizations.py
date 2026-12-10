@@ -658,6 +658,246 @@ STRINGS.update({
         "en": "Help",
         "zh-Hans": "帮助",
         "ja": "ヘルプ"
+    },
+    "settings.featureGuide": {
+        "en": "Feature Guide…",
+        "zh-Hans": "功能指南…",
+        "ja": "機能ガイド…"
+    },
+    "onboarding.skip": {
+        "en": "Skip",
+        "zh-Hans": "跳过",
+        "ja": "スキップ"
+    },
+    "onboarding.back": {
+        "en": "Back",
+        "zh-Hans": "返回",
+        "ja": "戻る"
+    },
+    "onboarding.interactive.sampleClip": {
+        "en": "Paste It saves your copies locally — ready whenever you need them.",
+        "zh-Hans": "Paste It 会将你复制的内容保存在本地，随时随地取用。",
+        "ja": "Paste It はコピーした内容をローカルに保存し、いつでもすぐに取り出せます。"
+    },
+    "onboarding.v2.copy.title": {
+        "en": "Copy this snippet to save it",
+        "zh-Hans": "复制这段示例内容来保存它",
+        "ja": "このスニペットをコピーして保存しましょう"
+    },
+    "onboarding.v2.copy.subtitle": {
+        "en": "Press ⌘C now — watch the keys light up and ⌘C flash in your menu bar.",
+        "zh-Hans": "现在按下 ⌘C —— 看键帽亮起，菜单栏里的 ⌘C 也会同步闪烁。",
+        "ja": "今すぐ ⌘C を押してみましょう。キーが光り、メニューバーの ⌘C も点滅します。"
+    },
+    "onboarding.v2.copy.badge": {
+        "en": "Sample clip",
+        "zh-Hans": "示例片段",
+        "ja": "サンプル"
+    },
+    "onboarding.v2.copy.captured": {
+        "en": "Saved!",
+        "zh-Hans": "已保存！",
+        "ja": "保存しました！"
+    },
+    "onboarding.v2.copy.button": {
+        "en": "Copy Sample",
+        "zh-Hans": "复制示例",
+        "ja": "サンプルをコピー"
+    },
+    "onboarding.v2.or": {
+        "en": "or",
+        "zh-Hans": "或",
+        "ja": "または"
+    },
+    "onboarding.v2.step.copy": {
+        "en": "Copy",
+        "zh-Hans": "复制内容",
+        "ja": "コピー"
+    },
+    "onboarding.v2.step.open": {
+        "en": "Open Panel",
+        "zh-Hans": "呼出面板",
+        "ja": "パネルを開く"
+    },
+    "onboarding.v2.step.paste": {
+        "en": "Paste",
+        "zh-Hans": "一键粘贴",
+        "ja": "ペースト"
+    },
+    "onboarding.v2.input.label": {
+        "en": "Practice Input",
+        "zh-Hans": "练习输入框",
+        "ja": "練習用入力欄"
+    },
+    "onboarding.v2.focus.title": {
+        "en": "Click the input box below to place your cursor",
+        "zh-Hans": "先点击下方输入框放好光标",
+        "ja": "まず下の入力欄をクリックしてカーソルを置きます"
+    },
+    "onboarding.v2.focus.subtitle": {
+        "en": "Just like pasting in Notes or Messages: click where you want the text to go first.",
+        "zh-Hans": "就像平时在备忘录或聊天框粘贴一样：先点一下文字要贴进去的位置。",
+        "ja": "メモやチャットに貼り付けるときと同じように、まず貼り付け先をクリックします。"
+    },
+    "onboarding.v2.focus.clickTag": {
+        "en": "Step 1: Click input",
+        "zh-Hans": "第 1 步：点此放光标",
+        "ja": "手順1：ここをクリック"
+    },
+    "onboarding.v2.focus.cursorReadyTag": {
+        "en": "Cursor active",
+        "zh-Hans": "光标闪烁中",
+        "ja": "カーソル準備完了"
+    },
+    "onboarding.v2.focus.placeholderTap": {
+        "en": "Click here to place your cursor…",
+        "zh-Hans": "点击这里放好输入光标…",
+        "ja": "ここをクリックしてカーソルを置く…"
+    },
+    "onboarding.v2.focus.placeholderReady": {
+        "en": "Pasted text will appear right here…",
+        "zh-Hans": "待会儿粘贴的内容会直接出现在这里…",
+        "ja": "ペーストした内容がここに表示されます…"
+    },
+    "onboarding.v2.focus.inlineBeforeFocus": {
+        "en": "After clicking the input box above, press ⇧⌘V:",
+        "zh-Hans": "点击上方输入框放好光标后，按 ⇧⌘V 打开剪贴板：",
+        "ja": "上の入力欄をクリックしたら、⇧⌘V を押します："
+    },
+    "onboarding.v2.open.title": {
+        "en": "Now open your clipboard timeline",
+        "zh-Hans": "现在按 ⇧⌘V 呼出剪贴板面板",
+        "ja": "次に ⇧⌘V でクリップボードを開きましょう"
+    },
+    "onboarding.v2.open.subtitle": {
+        "en": "Your cursor is blinking inside the input box. Press ⇧⌘V to pop up Paste It.",
+        "zh-Hans": "光标已在输入框内闪烁。按住 ⇧ 和 ⌘ 再按 V，呼出底部剪贴板面板。",
+        "ja": "入力欄でカーソルが点滅しています。⇧ と ⌘ を押したまま V を押します。"
+    },
+    "onboarding.v2.open.inlinePrompt": {
+        "en": "Now hold ⇧ + ⌘ and press V to open Paste It:",
+        "zh-Hans": "现在按住 ⇧ + ⌘，再按 V 打开剪贴板面板：",
+        "ja": "今すぐ ⇧ + ⌘ を押したまま V を押してパネルを開きます："
+    },
+    "onboarding.v2.open.conflict": {
+        "en": "⇧⌘V may be used by another app.",
+        "zh-Hans": "⇧⌘V 可能被其他应用占用了。",
+        "ja": "⇧⌘V は他のアプリで使用されている可能性があります。"
+    },
+    "onboarding.v2.open.fallback": {
+        "en": "Open Timeline",
+        "zh-Hans": "打开时间线",
+        "ja": "タイムラインを開く"
+    },
+    "onboarding.v2.pick.title": {
+        "en": "Paste the clip into the input box",
+        "zh-Hans": "把下方卡片粘贴进上面的输入框",
+        "ja": "下のカードを上の入力欄にペーストしましょう"
+    },
+    "onboarding.v2.pick.subtitle": {
+        "en": "Double-click the sample card below or press Return to paste it straight into the box.",
+        "zh-Hans": "在下方弹出的面板中按 Return 或双击卡片，内容就会直接贴进上方输入框。",
+        "ja": "下のパネルで Return を押すかカードをダブルクリックすると、上の入力欄に入ります。"
+    },
+    "onboarding.v2.pick.targetTag": {
+        "en": "Waiting for paste…",
+        "zh-Hans": "等待贴入…",
+        "ja": "ペースト待機中…"
+    },
+    "onboarding.v2.pick.inlinePrompt": {
+        "en": "In the timeline below, press Return or double-click the card:",
+        "zh-Hans": "在下方弹出的面板中，按 Return 或双击刚才的卡片：",
+        "ja": "下のタイムラインで Return を押すかカードをダブルクリック："
+    },
+    "onboarding.v2.pick.alt": {
+        "en": "Press Return, press ⌘1, or double-click the card below",
+        "zh-Hans": "按 Return、按 ⌘1 或双击下方卡片",
+        "ja": "Return・⌘1 を押すか、下のカードをダブルクリック"
+    },
+    "onboarding.v2.ax.title": {
+        "en": "Enable one-step paste",
+        "zh-Hans": "开启一步直贴权限",
+        "ja": "ワンステップペーストを有効にする"
+    },
+    "onboarding.v2.ax.subtitle": {
+        "en": "Allow Accessibility once so Paste It can paste directly into any Mac app.",
+        "zh-Hans": "授权辅助功能一次，即可在所有 Mac 应用中选卡后直接贴入。",
+        "ja": "アクセシビリティを許可すると、どの Mac アプリにも直接ペーストできます。"
+    },
+    "onboarding.v2.ax.step1": {
+        "en": "1. Click “Grant Accessibility…” below (if macOS asks, choose Open System Settings).",
+        "zh-Hans": "1. 点击下方「授权辅助功能…」（如系统弹窗提示，点击「打开系统设置」）。",
+        "ja": "1. 下の「アクセシビリティを許可…」をクリックします（警告が出たらシステム設定を開きます）。"
+    },
+    "onboarding.v2.ax.step2": {
+        "en": "2. Turn ON Paste It under Privacy & Security → Accessibility — we’ll return and paste automatically.",
+        "zh-Hans": "2. 在「隐私与安全性 → 辅助功能」中打开 Paste It 开关，随后会自动返回并完成粘贴。",
+        "ja": "2.「プライバシーとセキュリティ → アクセシビリティ」で Paste It をオンにすると自動で戻って貼り付けます。"
+    },
+    "onboarding.v2.ax.waiting": {
+        "en": "Waiting for permission — also unlocks ⌃⌘V plain paste & Paste Stack",
+        "zh-Hans": "等待授权中 —— 同时解锁 ⌃⌘V 纯文本粘贴与粘贴堆栈",
+        "ja": "許可を待機中 — ⌃⌘V プレーンペーストとペーストスタックも有効になります"
+    },
+    "onboarding.v2.ax.grantButton": {
+        "en": "Grant Accessibility…",
+        "zh-Hans": "授权辅助功能…",
+        "ja": "アクセシビリティを許可…"
+    },
+    "onboarding.v2.ax.skipButton": {
+        "en": "Use Copy Only instead",
+        "zh-Hans": "暂不授权，改用仅复制模式",
+        "ja": "今は許可せず「コピーのみ」を使う"
+    },
+    "onboarding.v2.manual.title": {
+        "en": "Paste into the box",
+        "zh-Hans": "粘贴到输入框中",
+        "ja": "入力欄にペーストしてください"
+    },
+    "onboarding.v2.manual.subtitle": {
+        "en": "Clip copied! Press ⌘V inside the practice box to finish.",
+        "zh-Hans": "已复制到剪贴板！在下方输入框按 ⌘V 即可完成。",
+        "ja": "コピーしました！下の入力欄で ⌘V を押して完了します。"
+    },
+    "onboarding.v2.manual.placeholder": {
+        "en": "Click here and press ⌘V to paste…",
+        "zh-Hans": "点击这里并按 ⌘V 粘贴…",
+        "ja": "ここをクリックして ⌘V でペースト…"
+    },
+    "onboarding.v2.manual.targetTag": {
+        "en": "Press ⌘V here",
+        "zh-Hans": "在此按 ⌘V",
+        "ja": "ここで ⌘V"
+    },
+    "onboarding.v2.done.pastedTag": {
+        "en": "Pasted!",
+        "zh-Hans": "已贴入！",
+        "ja": "ペースト完了！"
+    },
+    "onboarding.v2.done.title": {
+        "en": "You're all set!",
+        "zh-Hans": "全部就绪！",
+        "ja": "準備が整いました！"
+    },
+    "onboarding.v2.done.subtitle": {
+        "en": "Copied, opened with ⇧⌘V, and pasted. Paste It runs quietly in your menu bar.",
+        "zh-Hans": "已掌握复制、⇧⌘V 呼出和粘贴全流程。Paste It 会在菜单栏安静待命。",
+        "ja": "コピー、⇧⌘V で表示、ペーストまで完了しました。Paste It はメニューバーで静かに待機します。"
+    },
+    "onboarding.v2.done.modeDirect": {
+        "en": "Direct Paste enabled — one-step paste ready",
+        "zh-Hans": "已启用直接粘贴 —— 选卡即可一步贴入目标应用",
+        "ja": "ダイレクトペースト有効 — ワンステップで貼り付け可能"
+    },
+    "onboarding.v2.done.modeCopyOnly": {
+        "en": "Copy Only mode — enable Direct Paste anytime in Settings",
+        "zh-Hans": "当前为仅复制模式 —— 随时可在设置中开启直接粘贴",
+        "ja": "コピーのみモード — 設定からいつでもダイレクトペーストに変更できます"
+    },
+    "onboarding.v2.done.startButton": {
+        "en": "Start Using Paste It",
+        "zh-Hans": "开始使用 Paste It",
+        "ja": "Paste It を使い始める"
     }
 })
 

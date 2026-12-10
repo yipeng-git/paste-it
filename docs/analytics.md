@@ -44,8 +44,8 @@ The PostHog SDK may also attach its own library/device fields (including `$local
 | Event | When | Properties (metadata only) |
 | --- | --- | --- |
 | `onboarding_started` | Tutorial opens | `source`: `first_launch` \| `update` \| `settings` |
-| `onboarding_step_viewed` | Tutorial page shown | `step`: `capture` \| `paste` \| `browse` \| `organize` \| `stack` |
-| `onboarding_completed` | Finish / skip / window close | `outcome`: `completed` \| `skipped` \| `dismissed`; `last_step` |
+| `onboarding_step_viewed` | Tutorial step shown | `step`: `try_copy` \| `open_timeline` \| `paste_clip` \| `grant_accessibility` \| `manual_paste_fallback` \| `completed` (or legacy `capture` \| `paste` \| `browse` \| `organize` \| `stack` for Guide / What's New) |
+| `onboarding_completed` | Finish / skip / window close | `outcome`: `completed` \| `skipped` \| `dismissed`; `last_step`; interactive metadata (`ax_trusted_at_start`, `did_grant_ax_in_onboarding`, `skipped_ax_to_copy_only`, `ax_trusted_at_finish`, `did_interactive_copy`, `did_hotkey_open`, `did_interactive_paste`, `used_fallback_button`, `paste_mode_selected`) |
 | `panel_opened` | Timeline panel shown | `source`: `hotkey` \| `status_item` \| `menu`; `history_count_bucket`; `session_id` |
 | `panel_closed` | Timeline panel hidden | `duration_ms_bucket`; `did_stage`; `session_id` |
 | `session_summary` | Same moment as panel close | `opens`; `stages`; `searches`; `search_had_zero_results`; `session_id` |

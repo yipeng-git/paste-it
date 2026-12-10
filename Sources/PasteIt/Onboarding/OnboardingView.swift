@@ -26,14 +26,14 @@ final class OnboardingAnalyticsHandle {
         Analytics.onboardingStepViewed(step: step)
     }
 
-    func markFinished(outcome: String) {
+    func markFinished(outcome: String, metadata: [String: Any]? = nil) {
         guard !didComplete else { return }
         didComplete = true
-        Analytics.onboardingCompleted(outcome: outcome, lastStep: lastStep)
+        Analytics.onboardingCompleted(outcome: outcome, lastStep: lastStep, metadata: metadata)
     }
 
-    func markDismissedIfNeeded() {
-        markFinished(outcome: "dismissed")
+    func markDismissedIfNeeded(metadata: [String: Any]? = nil) {
+        markFinished(outcome: "dismissed", metadata: metadata)
     }
 }
 
@@ -205,6 +205,8 @@ struct OnboardingView: View {
             settings.seenWhatsNewContentVersion = AppSettings.currentWhatsNewContentVersion
         case .update:
             settings.seenWhatsNewContentVersion = AppSettings.currentWhatsNewContentVersion
+        case .guide:
+            break
         }
     }
 }

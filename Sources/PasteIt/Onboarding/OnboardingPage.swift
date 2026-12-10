@@ -4,6 +4,7 @@ import PasteItCore
 enum OnboardingFlow: String {
     case install
     case update
+    case guide
 }
 
 enum OnboardingPageID: Int, CaseIterable, Identifiable {
@@ -77,9 +78,9 @@ enum OnboardingPageID: Int, CaseIterable, Identifiable {
     }
 
     static func pages(for flow: OnboardingFlow) -> [OnboardingPageID] {
-        // Install: full first-run. Update: only the new Stack loop.
+        // Install / Guide: full 5-page animation sequence. Update: only the new Stack loop.
         switch flow {
-        case .install:
+        case .install, .guide:
             return [.capture, .paste, .browse, .organize, .stack]
         case .update:
             return [.stack]

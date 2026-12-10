@@ -32,11 +32,13 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     /// True while we await clipboard ingest before the slide-in.
     private var isPreparingShow = false
     var onShow: (() -> Void)?
+    var onPanelShown: ((TimelinePanelOpenSource) -> Void)?
     /// Ingest any pending clipboard change so ⇧⌘V right after copy shows the new card.
     var ingestBeforeShow: (() async -> Void)?
-    /// Set by AppRuntime so outside-click dismiss can ignore detached preview / stack windows.
+    /// Set by AppRuntime so outside-click dismiss can ignore detached preview / stack / onboarding windows.
     weak var detachedWindowController: ClipDetachedWindowController?
     weak var pasteStackPanelController: PasteStackPanelController?
+    weak var onboardingWindowController: OnboardingWindowController?
 
     static let panelHeight: CGFloat = 320
     private let bottomInset: CGFloat = 12
@@ -151,6 +153,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
                 historyCount: appState.historyStore.clips.count
             )
         }
+        onPanelShown?(source)
 
         animationGeneration += 1
         let generation = animationGeneration
@@ -407,6 +410,11 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
                 return
             }
         }
+        if let onboarding = onboardingWindowController, onboarding.shouldKeepTimelineOpen {
+            for window in NSApp.windows where onboarding.owns(window) && window.isVisible && window.frame.contains(mouse) {
+                return
+            }
+        }
         hide()
     }
 
@@ -418,6 +426,12 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
             return true
         }
         if let window = event.window, pasteStackPanelController?.owns(window) == true {
+            return true
+        }
+        if let window = event.window,
+           let onboarding = onboardingWindowController,
+           onboarding.shouldKeepTimelineOpen,
+           onboarding.owns(window) {
             return true
         }
         guard let window = event.window else { return false }

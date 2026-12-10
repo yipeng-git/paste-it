@@ -18,6 +18,7 @@ final class HotkeyManager {
     private var hotKeyPastePlain: EventHotKeyRef?
 
     private var localMonitor: Any?
+    private(set) var didRegisterShowTimelineHotKey = false
 
     private enum HotKeyID: UInt32 {
         case showTimeline = 1
@@ -95,6 +96,7 @@ final class HotkeyManager {
             keyCode: UInt32(kVK_ANSI_V),
             modifiers: UInt32(cmdKey | shiftKey)
         )
+        didRegisterShowTimelineHotKey = hotKeyShow != nil
         // ⇧⌘C — toggle Paste Stack collecting
         hotKeyStack = registerHotKey(
             id: .togglePasteStack,

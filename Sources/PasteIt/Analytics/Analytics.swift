@@ -97,14 +97,21 @@ enum Analytics {
         capture("onboarding_step_viewed", properties: ["step": step])
     }
 
-    static func onboardingCompleted(outcome: String, lastStep: String) {
-        capture(
-            "onboarding_completed",
-            properties: [
-                "outcome": outcome,
-                "last_step": lastStep
-            ]
-        )
+    static func onboardingCompleted(
+        outcome: String,
+        lastStep: String,
+        metadata: [String: Any]? = nil
+    ) {
+        var properties: [String: Any] = [
+            "outcome": outcome,
+            "last_step": lastStep
+        ]
+        if let metadata {
+            for (key, value) in metadata {
+                properties[key] = value
+            }
+        }
+        capture("onboarding_completed", properties: properties)
     }
 
     // MARK: - P0: Panel session

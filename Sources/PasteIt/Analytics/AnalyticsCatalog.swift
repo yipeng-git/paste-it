@@ -30,8 +30,8 @@ enum AnalyticsCatalog {
 
     static let productEvents: [Event] = [
         Event(name: "onboarding_started", summary: "Tutorial / What's New opened (first_launch, update, or settings)"),
-        Event(name: "onboarding_step_viewed", summary: "Tutorial page shown (step id only)"),
-        Event(name: "onboarding_completed", summary: "Tutorial finished, skipped, or dismissed"),
+        Event(name: "onboarding_step_viewed", summary: "Tutorial step shown (try_copy / open_timeline / paste_clip / grant_accessibility / manual_paste_fallback / completed, or update/guide pages)"),
+        Event(name: "onboarding_completed", summary: "Tutorial finished, skipped, or dismissed (with non-sensitive mode/AX/interaction flags)"),
         Event(name: "panel_opened", summary: "Timeline panel shown (hotkey / menu / status item)"),
         Event(name: "panel_closed", summary: "Timeline panel hidden (duration bucket, did stage?)"),
         Event(name: "session_summary", summary: "Per panel session counts (stages / searches) plus search zero-result flag"),

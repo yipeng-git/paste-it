@@ -449,6 +449,11 @@ struct TimelineView: View {
     private func activate(_ item: ClipItem? = nil, trigger: String) {
         guard !isWorking else { return }
         if let item { appState.selectOnly(item.id) }
+        if OnboardingWindowController.shared.isAwaitingOnboardingPaste,
+           let clip = item ?? appState.selectedClip {
+            OnboardingWindowController.shared.handleTimelineCardActivated(item: clip, trigger: trigger)
+            return
+        }
         if settings.timelinePrimaryAction.shouldPaste {
             pasteSelectionSequentially(trigger: trigger)
         } else {
@@ -511,6 +516,10 @@ struct TimelineView: View {
         guard appState.selectedCount == 1, let first = appState.selectedClip else {
             clearIssue()
             actionIssue = L10n.tr("action.copySingle", default: "Select one clip to copy. Use ⇧Return to paste multiple clips as plain text.")
+            return
+        }
+        if OnboardingWindowController.shared.isAwaitingOnboardingPaste {
+            OnboardingWindowController.shared.handleTimelineCardActivated(item: first, trigger: trigger)
             return
         }
         stage(first, trigger: trigger, dismissPanel: false)

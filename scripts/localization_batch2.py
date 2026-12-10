@@ -682,6 +682,294 @@ BATCH2.update({
         "de": "Hilfe",
         "es": "Ayuda",
         "pl": "Pomoc"
+    },
+    "settings.featureGuide": {
+        "fr": "Guide des fonctionnalités…",
+        "de": "Funktionsübersicht…",
+        "es": "Guía de funciones…",
+        "pl": "Przewodnik po funkcjach…"
+    },
+    "onboarding.skip": {
+        "fr": "Ignorer",
+        "de": "Überspringen",
+        "es": "Omitir",
+        "pl": "Pomiń"
+    },
+    "onboarding.back": {
+        "fr": "Retour",
+        "de": "Zurück",
+        "es": "Atrás",
+        "pl": "Wstecz"
+    },
+    "onboarding.interactive.sampleClip": {
+        "fr": "Paste It garde vos copies en local, prêtes dès que vous en avez besoin.",
+        "de": "Paste It speichert Ihre Kopien lokal — jederzeit sofort griffbereit.",
+        "es": "Paste It guarda tus copias en local, listas cuando las necesites.",
+        "pl": "Paste It zapisuje Twoje kopie lokalnie — gotowe, gdy ich potrzebujesz."
+    },
+    "onboarding.v2.copy.title": {
+        "fr": "Copiez cet extrait pour l’enregistrer",
+        "de": "Diesen Text kopieren, um ihn zu sichern",
+        "es": "Copia este texto para guardarlo",
+        "pl": "Skopiuj ten fragment, aby go zapisać"
+    },
+    "onboarding.v2.copy.subtitle": {
+        "fr": "Appuyez sur ⌘C — les touches s’allument et ⌘C clignote dans la barre des menus.",
+        "de": "Drücken Sie ⌘C — die Tasten leuchten auf und ⌘C blinkt in der Menüleiste.",
+        "es": "Pulsa ⌘C ahora — verás iluminarse las teclas y parpadear ⌘C en la barra de menú.",
+        "pl": "Naciśnij ⌘C — zobaczysz podświetlone klawisze i błysk ⌘C na pasku menu."
+    },
+    "onboarding.v2.copy.badge": {
+        "fr": "Extrait exemple",
+        "de": "Beispiel-Clip",
+        "es": "Ejemplo",
+        "pl": "Przykład"
+    },
+    "onboarding.v2.copy.captured": {
+        "fr": "Enregistré !",
+        "de": "Gesichert!",
+        "es": "¡Guardado!",
+        "pl": "Zapisano!"
+    },
+    "onboarding.v2.copy.button": {
+        "fr": "Copier l’exemple",
+        "de": "Beispiel kopieren",
+        "es": "Copiar ejemplo",
+        "pl": "Kopiuj przykład"
+    },
+    "onboarding.v2.or": {
+        "fr": "ou",
+        "de": "oder",
+        "es": "o",
+        "pl": "lub"
+    },
+    "onboarding.v2.step.copy": {
+        "fr": "Copier",
+        "de": "Kopieren",
+        "es": "Copiar",
+        "pl": "Kopiuj"
+    },
+    "onboarding.v2.step.open": {
+        "fr": "Ouvrir",
+        "de": "Verlauf öffnen",
+        "es": "Abrir panel",
+        "pl": "Otwórz panel"
+    },
+    "onboarding.v2.step.paste": {
+        "fr": "Coller",
+        "de": "Einfügen",
+        "es": "Pegar",
+        "pl": "Wklej"
+    },
+    "onboarding.v2.input.label": {
+        "fr": "Zone de saisie",
+        "de": "Übungs-Eingabefeld",
+        "es": "Campo de práctica",
+        "pl": "Pole ćwiczeń"
+    },
+    "onboarding.v2.focus.title": {
+        "fr": "Cliquez dans le champ ci-dessous pour placer le curseur",
+        "de": "Klicken Sie in das Eingabefeld unten, um den Cursor zu setzen",
+        "es": "Haz clic en el campo de abajo para colocar el cursor",
+        "pl": "Kliknij pole poniżej, aby ustawić kursor"
+    },
+    "onboarding.v2.focus.subtitle": {
+        "fr": "Comme dans Notes ou Messages : cliquez d’abord là où le texte doit être collé.",
+        "de": "Wie in Notizen oder Nachrichten: Klicken Sie zuerst dorthin, wo eingefügt werden soll.",
+        "es": "Igual que en Notas o Mensajes: haz clic primero donde quieras pegar el texto.",
+        "pl": "Tak jak w Notatkach czy Wiadomościach: najpierw kliknij miejsce docelowe."
+    },
+    "onboarding.v2.focus.clickTag": {
+        "fr": "Étape 1 : cliquer ici",
+        "de": "Schritt 1: Hier klicken",
+        "es": "Paso 1: haz clic aquí",
+        "pl": "Krok 1: kliknij tutaj"
+    },
+    "onboarding.v2.focus.cursorReadyTag": {
+        "fr": "Curseur actif",
+        "de": "Cursor aktiv",
+        "es": "Cursor activo",
+        "pl": "Kursor aktywny"
+    },
+    "onboarding.v2.focus.placeholderTap": {
+        "fr": "Cliquez ici pour placer votre curseur…",
+        "de": "Hier klicken, um den Cursor zu platzieren…",
+        "es": "Haz clic aquí para colocar el cursor…",
+        "pl": "Kliknij tutaj, aby ustawić kursor…"
+    },
+    "onboarding.v2.focus.placeholderReady": {
+        "fr": "Le texte collé apparaîtra juste ici…",
+        "de": "Der eingefügte Text erscheint genau hier…",
+        "es": "El texto pegado aparecerá justo aquí…",
+        "pl": "Wklejony tekst pojawi się dokładnie tutaj…"
+    },
+    "onboarding.v2.focus.inlineBeforeFocus": {
+        "fr": "Après avoir cliqué dans le champ ci-dessus, appuyez sur ⇧⌘V :",
+        "de": "Nach dem Klick ins Feld oben drücken Sie ⇧⌘V:",
+        "es": "Tras hacer clic en el campo de arriba, pulsa ⇧⌘V:",
+        "pl": "Po kliknięciu pola powyżej naciśnij ⇧⌘V:"
+    },
+    "onboarding.v2.open.title": {
+        "fr": "Ouvrez maintenant le panneau avec ⇧⌘V",
+        "de": "Öffnen Sie jetzt das Panel mit ⇧⌘V",
+        "es": "Ahora abre el panel con ⇧⌘V",
+        "pl": "Teraz otwórz panel skrótem ⇧⌘V"
+    },
+    "onboarding.v2.open.subtitle": {
+        "fr": "Le curseur clignote dans le champ. Appuyez sur ⇧⌘V pour afficher Paste It.",
+        "de": "Der Cursor blinkt im Feld. Drücken Sie ⇧⌘V, um Paste It einzublenden.",
+        "es": "El cursor parpadea en el campo. Pulsa ⇧⌘V para abrir Paste It.",
+        "pl": "Kursor miga w polu. Naciśnij ⇧⌘V, aby wyświetlić Paste It."
+    },
+    "onboarding.v2.open.inlinePrompt": {
+        "fr": "Maintenez maintenant ⇧ + ⌘ et appuyez sur V :",
+        "de": "Halten Sie jetzt ⇧ + ⌘ gedrückt und drücken Sie V:",
+        "es": "Ahora mantén ⇧ + ⌘ y pulsa V para abrir Paste It:",
+        "pl": "Przytrzymaj teraz ⇧ + ⌘ i naciśnij V:"
+    },
+    "onboarding.v2.open.conflict": {
+        "fr": "⇧⌘V est peut-être utilisé par une autre app.",
+        "de": "⇧⌘V wird möglicherweise von einer anderen App genutzt.",
+        "es": "Puede que otra app esté usando ⇧⌘V.",
+        "pl": "Skrót ⇧⌘V może być używany przez inną aplikację."
+    },
+    "onboarding.v2.open.fallback": {
+        "fr": "Ouvrir l’historique",
+        "de": "Verlauf öffnen",
+        "es": "Abrir historial",
+        "pl": "Otwórz historię"
+    },
+    "onboarding.v2.pick.title": {
+        "fr": "Collez la carte dans le champ ci-dessus",
+        "de": "Fügen Sie die Karte in das Feld oben ein",
+        "es": "Pega la tarjeta en el campo de arriba",
+        "pl": "Wklej kartę do pola powyżej"
+    },
+    "onboarding.v2.pick.subtitle": {
+        "fr": "Double-cliquez sur la carte en bas ou appuyez sur Retour pour coller dans le champ.",
+        "de": "Doppelklicken Sie unten auf die Karte oder drücken Sie Return zum Einfügen.",
+        "es": "Haz doble clic en la tarjeta de abajo o pulsa Intro para pegarla en el campo.",
+        "pl": "Kliknij dwukrotnie kartę na dole lub naciśnij Return, aby wkleić do pola."
+    },
+    "onboarding.v2.pick.targetTag": {
+        "fr": "En attente du collage…",
+        "de": "Warte auf Einfügen…",
+        "es": "Esperando pegado…",
+        "pl": "Oczekiwanie na wklejenie…"
+    },
+    "onboarding.v2.pick.inlinePrompt": {
+        "fr": "Dans le panneau en bas, appuyez sur Retour ou double-cliquez sur la carte :",
+        "de": "Drücken Sie im Verlauf unten Return oder doppelklicken Sie auf die Karte:",
+        "es": "En el panel de abajo, pulsa Intro o haz doble clic en la tarjeta:",
+        "pl": "W panelu na dole naciśnij Return lub kliknij dwukrotnie kartę:"
+    },
+    "onboarding.v2.pick.alt": {
+        "fr": "Appuyez sur Retour, ⌘1 ou double-cliquez sur la carte",
+        "de": "Drücken Sie Return, ⌘1 oder doppelklicken Sie unten",
+        "es": "Pulsa Intro, ⌘1 o haz doble clic en la tarjeta",
+        "pl": "Naciśnij Return, ⌘1 lub kliknij dwukrotnie kartę"
+    },
+    "onboarding.v2.ax.title": {
+        "fr": "Activer le collage en une étape",
+        "de": "Direktes Einfügen aktivieren",
+        "es": "Activa el pegado en un paso",
+        "pl": "Włącz wklejanie jednym krokiem"
+    },
+    "onboarding.v2.ax.subtitle": {
+        "fr": "Autorisez l’Accessibilité une fois pour coller directement dans toute app Mac.",
+        "de": "Erlauben Sie Bedienungshilfen einmalig für direktes Einfügen in jeder App.",
+        "es": "Permite Accesibilidad una vez para pegar directo en cualquier app del Mac.",
+        "pl": "Włącz Dostępność raz, aby wklejać bezpośrednio w każdej aplikacji."
+    },
+    "onboarding.v2.ax.step1": {
+        "fr": "1. Cliquez sur « Autoriser l’Accessibilité… » ci-dessous.",
+        "de": "1. Klicken Sie unten auf „Bedienungshilfen erlauben…“.",
+        "es": "1. Haz clic en «Permitir Accesibilidad…» abajo.",
+        "pl": "1. Kliknij poniżej „Włącz Dostępność…”."
+    },
+    "onboarding.v2.ax.step2": {
+        "fr": "2. Activez Paste It dans Confidentialité et sécurité → Accessibilité : nous collerons automatiquement.",
+        "de": "2. Aktivieren Sie Paste It unter Datenschutz & Sicherheit → Bedienungshilfen — wir fügen dann automatisch ein.",
+        "es": "2. Activa Paste It en Privacidad y seguridad → Accesibilidad y pegaremos automáticamente.",
+        "pl": "2. Włącz Paste It w Prywatność i ochrona → Dostępność — wrócimy i wkleimy automatycznie."
+    },
+    "onboarding.v2.ax.waiting": {
+        "fr": "En attente — débloque aussi ⌃⌘V (texte brut) et Paste Stack",
+        "de": "Warte auf Freigabe — schaltet auch ⌃⌘V & Paste Stack frei",
+        "es": "Esperando permiso — también activa ⌃⌘V sin formato y Paste Stack",
+        "pl": "Oczekiwanie — odblokowuje też ⌃⌘V (czysty tekst) i Paste Stack"
+    },
+    "onboarding.v2.ax.grantButton": {
+        "fr": "Autoriser l’Accessibilité…",
+        "de": "Bedienungshilfen erlauben…",
+        "es": "Permitir Accesibilidad…",
+        "pl": "Włącz Dostępność…"
+    },
+    "onboarding.v2.ax.skipButton": {
+        "fr": "Utiliser « Copier uniquement »",
+        "de": "Stattdessen „Nur kopieren“ nutzen",
+        "es": "Usar solo Copiar en su lugar",
+        "pl": "Użyj trybu Tylko kopiuj"
+    },
+    "onboarding.v2.manual.title": {
+        "fr": "Collez dans la zone",
+        "de": "In das Feld einfügen",
+        "es": "Pega en el cuadro",
+        "pl": "Wklej w pole"
+    },
+    "onboarding.v2.manual.subtitle": {
+        "fr": "Copié ! Appuyez sur ⌘V dans la zone de test pour terminer.",
+        "de": "Kopiert! Drücken Sie ⌘V im Übungsfeld zum Abschließen.",
+        "es": "¡Copiado! Pulsa ⌘V en el cuadro de práctica para terminar.",
+        "pl": "Skopiowano! Naciśnij ⌘V w polu ćwiczeń, aby zakończyć."
+    },
+    "onboarding.v2.manual.placeholder": {
+        "fr": "Cliquez ici et appuyez sur ⌘V…",
+        "de": "Hier klicken und ⌘V drücken…",
+        "es": "Haz clic aquí y pulsa ⌘V para pegar…",
+        "pl": "Kliknij tutaj i naciśnij ⌘V…"
+    },
+    "onboarding.v2.manual.targetTag": {
+        "fr": "Appuyez sur ⌘V ici",
+        "de": "Hier ⌘V drücken",
+        "es": "Pulsa ⌘V aquí",
+        "pl": "Naciśnij tu ⌘V"
+    },
+    "onboarding.v2.done.pastedTag": {
+        "fr": "Collé !",
+        "de": "Eingefügt!",
+        "es": "¡Pegado!",
+        "pl": "Wklejono!"
+    },
+    "onboarding.v2.done.title": {
+        "fr": "Tout est prêt !",
+        "de": "Alles bereit!",
+        "es": "¡Todo listo!",
+        "pl": "Wszystko gotowe!"
+    },
+    "onboarding.v2.done.subtitle": {
+        "fr": "Copié, ouvert avec ⇧⌘V et collé. Paste It reste discret dans la barre des menus.",
+        "de": "Kopiert, mit ⇧⌘V geöffnet und eingefügt. Paste It läuft ruhig in Ihrer Menüleiste.",
+        "es": "Copiado, abierto con ⇧⌘V y pegado. Paste It queda listo en tu barra de menú.",
+        "pl": "Skopiowano, otwarto przez ⇧⌘V i wklejono. Paste It działa cicho na pasku menu."
+    },
+    "onboarding.v2.done.modeDirect": {
+        "fr": "Collage direct activé — collage en une étape prêt",
+        "de": "Direktes Einfügen aktiv — sofort bereit",
+        "es": "Pegado directo activado — listo en un paso",
+        "pl": "Bezpośrednie wklejanie włączone — gotowe"
+    },
+    "onboarding.v2.done.modeCopyOnly": {
+        "fr": "Mode Copier uniquement — modifiable à tout moment dans Réglages",
+        "de": "Modus „Nur kopieren“ — jederzeit in den Einstellungen änderbar",
+        "es": "Modo solo copiar — activa Pegado directo cuando quieras en Ajustes",
+        "pl": "Tryb Tylko kopiuj — bezpośrednie wklejanie włączysz w Ustawieniach"
+    },
+    "onboarding.v2.done.startButton": {
+        "fr": "Commencer à utiliser Paste It",
+        "de": "Paste It starten",
+        "es": "Empezar a usar Paste It",
+        "pl": "Zacznij korzystać z Paste It"
     }
 })
 
