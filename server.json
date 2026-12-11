@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.paste-it/paste-it",
+  "title": "Paste It! Clipboard History",
+  "description": "Read-only local macOS clipboard history, Apple Vision screenshot OCR search, and file retrieval.",
+  "version": "0.2.12",
+  "websiteUrl": "https://paste-it.app/blog/clipboard-history-mcp-mac",
+  "repository": {
+    "url": "https://github.com/yipeng-git/paste-it",
+    "source": "github",
+    "id": "1304512151"
+  },
+  "icons": [
+    {
+      "src": "https://paste-it.app/icon.png",
+      "mimeType": "image/png"
+    }
+  ]
+}
