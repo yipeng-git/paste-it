@@ -6,6 +6,8 @@ macOS 向けのローカル完結クリップボードマネージャー — 視
 
 **ウェブサイト：** [paste-it.app](https://paste-it.app)
 
+<a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
+
 ![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
 
 ## 機能
@@ -17,6 +19,14 @@ macOS 向けのローカル完結クリップボードマネージャー — 視
 - Paste Stack で複数クリップを順番にペースト
 
 ## インストール
+
+### Homebrew
+
+```sh
+brew install --cask yipeng-git/tap/paste-it
+```
+
+### 直接ダウンロード（.dmg）
 
 1. [paste-it.app](https://paste-it.app) または [GitHub Releases](https://github.com/yipeng-git/paste-it/releases/latest) から最新版をダウンロード。
 2. `.dmg` を開く（または解凍）し、**Paste It** を **アプリケーション** にドラッグ。

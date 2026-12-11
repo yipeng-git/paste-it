@@ -6,6 +6,8 @@ macOS용 로컬 클립보드 매니저 — 시각적 타임라인, 검색 가능
 
 **웹사이트:** [paste-it.app](https://paste-it.app)
 
+<a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
+
 ![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
 
 ## 기능
@@ -17,6 +19,14 @@ macOS용 로컬 클립보드 매니저 — 시각적 타임라인, 검색 가능
 - Paste Stack으로 여러 클립을 순서대로 붙여넣기
 
 ## 설치
+
+### Homebrew
+
+```sh
+brew install --cask yipeng-git/tap/paste-it
+```
+
+### 직접 다운로드 (.dmg)
 
 1. [paste-it.app](https://paste-it.app) 또는 [GitHub Releases](https://github.com/yipeng-git/paste-it/releases/latest)에서 최신판 다운로드.
 2. `.dmg`를 열거나 압축을 풀고 **Paste It**을 **응용 프로그램**으로 드래그.

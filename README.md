@@ -6,6 +6,8 @@ A local clipboard manager for macOS — visual timeline, searchable history (inc
 
 **Website:** [paste-it.app](https://paste-it.app)
 
+<a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
+
 ![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
 
 ## Features
@@ -17,6 +19,14 @@ A local clipboard manager for macOS — visual timeline, searchable history (inc
 - Paste Stack for pasting several clips in order
 
 ## Install
+
+### Homebrew
+
+```sh
+brew install --cask yipeng-git/tap/paste-it
+```
+
+### Direct download (.dmg)
 
 1. Download the latest build from [paste-it.app](https://paste-it.app) or [GitHub Releases](https://github.com/yipeng-git/paste-it/releases/latest).
 2. Open the `.dmg` (or unzip) and drag **Paste It** into **Applications**.

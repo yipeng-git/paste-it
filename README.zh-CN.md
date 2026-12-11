@@ -6,6 +6,8 @@
 
 **网站：** [paste-it.app](https://paste-it.app)
 
+<a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
+
 ![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
 
 ## 功能
@@ -17,6 +19,14 @@
 - Paste Stack：按顺序粘贴多段内容
 
 ## 安装
+
+### Homebrew
+
+```sh
+brew install --cask yipeng-git/tap/paste-it
+```
+
+### 直接下载安装包（.dmg）
 
 1. 从 [paste-it.app](https://paste-it.app) 或 [GitHub Releases](https://github.com/yipeng-git/paste-it/releases/latest) 下载最新版。
 2. 打开 `.dmg`（或解压），把 **Paste It** 拖进 **应用程序**。
