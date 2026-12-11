@@ -82,7 +82,9 @@ macOS 14 以降。公式ビルドは既定で6時間ごとに更新を確認し�
 
 ## エージェント向け（任意）
 
-ローカルの [MCP](https://modelcontextprotocol.io) サーバーで、エージェントが履歴の参照・検索ができます。**デフォルトはオフ** — 起動中に **設定 → プライバシーと連携** またはメニューバーの **MCP** を有効化（`http://127.0.0.1:17321/mcp`）。設定とツール：[`docs/mcp.md`](docs/mcp.md)。
+[![Paste It MCP server](https://glama.ai/mcp/servers/yipeng-git/paste-it/badges/score.svg)](https://glama.ai/mcp/servers/yipeng-git/paste-it)
+
+ローカルの [MCP](https://modelcontextprotocol.io) サーバーで、エージェントが履歴の参照・検索ができます。**デフォルトはオフ** — 起動中に **設定 → プライバシーと連携** またはメニューバーの **MCP** を有効化（`http://127.0.0.1:17321/mcp`）。設定とツール：[`docs/mcp.md`](docs/mcp.md)。[Glama](https://glama.ai/mcp/servers/yipeng-git/paste-it) でツールスキーマや品質スコアを確認したり、[MCP Inspector](https://glama.ai/mcp/inspector) で起動中のローカルエンドポイントを検証したりできます。
 
 ## ソースからビルド
 

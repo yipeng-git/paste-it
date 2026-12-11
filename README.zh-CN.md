@@ -82,7 +82,9 @@ brew install --cask yipeng-git/tap/paste-it
 
 ## 给 Agent 用（可选）
 
-Paste It 可开启本地 [MCP](https://modelcontextprotocol.io)，让 Agent 读取和搜索历史。**默认关闭** — 应用运行时可在 **设置 → 隐私与集成** 或菜单栏打开 **MCP**（`http://127.0.0.1:17321/mcp`）。配置与工具：[`docs/mcp.md`](docs/mcp.md)。
+[![Paste It MCP server](https://glama.ai/mcp/servers/yipeng-git/paste-it/badges/score.svg)](https://glama.ai/mcp/servers/yipeng-git/paste-it)
+
+Paste It 可开启本地 [MCP](https://modelcontextprotocol.io)，让 Agent 读取和搜索历史。**默认关闭** — 应用运行时可在 **设置 → 隐私与集成** 或菜单栏打开 **MCP**（`http://127.0.0.1:17321/mcp`）。配置与工具：[`docs/mcp.md`](docs/mcp.md)。也可在 [Glama](https://glama.ai/mcp/servers/yipeng-git/paste-it) 浏览工具定义与质量评分，或通过 [MCP Inspector](https://glama.ai/mcp/inspector) 调试已开启的本地端点。
 
 ## 从源码构建
 

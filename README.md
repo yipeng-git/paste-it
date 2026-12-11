@@ -82,7 +82,9 @@ Optional anonymous analytics (on in official builds) never includes clipboard co
 
 ## For agents (optional)
 
-Paste It can expose a local [MCP](https://modelcontextprotocol.io) server so agents can read and search history. **Off by default** — enable **MCP** in **Settings → Privacy & Integrations** or from the menu bar while the app is running (`http://127.0.0.1:17321/mcp`). Setup and tools: [`docs/mcp.md`](docs/mcp.md).
+[![Paste It MCP server](https://glama.ai/mcp/servers/yipeng-git/paste-it/badges/score.svg)](https://glama.ai/mcp/servers/yipeng-git/paste-it)
+
+Paste It can expose a local [MCP](https://modelcontextprotocol.io) server so agents can read and search history. **Off by default** — enable **MCP** in **Settings → Privacy & Integrations** or from the menu bar while the app is running (`http://127.0.0.1:17321/mcp`). Setup and tools: [`docs/mcp.md`](docs/mcp.md). You can also browse the tool schema and quality score on [Glama](https://glama.ai/mcp/servers/yipeng-git/paste-it) or inspect a running local endpoint with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Build from source
 

@@ -82,7 +82,9 @@ macOS 14 이상. 공식 빌드는 기본적으로 6시간마다 업데이트를 
 
 ## 에이전트용(선택)
 
-로컬 [MCP](https://modelcontextprotocol.io) 서버로 에이전트가 기록을 읽고 검색할 수 있습니다. **기본 꺼짐** — 앱 실행 중 **설정 → 개인정보 및 연동** 또는 메뉴 바에서 **MCP** 켜기(`http://127.0.0.1:17321/mcp`). 설정과 도구: [`docs/mcp.md`](docs/mcp.md).
+[![Paste It MCP server](https://glama.ai/mcp/servers/yipeng-git/paste-it/badges/score.svg)](https://glama.ai/mcp/servers/yipeng-git/paste-it)
+
+로컬 [MCP](https://modelcontextprotocol.io) 서버로 에이전트가 기록을 읽고 검색할 수 있습니다. **기본 꺼짐** — 앱 실행 중 **설정 → 개인정보 및 연동** 또는 메뉴 바에서 **MCP** 켜기(`http://127.0.0.1:17321/mcp`). 설정과 도구: [`docs/mcp.md`](docs/mcp.md). [Glama](https://glama.ai/mcp/servers/yipeng-git/paste-it)에서 도구 스키마와 품질 점수를 확인하거나 [MCP Inspector](https://glama.ai/mcp/inspector)로 실행 중인 로컬 엔드포인트를 점검할 수 있습니다.
 
 ## 소스에서 빌드
 
