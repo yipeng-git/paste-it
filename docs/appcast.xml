@@ -3,8 +3,25 @@
     <channel>
         <title>Paste It</title>
         <item>
+            <title>0.2.12</title>
+            <pubDate>Fri, 11 Dec 2026 16:14:15 +0800</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>0.2.12</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/yipeng-git/paste-it/releases/download/mac-v0.2.12/PasteIt-0.2.12-universal.dmg" length="9064587" type="application/octet-stream" sparkle:edSignature="hnaVTg+UyDqOPdKrDxHIm7pQeZ+nQjQQ8QBUZZwNBEHvxj0xgp1nCDWpgsuCrWh4R5U92Dkn7KWLtkyenF6gAA=="/>
+        </item>
+        <item>
+            <title>0.2.12</title>
+            <pubDate>Fri, 11 Dec 2026 16:14:15 +0800</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>0.2.12</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/yipeng-git/paste-it/releases/download/mac-v0.2.12/PasteIt-0.2.12-arm64.dmg" length="5767750" type="application/octet-stream" sparkle:edSignature="bg+Q4dz4slllAqc49R4VqfzQxAlv9uWW+MkgB2vFz9xuppKUMqnQhySRcByVZm3O+2wQuCm+NqwQeeww++mNBw=="/>
+        </item>
+        <item>
             <title>0.2.11</title>
-            <pubDate>Thu, 03 Dec 2026 15:13:41 +0800</pubDate>
+            <pubDate>Fri, 11 Dec 2026 16:14:15 +0800</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>0.2.11</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
@@ -12,7 +29,7 @@
         </item>
         <item>
             <title>0.2.11</title>
-            <pubDate>Thu, 03 Dec 2026 15:13:41 +0800</pubDate>
+            <pubDate>Fri, 11 Dec 2026 16:14:15 +0800</pubDate>
             <sparkle:version>13</sparkle:version>
             <sparkle:shortVersionString>0.2.11</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
@@ -21,37 +38,20 @@
         </item>
         <item>
             <title>0.2.10</title>
-            <pubDate>Thu, 03 Dec 2026 15:13:41 +0800</pubDate>
+            <pubDate>Fri, 11 Dec 2026 16:14:15 +0800</pubDate>
             <sparkle:version>12</sparkle:version>
             <sparkle:shortVersionString>0.2.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <enclosure url="https://github.com/yipeng-git/paste-it/releases/download/mac-v0.2.10/PasteIt-0.2.10-universal.dmg" length="8230604" type="application/octet-stream" sparkle:edSignature="m71AuyLWYPk2u2g8it22WLJTFZ0ZzVWNfpe22vWKJvwEqGIcxjwsViv+QXa4UlR6+xY5Frsohr+RLBNjIGUqCw=="/>
         </item>
-        <item>
+    <item>
             <title>0.2.10</title>
-            <pubDate>Thu, 03 Dec 2026 15:13:41 +0800</pubDate>
+            <pubDate>Fri, 11 Dec 2026 16:14:15 +0800</pubDate>
             <sparkle:version>12</sparkle:version>
             <sparkle:shortVersionString>0.2.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://github.com/yipeng-git/paste-it/releases/download/mac-v0.2.10/PasteIt-0.2.10-arm64.dmg" length="5357558" type="application/octet-stream" sparkle:edSignature="C7nCRgEUAxs6//qN+pk2hRmVLfnkDSBeMRwhFUVAz+atqudY20aS2O+m6dbZhMYfwOG5iBb7HoNYqeIXniWGAg=="/>
-        </item>
-        <item>
-            <title>0.2.9</title>
-            <pubDate>Thu, 03 Dec 2026 15:13:41 +0800</pubDate>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>0.2.9</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/yipeng-git/paste-it/releases/download/mac-v0.2.9/PasteIt-0.2.9-universal.dmg" length="8227501" type="application/octet-stream" sparkle:edSignature="h2D7CSxV6Fkmyh6x3rAn7HoOCa5/iwSVhJRJexADj9QLJVtJryfGGjFoL15awITv3tbbh/Zp5YFYRsG3+/HDAQ=="/>
-        </item>
-    <item>
-            <title>0.2.9</title>
-            <pubDate>Thu, 03 Dec 2026 15:13:41 +0800</pubDate>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>0.2.9</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/yipeng-git/paste-it/releases/download/mac-v0.2.9/PasteIt-0.2.9-arm64.dmg" length="5356043" type="application/octet-stream" sparkle:edSignature="mjauiTIQBfT0QD7SlEaqiJevao4AK97TXYeWNbxpWGuqCjX2tkdSN2jNEXCBE++qb7ulQzbTHwCPVEZj1ksVDw=="/>
         </item>
     </channel>
 </rss>
