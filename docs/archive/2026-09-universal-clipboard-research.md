@@ -86,7 +86,7 @@
 
 后续实现可复用现有 `PasteItIntegrationTests` 的 `NSPasteboard.withUniqueName()`、独立 UserDefaults 和临时存储，为监听器注入可控读取源与时钟，覆盖读取重试、新变化取消旧重试、保护类型跳过、自身写入抑制、恢复期间出现新内容等边界。实际 `Package.swift` 已包含该集成测试目标。
 
-行为修复需执行 `swift test`、`swift build`，再按 [签名打包说明](mac-packaging.md) 进行 Developer ID arm64 签名安装，并完成上述相关真机操作；模拟远端标记的测试不能替代实际 iPhone ↔ Mac 验证。
+行为修复需执行 `swift test`、`swift build`，再按 [签名打包说明](../mac-packaging.md) 进行 Developer ID arm64 签名安装，并完成上述相关真机操作；模拟远端标记的测试不能替代实际 iPhone ↔ Mac 验证。
 
 ## 本次完成范围
 

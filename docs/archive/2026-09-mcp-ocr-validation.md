@@ -6,7 +6,7 @@
 
 ## 修复内容
 
-- MCP 无状态 HTTP 入口为每次请求创建独立 SDK Server 和 transport。客户端初始化状态与响应等待表不再共享，独立客户端、重连及相同 JSON-RPC ID 的并发请求可以正常工作。每次请求完成后关闭 transport，开关重启通过 generation 隔离旧请求。端口、默认关闭状态、工具范围不变；协议与取消限制见 [MCP 文档](mcp.md)。
+- MCP 无状态 HTTP 入口为每次请求创建独立 SDK Server 和 transport。客户端初始化状态与响应等待表不再共享，独立客户端、重连及相同 JSON-RPC ID 的并发请求可以正常工作。每次请求完成后关闭 transport，开关重启通过 generation 隔离旧请求。端口、默认关闭状态、工具范围不变；协议与取消限制见 [MCP 文档](../mcp.md)。
 - OCR 使用 Vision accurate 模式，并按该模式支持的语言筛选简中、繁中和英文。图片解码和识别在 utility 串行队列执行；采集插入不等待 OCR，完成后通过原有 MainActor 路径更新搜索索引。去掉 completion handler 与 throw 分别恢复同一 continuation 的双重完成路径。
 - 不自动批量重写旧图片 OCR 或用户编辑的文字；已有图片可通过预览的 **Re-run** 重新识别。四种语言的 README 已同步操作说明。
 

@@ -100,6 +100,6 @@ The PostHog SDK may also attach its own library/device fields (including `$local
 - Client: `Sources/PasteIt/Analytics/`
 - Sparkle hooks: `Sources/PasteIt/App/UpdateChecker.swift`
 - Toggle: `AppSettings.analyticsEnabled` → Settings → Privacy
-- PostHog dashboard setup (journeys, KPIs, insight recipes): [`analytics-dashboard.md`](analytics-dashboard.md)
+- PostHog dashboard setup (journeys, KPIs, insight recipes): [`ops/analytics-dashboard.md`](ops/analytics-dashboard.md)
 
 macOS does **not** provide a reliable uninstall callback; churn is inferred from silence (`app_open` / panel activity), not an `uninstall` event.

@@ -97,16 +97,16 @@ The already-enabled loopback MCP service was used without changing its preferenc
 
 | Scenario | Result and evidence |
 | --- | --- |
-| Mixed text, rich payload, Unicode, number and image cards | Passed on the final signed build. [Screenshot](performance-evidence/mixed.png) |
-| Long text summary and full character footer | Passed: bounded card text retained a 7,232-character footer. [Screenshot](performance-evidence/mixed.png) |
-| Search and highlighting | Passed: `cafe` matched and highlighted `café`, with only matching cards displayed. [Screenshot](performance-evidence/search.png) |
-| Image filter and original dimensions | Passed: `type:image` displayed only the synthetic 2,400 × 1,200 image. [Screenshot](performance-evidence/filter.png) |
-| Link download, entity decoding, thumbnail write/load and search update | Passed against the temporary local server; fetched title and preview appeared and matched the query. [Screenshot](performance-evidence/link.png) |
+| Mixed text, rich payload, Unicode, number and image cards | Passed on the final signed build. |
+| Long text summary and full character footer | Passed: bounded card text retained a 7,232-character footer. |
+| Search and highlighting | Passed: `cafe` matched and highlighted `café`, with only matching cards displayed. |
+| Image filter and original dimensions | Passed: `type:image` displayed only the synthetic 2,400 × 1,200 image. |
+| Link download, entity decoding, thumbnail write/load and search update | Passed against the temporary local server; fetched title and preview appeared and matched the query. |
 | Actual TextEdit capture and persistence | Passed: a synthetic bold TextEdit selection was captured as `richText`; a narrowly scoped MCP search after the final app restart returned that one synthetic record. |
 | Application responsiveness | A one-second process sample found the main thread waiting normally for events. Observed footprint was 77.2 MiB with a 90.5 MiB peak; this was a single live-session observation, not a controlled memory benchmark. |
 | Cross-app Return/Shift-Return paste, focus restoration, command-click multi-select, Space/Command-E preview/edit and repeated scroll/reopen | **Not fully verified.** Computer Use intermittently returned `timeoutReached`, ScreenCaptureKit error -3811, and state-change guards. Synthetic rendering and unit tests do not substitute for these interaction checks. |
 
-Only synthetic screenshots are stored with this report. No raw clipboard dumps, process samples, private history or compiler logs were copied into the repository. One broad UI-state read was rejected by automatic approval review; subsequent reads were narrowed to synthetic content and control metadata.
+Synthetic screenshots were inspected during verification and later pruned from the repository. No raw clipboard dumps, process samples, private history or compiler logs were copied into the repository. One broad UI-state read was rejected by automatic approval review; subsequent reads were narrowed to synthetic content and control metadata.
 
 ### Remaining acceptance work
 

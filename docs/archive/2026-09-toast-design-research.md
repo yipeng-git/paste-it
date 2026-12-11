@@ -24,4 +24,4 @@ There is no verified universal “mainstream Liquid Glass toast” recipe in the
 
 ## Verification
 
-Native rendering, signed installation, and interaction results are recorded in [the product experience roadmap](product-experience-roadmap.md#implementation-record). Screenshots alone cannot prove pointer delivery or hover behavior. The regression test exercises the displayed view's callback against a temporary history store and checks restoration, child-window placement, focus, and absence of an additional window shadow.
+Native rendering, signed installation, and interaction results are recorded in [the product experience roadmap](../ops/roadmap.md#implementation-record). Screenshots alone cannot prove pointer delivery or hover behavior. The regression test exercises the displayed view's callback against a temporary history store and checks restoration, child-window placement, focus, and absence of an additional window shadow.

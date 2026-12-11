@@ -2,7 +2,7 @@
 
 How to read Paste It’s anonymous analytics: **which journeys matter**, **which metrics to define**, and **how to build them in PostHog**.
 
-Event catalog and privacy disclosure: [`analytics.md`](analytics.md).  
+Event catalog and privacy disclosure: [`analytics.md`](../analytics.md).
 This doc is an **ops / product guide** — not a list of additional collected fields.
 
 Official builds send events to [PostHog Cloud](https://us.i.posthog.com) when a project token is injected. There is **no checked-in dashboard JSON**; create insights in the PostHog UI.
@@ -230,7 +230,7 @@ Optional later: pin/folder/MCP once those events exist.
 
 1. Left nav → **Data** / **Events** (or Activity / Live events).
 2. Confirm recent `app_open`, `panel_opened`, `clip_staged`.
-3. Open one event and verify property names (`did_stage`, `source`, `trigger`, …) match [`analytics.md`](analytics.md).
+3. Open one event and verify property names (`did_stage`, `source`, `trigger`, …) match [`analytics.md`](../analytics.md).
 
 No events → use a **Developer ID–signed** build with `Secrets/posthog.env` injected; Settings → Privacy → analytics on.
 
@@ -309,6 +309,6 @@ Then add open-by-source, age/type breakdowns, retention, and update funnel.
 
 ## 7. Related
 
-- Event list: [`analytics.md`](analytics.md)
+- Event list: [`analytics.md`](../analytics.md)
 - Client: `Sources/PasteIt/Analytics/`
-- Packaging / token inject: [`mac-packaging.md`](mac-packaging.md)
+- Packaging / token inject: [`mac-packaging.md`](../mac-packaging.md)

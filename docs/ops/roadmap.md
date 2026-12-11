@@ -2,7 +2,7 @@
 
 Created: September 8, 2026
 
-Status: UX-01–UX-03 implemented; live interaction verification is partially pending. UX-04–UX-12 remain planned.
+Status: UX-01–UX-03 and UX-10 implemented; live interaction verification is partially pending. UX-04–UX-09 and UX-11–UX-12 remain planned.
 
 ## Purpose and evidence
 
@@ -12,7 +12,7 @@ This backlog translates the product review into individually implementable work 
 
 The target behaviors below are working product recommendations. Where a default or migration policy needs refinement, record the final decision in that item's implementation notes. Do not describe a proposed capability as already available in user documentation.
 
-Performance work is tracked separately in [the performance review](performance-review.md). Preserve its improvements to search cancellation, stable list identity, media loading, and notification coalescing.
+Performance work is tracked separately in [the performance review](../archive/2026-09-performance-review.md). Preserve its improvements to search cancellation, stable list identity, media loading, and notification coalescing.
 
 ## Delivery order
 
@@ -29,7 +29,7 @@ P0 protects predictable actions and user data. P1 improves task completion and r
 | 7 | UX-07 | P1 | Discoverable search and understandable results | Planned | UX-01 |
 | 8 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07 |
 | 9 | UX-09 | P2 | Content-focused cards and a compact view | Planned | UX-06, UX-07 |
-| 10 | UX-10 | P2 | First successful reuse as the onboarding goal | Planned | UX-01, UX-02 |
+| 10 | UX-10 | P2 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
 | 11 | UX-11 | P2 | Task-oriented settings and configurable shortcuts | Planned | UX-01 |
 | 12 | UX-12 | P2 | Visible capture state and understandable privacy controls | Planned | UX-02, UX-03 |
 
@@ -56,7 +56,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [x] Reopening or restarting preserves the selected action setting; new and existing installs use the same default without trigger-specific exceptions. (Settings reinitialization and migration tests.)
 - [ ] Verify text, rich text, images, and files, plus interaction with an active Stack. App-generated writes must not be captured again.
 
-**Implementation entry points:** [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift), [AppState](../Sources/PasteIt/App/AppState.swift), [AppSettings](../Sources/PasteIt/App/AppSettings.swift), [CardClickOverlay](../Sources/PasteIt/UI/Components/CardClickOverlay.swift).
+**Implementation entry points:** [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [AppState](../../Sources/PasteIt/App/AppState.swift), [AppSettings](../../Sources/PasteIt/App/AppSettings.swift), [CardClickOverlay](../../Sources/PasteIt/UI/Components/CardClickOverlay.swift).
 
 ## UX-02 — Visible permission and failure recovery
 
@@ -78,7 +78,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] A missing attachment or failed write does not report success or lose selection.
 - [ ] Direct paste restores the intended destination focus and does not interact with the search field or preview editor.
 
-**Implementation entry points:** [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift), [PasteController](../Sources/PasteIt/Core/PasteController.swift), [SystemPasteSynthesizer](../Sources/PasteIt/Core/SystemPasteSynthesizer.swift), [AppState](../Sources/PasteIt/App/AppState.swift).
+**Implementation entry points:** [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [PasteController](../../Sources/PasteIt/Core/PasteController.swift), [SystemPasteSynthesizer](../../Sources/PasteIt/Core/SystemPasteSynthesizer.swift), [AppState](../../Sources/PasteIt/App/AppState.swift).
 
 ## UX-03 — Clear removal scope and deletion recovery
 
@@ -105,7 +105,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [x] Signed-app synthetic screenshots verify the above-panel capsule, long-folder-name rounded rectangle, gap, and readable native Liquid Glass rendering in the current appearance.
 - [ ] Verify live Undo clicks and hovering, dark appearance, and accessibility settings.
 
-**Implementation entry points:** [HistoryStore](../Sources/PasteIt/Storage/HistoryStore.swift), [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift), [CardHoverActionBar](../Sources/PasteIt/UI/Components/CardHoverActionBar.swift), [SettingsView](../Sources/PasteIt/Settings/SettingsView.swift).
+**Implementation entry points:** [HistoryStore](../../Sources/PasteIt/Storage/HistoryStore.swift), [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [CardHoverActionBar](../../Sources/PasteIt/UI/Components/CardHoverActionBar.swift), [SettingsView](../../Sources/PasteIt/Settings/SettingsView.swift).
 
 ## UX-04 — Predictable editing and preservation of originals
 
@@ -127,7 +127,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Clip switching, outside clicks, and panel closure handle unsaved drafts consistently.
 - [ ] Rich formatting survives supported edits; OCR editing does not alter image pixels.
 
-**Implementation entry points:** [ClipQuickPreview](../Sources/PasteIt/UI/Timeline/ClipQuickPreview.swift), [RichTextEditor](../Sources/PasteIt/UI/Components/RichTextEditor.swift), [HistoryStore](../Sources/PasteIt/Storage/HistoryStore.swift).
+**Implementation entry points:** [ClipQuickPreview](../../Sources/PasteIt/UI/Timeline/ClipQuickPreview.swift), [RichTextEditor](../../Sources/PasteIt/UI/Components/RichTextEditor.swift), [HistoryStore](../../Sources/PasteIt/Storage/HistoryStore.swift).
 
 ## UX-05 — Recoverable Paste Stack sessions
 
@@ -151,7 +151,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Verify both directions, queue exhaustion, repeated values, rapid paste requests, and pause/end during delivery.
 - [ ] Define and document what remains in the system clipboard when the queue pauses, ends, or becomes empty.
 
-**Implementation entry points:** [PasteStackController](../Sources/PasteIt/Features/PasteStack/PasteStackController.swift), [PasteStackView](../Sources/PasteIt/Features/PasteStack/PasteStackView.swift), [PasteStackPanelController](../Sources/PasteIt/Features/PasteStack/PasteStackPanelController.swift).
+**Implementation entry points:** [PasteStackController](../../Sources/PasteIt/Features/PasteStack/PasteStackController.swift), [PasteStackView](../../Sources/PasteIt/Features/PasteStack/PasteStackView.swift), [PasteStackPanelController](../../Sources/PasteIt/Features/PasteStack/PasteStackPanelController.swift).
 
 ## UX-06 — Explicit multi-selection order and copy behavior
 
@@ -173,7 +173,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Mixed unsupported selections receive an explanation without changing clipboard content or selection.
 - [ ] Batch paste preserves destination focus and does not advance an active Stack.
 
-**Implementation entry points:** [AppState](../Sources/PasteIt/App/AppState.swift), [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift), [ClipCardView](../Sources/PasteIt/UI/Timeline/ClipCardView.swift).
+**Implementation entry points:** [AppState](../../Sources/PasteIt/App/AppState.swift), [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [ClipCardView](../../Sources/PasteIt/UI/Timeline/ClipCardView.swift).
 
 ## UX-07 — Discoverable search and understandable results
 
@@ -195,7 +195,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Empty results explain the active scope and offer a useful next action.
 - [ ] Rapid typing, clearing, and tab switching preserve latest-query-wins behavior and responsiveness.
 
-**Implementation entry points:** [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift), [TimelineFilterButton](../Sources/PasteIt/UI/Components/TimelineFilterButton.swift), [SearchService](../Sources/PasteIt/Search/SearchService.swift), [AppState](../Sources/PasteIt/App/AppState.swift).
+**Implementation entry points:** [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [TimelineFilterButton](../../Sources/PasteIt/UI/Components/TimelineFilterButton.swift), [SearchService](../../Sources/PasteIt/Search/SearchService.swift), [AppState](../../Sources/PasteIt/App/AppState.swift).
 
 ## UX-08 — Context continuity between consecutive uses
 
@@ -215,7 +215,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] New captures, deleted selections, and removed folders do not create stale references or unexpected jumps.
 - [ ] The normal first-open path still has correct leading inset, focus, and selection.
 
-**Implementation entry points:** [AppState](../Sources/PasteIt/App/AppState.swift), [TimelinePanelController](../Sources/PasteIt/UI/TimelinePanelController.swift), [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift).
+**Implementation entry points:** [AppState](../../Sources/PasteIt/App/AppState.swift), [TimelinePanelController](../../Sources/PasteIt/UI/TimelinePanelController.swift), [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift).
 
 ## UX-09 — Content-focused cards and a compact view
 
@@ -235,7 +235,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Verify light/dark appearance, long translated labels, CJK text, keyboard focus, and meaningful accessibility labels.
 - [ ] Increased density does not regress scrolling, search responsiveness, or media loading.
 
-**Implementation entry points:** [ClipCardView](../Sources/PasteIt/UI/Timeline/ClipCardView.swift), [TimelineView](../Sources/PasteIt/UI/Timeline/TimelineView.swift), [CardHoverActionBar](../Sources/PasteIt/UI/Components/CardHoverActionBar.swift).
+**Implementation entry points:** [ClipCardView](../../Sources/PasteIt/UI/Timeline/ClipCardView.swift), [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [CardHoverActionBar](../../Sources/PasteIt/UI/Components/CardHoverActionBar.swift).
 
 ## UX-10 — First successful reuse as the onboarding goal
 
@@ -255,7 +255,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Skipping/replaying works, and dismissed contextual tips do not repeatedly interrupt work.
 - [ ] The exercise uses synthetic data and does not inspect unrelated destination content.
 
-**Implementation entry points:** [OnboardingPage](../Sources/PasteIt/Onboarding/OnboardingPage.swift), [OnboardingView](../Sources/PasteIt/Onboarding/OnboardingView.swift), [OnboardingWindowController](../Sources/PasteIt/Onboarding/OnboardingWindowController.swift).
+**Implementation entry points:** [OnboardingPage](../../Sources/PasteIt/Onboarding/OnboardingPage.swift), [OnboardingView](../../Sources/PasteIt/Onboarding/OnboardingView.swift), [OnboardingWindowController](../../Sources/PasteIt/Onboarding/OnboardingWindowController.swift).
 
 ## UX-11 — Task-oriented settings and configurable shortcuts
 
@@ -278,7 +278,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Routine settings are discoverable without opening About or interpreting polling internals.
 - [ ] Storage counts/usage are labeled accurately and agree with cleanup scope.
 
-**Implementation entry points:** [SettingsView](../Sources/PasteIt/Settings/SettingsView.swift), [HotkeyManager](../Sources/PasteIt/Core/HotkeyManager.swift), [AppSettings](../Sources/PasteIt/App/AppSettings.swift), [AppRuntime](../Sources/PasteIt/App/AppRuntime.swift).
+**Implementation entry points:** [SettingsView](../../Sources/PasteIt/Settings/SettingsView.swift), [HotkeyManager](../../Sources/PasteIt/Core/HotkeyManager.swift), [AppSettings](../../Sources/PasteIt/App/AppSettings.swift), [AppRuntime](../../Sources/PasteIt/App/AppRuntime.swift).
 
 ## UX-12 — Visible capture state and understandable privacy controls
 
@@ -301,15 +301,15 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Analytics opt-out survives restart, update, and tutorial replay.
 - [ ] Ignored applications, protected clipboard types, and MCP defaults retain their existing protections.
 
-**Implementation entry points:** [PrivacySettingsView](../Sources/PasteIt/Settings/PrivacySettingsView.swift), [AppRuntime](../Sources/PasteIt/App/AppRuntime.swift), [AppSettings](../Sources/PasteIt/App/AppSettings.swift), [LinkMetadataService](../Sources/PasteIt/Search/LinkMetadataService.swift), [LinkWebPreview](../Sources/PasteIt/UI/Components/LinkWebPreview.swift).
+**Implementation entry points:** [PrivacySettingsView](../../Sources/PasteIt/Settings/PrivacySettingsView.swift), [AppRuntime](../../Sources/PasteIt/App/AppRuntime.swift), [AppSettings](../../Sources/PasteIt/App/AppSettings.swift), [LinkMetadataService](../../Sources/PasteIt/Search/LinkMetadataService.swift), [LinkWebPreview](../../Sources/PasteIt/UI/Components/LinkWebPreview.swift).
 
 ## Verification and completion policy
 
 For each item, update its status, tick only verified acceptance criteria, and append an implementation record with the date, final product decisions, changed behavior, checks performed, evidence, and remaining limitations. Keep unverified UI behavior explicitly pending.
 
-- Follow [AGENTS.md](../AGENTS.md). Documentation-only work requires path/content checks and `git diff --check`, not an app build.
+- Follow [AGENTS.md](../../AGENTS.md). Documentation-only work requires path/content checks and `git diff --check`, not an app build.
 - For core changes, run meaningful regression tests and build the application. Avoid implementation-mirroring tests for low-impact presentation changes.
-- For gestures, selection, editing, shortcuts, permissions, or paste behavior, package a Developer ID–signed arm64 build, install it in Applications, launch it, and verify the installed signing authority. Follow [the packaging guide](mac-packaging.md); local verification may skip notarization.
+- For gestures, selection, editing, shortcuts, permissions, or paste behavior, package a Developer ID–signed arm64 build, install it in Applications, launch it, and verify the installed signing authority. Follow [the packaging guide](../mac-packaging.md); local verification may skip notarization.
 - Use synthetic clips and temporary test stores. Never clear real history, reset user permissions, or expose clipboard content to make a test easier.
 - Test applicable permission states using available environments without resetting existing grants. If a state cannot be exercised, record it as unverified.
 - Check the relevant text/rich-text/image/file cases, focus restoration, clipboard self-capture suppression, and interaction with Stack.
@@ -327,7 +327,7 @@ Collect a baseline before changing the relevant journey, then repeat the same ta
 | Edit once and reuse the original afterward | Accidental saves; ability to find the original | Temporary changes do not damage historical content |
 | Remove and restore a synthetic saved clip | Scope prediction; undo success; membership preservation | User expectations match removal and restoration |
 
-Measure destination success only through the controlled exercise or direct observation. Clipboard staging and synthesized paste events are proxy signals. Any optional instrumentation must follow [the analytics policy](analytics.md), use permitted metadata only, and respect opt-out; do not collect content, search terms, or destination text.
+Measure destination success only through the controlled exercise or direct observation. Clipboard staging and synthesized paste events are proxy signals. Any optional instrumentation must follow [the analytics policy](../analytics.md), use permitted metadata only, and respect opt-out; do not collect content, search terms, or destination text.
 
 ## Implementation record
 
@@ -342,7 +342,7 @@ Implementation is complete in source. The table deliberately remains **Implement
 - Added an Accessibility explanation and settings entry point. Permission is refreshed on app activation and before paste attempts. The unavailable-permission path copies a single clip, preserves the selection, and explains manual Command–V in a dismissible dialog with Return to App and Enable Direct Paste actions. Write failures show a dialog with Retry.
 - Clipboard content is prepared before replacement. Missing/corrupt image payloads and missing file destinations are rejected before clearing the pasteboard. Successful writes still notify the capture-suppression callback; a failed replacement attempts to restore the previous snapshot.
 - Direct paste checks destination identity and permission before each item. Recovery retains the pending selection and browsing context. Successful feedback says a paste request was sent, without claiming destination acceptance.
-- Added scope-specific removal actions that name the folder, a confirmed Delete Everywhere… action, and Undo in a three-second toast plus the existing app menu / Command–Z. The toast pauses on hover, resumes its remaining duration on exit, and floats 12 points above the unchanged panel in a non-key child window. Native Clear Liquid Glass with bright text and localized dimming is used on macOS 26+, with a dark HUD-material fallback; a short message fits a 44-point capsule and a long message wraps into a 56-point rounded rectangle. The toast follows its parent window, clamps to the visible screen, and closes with the timeline. Undo clicks are excluded from outside-click dismissal. Undo has a padded 32-point hit target, a hover highlight, and pressed-state feedback on macOS 15+, with native borderless feedback on macOS 14. First-click events are explicitly enabled and the material ignores hit testing; Reduce Motion removes scaling and animated state changes. The toast does not add a window shadow. See [toast design research](toast-design-research.md) for sources, material tradeoffs, and the distinction between verified APIs and closed-source app internals. Consecutive removals replace the toast; Undo is tied to the matching removal identity and disappears when that identity is no longer available. Successful undo receives a fresh toast. Unpin and folder-submenu removal use the same feedback. Undo retains up to 20 detached snapshots for 30 seconds each in the running session, restores membership and order, avoids duplicates after recopy, and protects attachment paths against concurrent blob pruning. The snapshot lifetime ends on expiry, restart, or confirmed bulk cleanup. Delete Everywhere invalidates related undo entries while retaining unrelated ones.
+- Added scope-specific removal actions that name the folder, a confirmed Delete Everywhere… action, and Undo in a three-second toast plus the existing app menu / Command–Z. The toast pauses on hover, resumes its remaining duration on exit, and floats 12 points above the unchanged panel in a non-key child window. Native Clear Liquid Glass with bright text and localized dimming is used on macOS 26+, with a dark HUD-material fallback; a short message fits a 44-point capsule and a long message wraps into a 56-point rounded rectangle. The toast follows its parent window, clamps to the visible screen, and closes with the timeline. Undo clicks are excluded from outside-click dismissal. Undo has a padded 32-point hit target, a hover highlight, and pressed-state feedback on macOS 15+, with native borderless feedback on macOS 14. First-click events are explicitly enabled and the material ignores hit testing; Reduce Motion removes scaling and animated state changes. The toast does not add a window shadow. See [toast design research](../archive/2026-09-toast-design-research.md) for sources, material tradeoffs, and the distinction between verified APIs and closed-source app internals. Consecutive removals replace the toast; Undo is tied to the matching removal identity and disappears when that identity is no longer available. Successful undo receives a fresh toast. Unpin and folder-submenu removal use the same feedback. Undo retains up to 20 detached snapshots for 30 seconds each in the running session, restores membership and order, avoids duplicates after recopy, and protects attachment paths against concurrent blob pruning. The snapshot lifetime ends on expiry, restart, or confirmed bulk cleanup. Delete Everywhere invalidates related undo entries while retaining unrelated ones.
 - Cleanup and shorter retention use a review sheet showing the affected count and saved-content scope. Cancelling does not apply the proposed retention change. Confirmation deletes only the reviewed IDs, preserves newly captured records, and rechecks saved membership when saved clips should be retained. Folder records survive bulk content cleanup.
 - Updated all four README versions, the copy tutorial, and 42 localization keys across all nine supported languages. The screenshot renderer uses the same panel height as the production timeline.
 
@@ -358,7 +358,7 @@ Implementation is complete in source. The table deliberately remains **Implement
 **Signed installation and remaining interaction checks**
 
 - Packaged arm64 using `package-release.sh --variant arm64 --skip-notarize --skip-dmg` and installed at `/Applications/Paste It.app`, with a temporary backup of the previous app. Verified `Developer ID Application: Yipeng Zhang (6K42AAA3AH)` and launched the installed app (final CodeDirectory hash: `9748ca2a94eaf0b0ee614b1da2c357239ec71afe`). No version bump, release, database reset, or permission reset was performed.
-- The local MCP renderer can now exercise a removal in its temporary history and include the real toast in the capture. The final signed build is checked with [a short-message capsule](product-experience-evidence/toast-glass.png) and [a long-folder-name toast](product-experience-evidence/toast-glass-long.png). These use synthetic records and leave main history and the clipboard untouched. The timeline remains 320 points high; captures expand only to include the separate toast window and its surrounding margin.
+- The local MCP renderer can now exercise a removal in its temporary history and include the real toast in the capture. The final signed build was checked with synthetic renders of a short-message capsule and a long-folder-name toast. These use synthetic records and leave main history and the clipboard untouched. The timeline remains 320 points high; captures expand only to include the separate toast window and its surrounding margin.
 - Earlier Computer Use attempts timed out, and a prior run read the main timeline without modifying records. In this refinement, automatic approval review rejected a fresh accessibility-tree inspection because the real panel could expose private clipboard contents. The final native rendering uses a separate synthetic backdrop window to exclude unrelated desktop content and compare dark, white, and colored backgrounds. No live pointer test was completed. Automated checks exercise the displayed toast callback and verify restoration in a temporary store; these do not substitute for a real mouse click.
 - Still pending: clicking the primary-action selector; actual double-click / numeric / Return delivery and focus restoration; permission-denied and permission-return flows; active-Stack interaction; live toast Undo and hover timing, and destructive-confirmation cancellation; dark-appearance and accessibility-setting checks, plus long-label checks of the settings/confirmation layouts. No live deletion of user records was attempted. Keep the remaining acceptance boxes open until these checks can be performed.
 

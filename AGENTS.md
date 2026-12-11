@@ -55,6 +55,14 @@
 - 新增语言时同步 `Info.plist` 的 `CFBundleLocalizations`；新增或更新文案时检查长文本和中日韩字符的截断、换行。
 - 用户可见功能或快捷键发生变化时，同步受影响的 README 语言版本和专题文档。
 
+## 文档分层与维护
+
+- 目录索引见 [`docs/README.md`](docs/README.md)，分三层维护：
+  - `docs/` 根目录只放与 `main` 实时同步的常青文档与对外契约（`mcp.md`、`analytics.md`、`mac-packaging.md`、`mac-updates.md`、`appcast.xml`、`screenshots/paste-it-history-panel.png`），**不要移动或重命名这些外部引用路径**。
+  - `docs/ops/` 存放内部看板与活跃路线图（[`roadmap.md`](docs/ops/roadmap.md)、[`analytics-dashboard.md`](docs/ops/analytics-dashboard.md)）。
+  - `docs/archive/YYYY-MM-*.md` 存放冻结的历史调研与阶段验收记录；归档后只读不改，除追溯历史决策外无需读取或回填状态。
+- 实施草稿、临时验收截图（PNG）和市场宣传策划不提交进 `docs/`（社媒/推广类文档维护在本地 Obsidian 知识库）。
+
 ## 按改动范围验证
 
 所有命令默认在仓库根目录执行。
