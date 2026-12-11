@@ -63,6 +63,12 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         panel?.isVisible == true
     }
 
+    var visibleScreen: NSScreen? {
+        guard let panel, panel.isVisible else { return nil }
+        let center = NSPoint(x: panel.frame.midX, y: panel.frame.midY)
+        return NSScreen.screens.first(where: { $0.frame.contains(center) }) ?? panel.screen
+    }
+
     /// Build the hosting view and force one off-screen layout so the first ⇧⌘V isn't a cold mount.
     func prewarm() {
         guard panel == nil else { return }
@@ -297,6 +303,9 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         panel.onMoveSelection = { [weak appState] direction in
             appState?.moveTimelineSelection(direction)
         }
+        panel.onPlainPasteSelection = { [weak appState] in
+            appState?.plainPasteSelectionRequest += 1
+        }
         panel.delegate = self
         panel.isMovableByWindowBackground = false
         panel.backgroundColor = .clear
@@ -328,6 +337,9 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     }
 
     private func screenForCurrentFocus() -> NSScreen? {
+        if let tutorialScreen = onboardingWindowController?.activeTutorialScreen {
+            return tutorialScreen
+        }
         let mouseLocation = NSEvent.mouseLocation
         return NSScreen.screens.first { screen in
             screen.frame.contains(mouseLocation)
@@ -445,24 +457,35 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
 
 private final class FloatingTimelinePanel: NSPanel {
     var onMoveSelection: ((TimelineSelectionDirection) -> Void)?
+    var onPlainPasteSelection: (() -> Void)?
 
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown, isKeyWindow, attachedSheet == nil,
-           !(firstResponder is NSText),
-           event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty,
-           let onMoveSelection {
-            switch Int(event.keyCode) {
-            case kVK_LeftArrow:
-                onMoveSelection(.previous)
+           !(firstResponder is NSText) {
+            let mods = event.modifierFlags.intersection([.command, .control, .option, .shift])
+            if mods.isEmpty, let onMoveSelection {
+                switch Int(event.keyCode) {
+                case kVK_LeftArrow:
+                    onMoveSelection(.previous)
+                    return
+                case kVK_RightArrow:
+                    onMoveSelection(.next)
+                    return
+                default:
+                    break
+                }
+            } else if mods == [.shift],
+                      (Int(event.keyCode) == kVK_Return || Int(event.keyCode) == kVK_ANSI_KeypadEnter),
+                      let onPlainPasteSelection {
+                // AppKit skips `performKeyEquivalent` and `defaultButtonCell` for shift-only Return,
+                // so dispatch ⇧Return directly from the key panel instead of a hidden SwiftUI Button.
+                if !event.isARepeat {
+                    onPlainPasteSelection()
+                }
                 return
-            case kVK_RightArrow:
-                onMoveSelection(.next)
-                return
-            default:
-                break
             }
         }
         super.sendEvent(event)

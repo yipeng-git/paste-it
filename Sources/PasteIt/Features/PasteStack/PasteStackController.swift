@@ -222,6 +222,10 @@ final class PasteStackController: ObservableObject {
         return L10n.tr("stack.open", default: "Open Paste Stack")
     }
 
+    var hasActivePasteInterceptTap: Bool {
+        eventTap != nil
+    }
+
     func ensureAccessibilityIfNeeded() {
         SystemPasteSynthesizer.ensureAccessibilityIfNeeded(didPrompt: &didPromptForAccessibility)
     }

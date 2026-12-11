@@ -898,6 +898,809 @@ STRINGS.update({
         "en": "Start Using Paste It",
         "zh-Hans": "开始使用 Paste It",
         "ja": "Paste It を使い始める"
+    },
+    # Modernized 5-page Settings UI
+    "settings.tab.historyStorage": {
+        "en": "History & Storage",
+        "zh-Hans": "历史与存储",
+        "ja": "履歴とストレージ"
+    },
+    "settings.tab.stackFolders": {
+        "en": "Stack & Folders",
+        "zh-Hans": "堆栈与文件夹",
+        "ja": "スタックとフォルダ"
+    },
+    "settings.tab.privacyIntegrations": {
+        "en": "Privacy & Integrations",
+        "zh-Hans": "隐私与集成",
+        "ja": "プライバシーと連携"
+    },
+    "settings.sidebar.historyStorage": {
+        "en": "History & Storage",
+        "zh-Hans": "历史与存储",
+        "ja": "履歴とストレージ"
+    },
+    "settings.sidebar.stackFolders": {
+        "en": "Stack & Folders",
+        "zh-Hans": "堆栈与文件夹",
+        "ja": "スタックとフォルダ"
+    },
+    "settings.sidebar.privacyIntegrations": {
+        "en": "Privacy & Integrations",
+        "zh-Hans": "隐私与集成",
+        "ja": "プライバシーと連携"
+    },
+    "settings.defaultBadge": {
+        "en": "Default",
+        "zh-Hans": "默认",
+        "ja": "既定"
+    },
+    "settings.pasteCardSubtitle": {
+        "en": "Double-click, Return, or ⌘1–9 pastes straight into your active app.",
+        "zh-Hans": "双击、按 Return 或 ⌘1–9 直接贴入当前活跃应用。",
+        "ja": "ダブルクリック・Return・⌘1–9 で現在のアプリへ直接ペーストします。"
+    },
+    "settings.copyCardSubtitle": {
+        "en": "Writes to the clipboard without Accessibility; press ⌘V yourself.",
+        "zh-Hans": "无需辅助功能权限，仅写入剪贴板后由你手动按 ⌘V。",
+        "ja": "アクセシビリティ不要でクリップボードにコピーし、手動で ⌘V を押します。"
+    },
+    "settings.permissionReadyDetail": {
+        "en": "Accessibility is granted for one-step paste, ⌃⌘V plain paste, and Paste Stack.",
+        "zh-Hans": "已授予辅助功能权限，支持一步直贴、⌃⌘V 纯文本粘贴与粘贴堆栈。",
+        "ja": "アクセシビリティが許可されており、直接ペースト・⌃⌘V・ペーストスタックが利用可能です。"
+    },
+    "settings.statusReady": {
+        "en": "Ready",
+        "zh-Hans": "已就绪",
+        "ja": "有効"
+    },
+    "settings.shortcutPauseCapture": {
+        "en": "Pause / Resume Capture (in menu)",
+        "zh-Hans": "暂停 / 恢复捕获（菜单内）",
+        "ja": "キャプチャの一時停止 / 再開（メニュー内）"
+    },
+    "settings.storageQuotaSummary": {
+        "en": "of %@ attachment limit · %lld clips",
+        "zh-Hans": "/ %@ 附件上限 · 共 %lld 项",
+        "ja": "/ 添付上限 %@ · %lld 件"
+    },
+    "settings.storageAttachments": {
+        "en": "Attachments",
+        "zh-Hans": "原图与文件",
+        "ja": "添付ファイル"
+    },
+    "settings.storageThumbnails": {
+        "en": "Thumbnails",
+        "zh-Hans": "缩略图",
+        "ja": "サムネイル"
+    },
+    "settings.storageDatabase": {
+        "en": "Text & Index",
+        "zh-Hans": "文本与索引",
+        "ja": "テキストと索引"
+    },
+    "settings.storageLimitLabel": {
+        "en": "Attachment storage limit",
+        "zh-Hans": "附件存储容量上限",
+        "ja": "添付ファイルの保存上限"
+    },
+    "settings.cleanupUnsavedLabel": {
+        "en": "Unsaved timeline clips",
+        "zh-Hans": "未收藏的普通历史项",
+        "ja": "未保存の通常履歴"
+    },
+    "settings.cleanupEverythingLabel": {
+        "en": "Everything including Pinned & folders",
+        "zh-Hans": "包含已固定和文件夹在内的全部记录",
+        "ja": "ピン留めとフォルダを含むすべての履歴"
+    },
+    "settings.stackFifoCardSubtitle": {
+        "en": "Pastes in the order you copied — ideal for filling multi-field forms.",
+        "zh-Hans": "按你复制的先后顺序依次粘贴，适合连续填表。",
+        "ja": "コピーした順番どおりにペーストします。フォーム入力に最適です。"
+    },
+    "settings.stackLifoCardSubtitle": {
+        "en": "Pastes your most recent copy first, stepping backward through the stack.",
+        "zh-Hans": "优先粘贴最新复制的一项，从栈顶向后依次回退。",
+        "ja": "直近にコピーした項目から逆順でペーストします。"
+    },
+    "folders.previewLabel": {
+        "en": "Timeline Tabs Preview",
+        "zh-Hans": "时间线标签栏预览",
+        "ja": "タイムラインタブのプレビュー"
+    },
+    "folders.pinnedSubtitle": {
+        "en": "Built-in tab · Pin or unpin from any clip",
+        "zh-Hans": "系统内置标签 · 可在任意剪贴项上固定或取消固定",
+        "ja": "標準タブ · 各項目のメニューからピン留め / 解除"
+    },
+    "folders.quotaCount": {
+        "en": "%lld of %lld custom folders used",
+        "zh-Hans": "已使用 %lld / %lld 个自定义文件夹",
+        "ja": "カスタムフォルダ %lld / %lld 個を使用中"
+    },
+    "privacy.protectedInlineBadge": {
+        "en": "Password & transient pasteboard markers are skipped automatically",
+        "zh-Hans": "密码字段与临时剪贴板标记已默认全局自动跳过",
+        "ja": "パスワードや一時クリップのマーカーは自動的にスキップされます"
+    },
+    "privacy.mcpSection": {
+        "en": "Local MCP Server",
+        "zh-Hans": "本地 MCP 服务",
+        "ja": "ローカル MCP サーバー"
+    },
+    "privacy.mcpEnable": {
+        "en": "Enable local MCP server",
+        "zh-Hans": "启用本地 MCP 服务",
+        "ja": "ローカル MCP サーバーを有効にする"
+    },
+    "privacy.mcpReadOnlyBadge": {
+        "en": "Loopback · Read-only",
+        "zh-Hans": "仅本机 · 只读",
+        "ja": "ローカル限定 · 読み取り専用"
+    },
+    "privacy.mcpCopied": {
+        "en": "Copied",
+        "zh-Hans": "已复制",
+        "ja": "コピー済み"
+    },
+    "privacy.mcpFooter": {
+        "en": "Lets local AI agents search and read your clipboard history over 127.0.0.1 while Paste It is running. Timeline, capture, and settings modification are never exposed.",
+        "zh-Hans": "允许本机 AI Agent 在 Paste It 运行期间通过 127.0.0.1 搜索和读取历史记录。不暴露时间线、采集或设置的修改能力。",
+        "ja": "Paste It の起動中、127.0.0.1 経由でローカル AI エージェントによる履歴の検索・読み取りを許可します。履歴や設定の変更権限は公開されません。"
+    },
+    "settings.unlimitedByStorage": {
+        "en": "Unlimited (by storage limit)",
+        "zh-Hans": "不限条数（按存储空间控制）",
+        "ja": "無制限（ストレージ上限で管理）"
+    },
+    "settings.newMaxItemsNotice": {
+        "en": "New item limit: %@",
+        "zh-Hans": "新的条数上限：%@",
+        "ja": "新しい件数上限：%@"
+    },
+    "settings.sidebarCapturing": {
+        "en": "Capturing",
+        "zh-Hans": "监听中",
+        "ja": "キャプチャ中"
+    },
+    "settings.sidebarPaused": {
+        "en": "Capture Paused",
+        "zh-Hans": "已暂停捕获",
+        "ja": "一時停止中"
+    },
+    "settings.sidebarClipCount": {
+        "en": "%lld clips on this Mac",
+        "zh-Hans": "本机已存 %lld 项",
+        "ja": "この Mac に %lld 件保存"
+    },
+    "settings.guidePracticeBadge": {
+        "en": "Hands-on",
+        "zh-Hans": "动手实操",
+        "ja": "体験練習"
+    },
+    "settings.guidePracticeTitle": {
+        "en": "Hands-On Practice",
+        "zh-Hans": "新手实操练习",
+        "ja": "基本操作を練習"
+    },
+    "settings.guidePracticeSubtitle": {
+        "en": "Try copying, opening with ⇧⌘V, and pasting into a live practice box.",
+        "zh-Hans": "在互动输入框中亲手练习复制、⇧⌘V 呼出面板与一键粘贴。",
+        "ja": "練習用の入力欄でコピー、⇧⌘V で表示、ペーストを実際に試せます。"
+    },
+    "settings.guideTourTitle": {
+        "en": "Power Features Lab",
+        "zh-Hans": "进阶技巧实验室",
+        "ja": "応用機能ラボ"
+    },
+    "settings.guideLabBadge": {
+        "en": "4 Skills",
+        "zh-Hans": "4 关实操",
+        "ja": "4つの実践"
+    },
+    "settings.guideLabSubtitle": {
+        "en": "Hands-on playground for Space preview, inline editing, multi-select, and Paste Stack.",
+        "zh-Hans": "亲手实操空格预览、就地编辑、⌘ 多选连贴与粘贴堆栈。",
+        "ja": "スペースプレビュー、編集、複数選択、ペーストスタックを実際に操作して体験。"
+    },
+    "common.close": {
+        "en": "Close",
+        "zh-Hans": "关闭",
+        "ja": "閉じる"
+    },
+    "lab.windowTitle": {
+        "en": "Power Features Lab",
+        "zh-Hans": "进阶技巧交互实验室",
+        "ja": "応用機能インタラクティブラボ"
+    },
+    "lab.reset": {
+        "en": "Reset",
+        "zh-Hans": "重置进度",
+        "ja": "リセット"
+    },
+    "lab.allMasteredBadge": {
+        "en": "All 4 Mastered ✓",
+        "zh-Hans": "已全部掌握 4 / 4 ✓",
+        "ja": "4つすべて習得済み ✓"
+    },
+    "lab.masteredCountBadge": {
+        "en": "%lld / 4 Mastered",
+        "zh-Hans": "已掌握 %lld / 4",
+        "ja": "%lld / 4 習得済み"
+    },
+    "lab.tab.previewEdit": {
+        "en": "Space & Edit",
+        "zh-Hans": "预览与编辑",
+        "ja": "プレビューと編集"
+    },
+    "lab.tab.plainPaste": {
+        "en": "Plain Paste",
+        "zh-Hans": "纯文本净化",
+        "ja": "書式なしペースト"
+    },
+    "lab.tab.multiSelect": {
+        "en": "Multi-Select",
+        "zh-Hans": "⌘ 多选连贴",
+        "ja": "複数選択ペースト"
+    },
+    "lab.tab.pasteStack": {
+        "en": "Paste Stack",
+        "zh-Hans": "连续粘贴栈",
+        "ja": "ペーストスタック"
+    },
+    "lab.completedTag": {
+        "en": "Completed ✓",
+        "zh-Hans": "已通关 ✓",
+        "ja": "完了 ✓"
+    },
+    "lab.nextSkill": {
+        "en": "Next Skill →",
+        "zh-Hans": "下一关 →",
+        "ja": "次のスキル →"
+    },
+    "lab.doneButton": {
+        "en": "Done",
+        "zh-Hans": "完成",
+        "ja": "完了"
+    },
+    "lab.orWord": {
+        "en": "or",
+        "zh-Hans": "或",
+        "ja": "または"
+    },
+    "lab.m0.title": {
+        "en": "Preview with Space & Edit Before Pasting",
+        "zh-Hans": "空格大气泡预览 & 粘贴前原地改字",
+        "ja": "スペースでプレビュー＆その場で編集"
+    },
+    "lab.m0.subtitle": {
+        "en": "Press Space to inspect a clip in a large bubble, then press ⌘E (or click the text) to tweak it in place.",
+        "zh-Hans": "按 Space 呼出预览气泡，再按 ⌘E（或直接点击文字）即可原地微调内容并保存。",
+        "ja": "Space で大きなプレビューを表示し、⌘E（またはテキストをクリック）でその場で編集できます。"
+    },
+    "lab.m0.step1Hint": {
+        "en": "Step 1: Press Space to preview",
+        "zh-Hans": "第 1 步：按 Space 呼出预览",
+        "ja": "ステップ 1：Space でプレビュー"
+    },
+    "lab.m0.step2Hint": {
+        "en": "Step 2: Press ⌘E or click text to edit",
+        "zh-Hans": "第 2 步：按 ⌘E 或点文字修改",
+        "ja": "ステップ 2：⌘E またはクリックで編集"
+    },
+    "lab.m0.sampleText": {
+        "en": "Design sync — Thu 3:00 PM · Room B",
+        "zh-Hans": "周四 15:00 产品设计评审 — 3号会议室",
+        "ja": "デザイン定例 — 木曜 15:00 · 会議室B"
+    },
+    "lab.m0.quickEditedText": {
+        "en": "Design sync — Fri 4:30 PM · Online",
+        "zh-Hans": "周五 16:30 产品设计评审 — 线上会议",
+        "ja": "デザイン定例 — 金曜 16:30 · オンライン"
+    },
+    "lab.m0.bubbleHeader": {
+        "en": "Space Preview",
+        "zh-Hans": "Space 预览气泡",
+        "ja": "スペースプレビュー"
+    },
+    "lab.m0.saveEdit": {
+        "en": "Save ↩",
+        "zh-Hans": "保存修改 ↩",
+        "ja": "保存 ↩"
+    },
+    "lab.m0.editButton": {
+        "en": "Edit (⌘E)",
+        "zh-Hans": "编辑 (⌘E)",
+        "ja": "編集 (⌘E)"
+    },
+    "lab.m0.quickTry": {
+        "en": "Quick change:",
+        "zh-Hans": "一键填入示例：",
+        "ja": "サンプル変更："
+    },
+    "lab.m0.pressSpacePrompt": {
+        "en": "Press the Space bar on your keyboard (or click Space below)",
+        "zh-Hans": "按下键盘上的空格键 Space（或点击下方 Space 键帽）",
+        "ja": "キーボードのスペースキーを押してください（または下の Space をクリック）"
+    },
+    "lab.m0.updatedTag": {
+        "en": "Updated",
+        "zh-Hans": "已原地更新",
+        "ja": "更新済み"
+    },
+    "lab.m1.title": {
+        "en": "One-Shot Paste Without Formatting",
+        "zh-Hans": "⌃⌘V 单次纯文本无格式净化粘贴",
+        "ja": "⌃⌘V で一度だけ書式なしペースト"
+    },
+    "lab.m1.subtitle": {
+        "en": "Press ⌃⌘V (or ⇧↩ in the timeline) to strip loud fonts and colors once while keeping your rich clipboard intact.",
+        "zh-Hans": "按 ⌃⌘V（或时间线内按 ⇧↩）剥离大字号与花哨底色，同时完整保留原剪贴板里的富文本。",
+        "ja": "⌃⌘V（タイムライン内では ⇧↩）で装飾を除去して貼り付けつつ、元のリッチテキストも保持します。"
+    },
+    "lab.m1.stepHint": {
+        "en": "Try Option 1 or 2",
+        "zh-Hans": "试试方式 1 或方式 2",
+        "ja": "方法 1 または 2 を試す"
+    },
+    "lab.m1.richSourceTitle": {
+        "en": "Current Clipboard (Rich HTML)",
+        "zh-Hans": "当前剪贴板（带样式富文本）",
+        "ja": "現在のクリップボード（リッチテキスト）"
+    },
+    "lab.m1.richPreserved": {
+        "en": "Original rich clipboard is still preserved!",
+        "zh-Hans": "原剪贴板中的富文本依然完整保留！",
+        "ja": "元のリッチテキストはそのまま保持されています！"
+    },
+    "lab.m1.richWarning": {
+        "en": "Normal ⌘V would paste the giant purple styling.",
+        "zh-Hans": "直接按 ⌘V 会把刺眼的大字号和底色一起贴过去。",
+        "ja": "通常の ⌘V では大きな紫色の装飾まで貼り付けられます。"
+    },
+    "lab.m1.targetDocTitle": {
+        "en": "Email Reply Draft",
+        "zh-Hans": "目标邮件草稿框",
+        "ja": "メール返信の下書き"
+    },
+    "lab.m1.cleanedBadge": {
+        "en": "Plain Text ✓",
+        "zh-Hans": "纯文本已贴入 ✓",
+        "ja": "プレーンテキスト ✓"
+    },
+    "lab.m1.emailGreeting": {
+        "en": "Hi team, quick update:",
+        "zh-Hans": "Hi 团队，同步一下最新进展：",
+        "ja": "お疲れさまです。最新の共有です："
+    },
+    "lab.m1.waitingPlaceholder": {
+        "en": "Press ⌃⌘V (or click below) to paste clean text here…",
+        "zh-Hans": "按下 ⌃⌘V（或点击下方按钮）将纯净文本贴入此处…",
+        "ja": "⌃⌘V を押す（または下をクリック）とプレーンテキストが入ります…"
+    },
+    "lab.m1.tryButton": {
+        "en": "Paste Without Formatting (⌃⌘V)",
+        "zh-Hans": "无格式净化粘贴 (⌃⌘V)",
+        "ja": "書式なしでペースト (⌃⌘V)"
+    },
+    "lab.m2.title": {
+        "en": "⌘-Click Multi-Select Sequential Paste",
+        "zh-Hans": "⌘-点击多选与按序批量连贴",
+        "ja": "⌘-クリック複数選択で順番に一括ペースト"
+    },
+    "lab.m2.subtitle": {
+        "en": "Click multiple cards in any order to assign ① ② ③ badges, then press Return to paste all of them in sequence.",
+        "zh-Hans": "按任意顺序点选多张卡片生成 ① ② ③ 序号徽章，再按 Return 一次性按序输出。",
+        "ja": "複数のカードを好きな順に選んで ① ② ③ の番号を付け、Return で順番どおり一括ペーストします。"
+    },
+    "lab.m2.step1Hint": {
+        "en": "Step 1: Click 2–3 cards below",
+        "zh-Hans": "第 1 步：点选下方 2–3 张卡片",
+        "ja": "ステップ 1：下のカードを2〜3枚選択"
+    },
+    "lab.m2.step2Hint": {
+        "en": "Step 2: Press Return to paste in order",
+        "zh-Hans": "第 2 步：按 Return 按序连贴",
+        "ja": "ステップ 2：Return で順番にペースト"
+    },
+    "lab.m2.card1Label": {
+        "en": "Contact",
+        "zh-Hans": "联系人",
+        "ja": "担当者"
+    },
+    "lab.m2.card2Label": {
+        "en": "Email",
+        "zh-Hans": "邮箱",
+        "ja": "メール"
+    },
+    "lab.m2.card3Label": {
+        "en": "Order ID",
+        "zh-Hans": "工单号",
+        "ja": "注文番号"
+    },
+    "lab.m2.targetTitle": {
+        "en": "Destination Note",
+        "zh-Hans": "目标记录框",
+        "ja": "貼り付け先メモ"
+    },
+    "lab.m2.pasteSelectedButton": {
+        "en": "Paste %lld Items in Order ↩",
+        "zh-Hans": "按顺序粘贴已选 %lld 项 ↩",
+        "ja": "選択した %lld 件を順番にペースト ↩"
+    },
+    "lab.m2.emptyTargetHint": {
+        "en": "Click 2 or 3 cards below (try clicking in reverse order!) and press Return…",
+        "zh-Hans": "在下方点选 2–3 张卡片（试试倒序点选！），然后按 Return…",
+        "ja": "下のカードを2〜3枚クリック（逆順も試せます！）して Return を押してください…"
+    },
+    "lab.m2.plusClick": {
+        "en": "+ Click cards",
+        "zh-Hans": "+ 点选多张卡片",
+        "ja": "+ カードをクリック"
+    },
+    "lab.m3.title": {
+        "en": "Paste Stack Queue for Multi-Field Forms",
+        "zh-Hans": "⇧⌘C Paste Stack 跨应用连续填表队列",
+        "ja": "⇧⌘C ペーストスタックでフォーム連続入力"
+    },
+    "lab.m3.subtitle": {
+        "en": "Press ⇧⌘C to start collecting, copy items into the queue, then press ⌘V repeatedly to fill fields one by one.",
+        "zh-Hans": "按 ⇧⌘C 开启队列，连续复制多项入队；切到表格后只需连按 ⌘V 即可逐项出栈填入。",
+        "ja": "⇧⌘C でキューを開いて複数コピーし、⌘V を繰り返すだけで順番にフォームへ入力できます。"
+    },
+    "lab.m3.step1Hint": {
+        "en": "Step 1: Press ⇧⌘C to open Stack",
+        "zh-Hans": "第 1 步：按 ⇧⌘C 开启收集队列",
+        "ja": "ステップ 1：⇧⌘C でスタックを開く"
+    },
+    "lab.m3.step2Hint": {
+        "en": "Step 2: Press ⌘C or click snippets",
+        "zh-Hans": "第 2 步：按 ⌘C 或点击素材入队",
+        "ja": "ステップ 2：⌘C または項目をクリック"
+    },
+    "lab.m3.step3Hint": {
+        "en": "Step 3: Press ⌘V to pop & paste",
+        "zh-Hans": "第 3 步：连按 ⌘V 逐项出队填表",
+        "ja": "ステップ 3：⌘V で順番に取り出して貼付"
+    },
+    "lab.m3.sampleCity": {
+        "en": "Cupertino, CA",
+        "zh-Hans": "上海市徐汇区",
+        "ja": "東京都渋谷区"
+    },
+    "lab.m3.field1": {
+        "en": "Name",
+        "zh-Hans": "姓名",
+        "ja": "氏名"
+    },
+    "lab.m3.field2": {
+        "en": "Email",
+        "zh-Hans": "邮箱",
+        "ja": "メール"
+    },
+    "lab.m3.field3": {
+        "en": "Location",
+        "zh-Hans": "城市",
+        "ja": "所在地"
+    },
+    "lab.m3.sourceHeader": {
+        "en": "1. Copy fields into the queue (press ⌘C or click):",
+        "zh-Hans": "1. 复制字段送入队列（按 ⌘C 或直接点击）：",
+        "ja": "1. 項目をキューにコピー（⌘C またはクリック）："
+    },
+    "lab.m3.formHeader": {
+        "en": "2. Target form (press ⌘V repeatedly):",
+        "zh-Hans": "2. 目标报名表单（连续按 ⌘V 逐格填入）：",
+        "ja": "2. 入力先フォーム（⌘V を続けて押す）："
+    },
+    "lab.m3.pasteNextButton": {
+        "en": "Paste Next (⌘V)",
+        "zh-Hans": "粘贴下一项 (⌘V)",
+        "ja": "次をペースト (⌘V)"
+    },
+    "lab.m3.awaitingCmdV": {
+        "en": "Waiting for ⌘V…",
+        "zh-Hans": "待按 ⌘V 填入…",
+        "ja": "⌘V 待機中…"
+    },
+    "lab.m3.queueDrained": {
+        "en": "Queue pasted in order ✓",
+        "zh-Hans": "队列已全部粘贴完毕 ✓",
+        "ja": "すべて順番にペースト完了 ✓"
+    },
+    "lab.m3.stackClosed": {
+        "en": "Paste Stack is closed",
+        "zh-Hans": "粘贴堆栈尚未开启",
+        "ja": "スタックは閉じています"
+    },
+    # Live-panel Coach HUD keys
+    "lab.m1.sampleRichText": {
+        "en": "Q4 Launch — Ship Clean Copy",
+        "zh-Hans": "Q4 发布计划 — 一键净化冗余样式",
+        "ja": "Q4 リリース計画 — 装飾を除去して貼り付け"
+    },
+    "lab.spatial.belowTimeline": {
+        "en": "↓ Operate in the real Timeline below",
+        "zh-Hans": "↓ 直接在屏幕下方的真实时间线中操作",
+        "ja": "↓ 画面下の実際のタイムラインで操作"
+    },
+    "lab.spatial.hereAndBelow": {
+        "en": "Practice box below + real Timeline",
+        "zh-Hans": "在下方输入框对比 · 联动底部真实时间线",
+        "ja": "下の入力欄で比較 · 実際のタイムラインと連動"
+    },
+    "lab.spatial.rightStack": {
+        "en": "→ Real Paste Stack opens on the right",
+        "zh-Hans": "→ 屏幕右侧滑出真实 Paste Stack 队列",
+        "ja": "→ 画面右端に実際のペーストスタックが表示"
+    },
+    "lab.capturePausedNotice": {
+        "en": "Clipboard capture is paused — resume it so sample copies appear in the real panels.",
+        "zh-Hans": "剪贴板捕获已暂停 —— 恢复后示例复制才能进入真实面板。",
+        "ja": "クリップボード記録が一時停止中です — 再開すると実際のパネルに反映されます。"
+    },
+    "lab.m0.liveSpaceLabel": {
+        "en": "Open bubble",
+        "zh-Hans": "弹出预览气泡",
+        "ja": "プレビュー表示"
+    },
+    "lab.m0.liveEditLabel": {
+        "en": "Edit text & press Esc",
+        "zh-Hans": "修改文字并按 Esc 保存",
+        "ja": "文字を編集して Esc で保存"
+    },
+    "lab.m0.focusTimeline": {
+        "en": "Timeline ↓",
+        "zh-Hans": "时间线 ↓",
+        "ja": "タイムライン ↓"
+    },
+    "lab.m0.liveSavedPrefix": {
+        "en": "Saved to real Timeline card:",
+        "zh-Hans": "已真实写回底部时间线卡片：",
+        "ja": "実際のタイムラインカードに保存済み："
+    },
+    "lab.m0.liveCurrentPrefix": {
+        "en": "Selected Timeline card:",
+        "zh-Hans": "底部当前选中卡片：",
+        "ja": "選択中のタイムラインカード："
+    },
+    "lab.m1.tryRichFirst": {
+        "en": "Compare:",
+        "zh-Hans": "对比体验：",
+        "ja": "比較："
+    },
+    "lab.m1.vsPlain": {
+        "en": "styled vs",
+        "zh-Hans": "带样式 vs",
+        "ja": "書式あり vs"
+    },
+    "lab.m1.plainTag": {
+        "en": "plain",
+        "zh-Hans": "纯文本",
+        "ja": "書式なし"
+    },
+    "lab.clearBox": {
+        "en": "Clear",
+        "zh-Hans": "清空",
+        "ja": "クリア"
+    },
+    "lab.m1.option1Badge": {
+        "en": "Option 1",
+        "zh-Hans": "方式 1",
+        "ja": "方法 1"
+    },
+    "lab.m1.option1Context": {
+        "en": "In editor:",
+        "zh-Hans": "输入框内：",
+        "ja": "入力欄:"
+    },
+    "lab.m1.option2Badge": {
+        "en": "Option 2",
+        "zh-Hans": "方式 2",
+        "ja": "方法 2"
+    },
+    "lab.m1.option2Context": {
+        "en": "Selected Timeline card:",
+        "zh-Hans": "选中下方时间线卡片：",
+        "ja": "タイムラインでカード選択:"
+    },
+    "lab.m1.option2Action": {
+        "en": "paste plain directly",
+        "zh-Hans": "直接无格式粘贴",
+        "ja": "直接プレーン貼付"
+    },
+    "lab.m1.nowTryPlainHint": {
+        "en": "Styled! Now try plain",
+        "zh-Hans": "已带样式！再试纯文本",
+        "ja": "書式付き！次はプレーン"
+    },
+    "lab.m1.livePlaceholder": {
+        "en": "Rich clip ready! Try Option 1 here (⌘V vs ⌃⌘V), or Option 2 by clicking a card on the Timeline below and pressing ⇧↩…",
+        "zh-Hans": "富文本已就绪！在此框试方式 1（⌘V 对比 ⌃⌘V），或点击下方时间线卡片按 ⇧↩ 试方式 2…",
+        "ja": "リッチテキスト準備完了！ここで方法 1（⌘V と ⌃⌘V）、または下のタイムラインのカードを選んで ⇧↩（方法 2）を試せます…"
+    },
+    "lab.m2.livePromptPrefix": {
+        "en": "Hold",
+        "zh-Hans": "在下方时间线按住",
+        "ja": "下のタイムラインで"
+    },
+    "lab.m2.livePromptMid": {
+        "en": "and click multiple cards, then",
+        "zh-Hans": "点选多张卡片，再按",
+        "ja": "を押しながら複数選び、"
+    },
+    "lab.m2.liveCountZero": {
+        "en": "Select at least 2",
+        "zh-Hans": "请至少点选 2 张",
+        "ja": "2枚以上選択"
+    },
+    "lab.m2.liveCountOne": {
+        "en": "1 selected · click 1 more",
+        "zh-Hans": "已选 1 张 · 再点选 1 张",
+        "ja": "1枚選択中 · もう1枚クリック"
+    },
+    "lab.m2.liveCountNeedMore": {
+        "en": "%lld selected (pick at least 2)",
+        "zh-Hans": "已选 %lld 项（请选至少 2 项）",
+        "ja": "%lld 件選択中（2件以上選択）"
+    },
+    "lab.m2.liveSelectionHeader": {
+        "en": "Timeline Selection Order",
+        "zh-Hans": "底部时间线已选顺序",
+        "ja": "タイムラインの選択順"
+    },
+    "lab.m2.liveEmptySelection": {
+        "en": "⌘-click cards on the Timeline below…",
+        "zh-Hans": "按住 ⌘ 点选下方时间线卡片…",
+        "ja": "下のタイムラインで ⌘-クリック…"
+    },
+    "lab.m2.needTwoWarning": {
+        "en": "⌘-click at least 2 cards first",
+        "zh-Hans": "请先按住 ⌘ 点选至少 2 张卡片",
+        "ja": "先に ⌘-クリックで2枚以上選択してください"
+    },
+    "lab.m2.outputHeader": {
+        "en": "Sequential Paste Output",
+        "zh-Hans": "顺序连贴输出区",
+        "ja": "順番ペースト結果"
+    },
+    "lab.m2.readyPressReturn": {
+        "en": "Ready! Press Return on the Timeline…",
+        "zh-Hans": "已就绪！按 Return 一次性贴入…",
+        "ja": "準備完了！Return で一括ペースト…"
+    },
+    "lab.m2.outputPlaceholder": {
+        "en": "Selected clips will paste here in order…",
+        "zh-Hans": "所选卡片将按顺序贴入此处…",
+        "ja": "選択したカードが順番にここへ入ります…"
+    },
+    "lab.m3.liveQueueBadge": {
+        "en": "Right Stack: %lld · %@",
+        "zh-Hans": "右侧队列：%lld 项 · %@",
+        "ja": "右スタック：%lld 件 · %@"
+    },
+    "lab.m3.copySourceLabel": {
+        "en": "Copy into Stack:",
+        "zh-Hans": "点选或按 ⌘C 入栈：",
+        "ja": "スタックへコピー："
+    },
+    "lab.m3.pressCmdVHere": {
+        "en": "Click & press ⌘V",
+        "zh-Hans": "点击并按 ⌘V",
+        "ja": "クリックして ⌘V"
+    },
+    "lab.axOptionalHint": {
+        "en": "Auto-paste into external apps requires Accessibility.",
+        "zh-Hans": "跨外部应用自动上屏需开启辅助功能权限。",
+        "ja": "外部アプリへの自動ペーストにはアクセシビリティが必要です。"
+    },
+    "lab.m0.footerTip": {
+        "en": "Tip: Space also previews images (with OCR text) and web links.",
+        "zh-Hans": "提示：对图片卡按 Space 还可直接查看与复制 OCR 识别文字。",
+        "ja": "ヒント：画像カードで Space を押すと OCR テキストも確認できます。"
+    },
+    "lab.m1.footerTip": {
+        "en": "Tip: ⌃⌘V strips styles once without overwriting your rich clipboard.",
+        "zh-Hans": "提示：⌃⌘V 只在本次粘贴去格式，剪贴板里原本的富文本仍完整保留。",
+        "ja": "ヒント：⌃⌘V は一度だけ書式を外し、元のリッチテキストはそのまま残します。"
+    },
+    "lab.m2.footerTip": {
+        "en": "Tip: Press ⇧↩ after multi-selecting to paste all clips as plain text.",
+        "zh-Hans": "提示：多选后按 ⇧↩ 可将所有选中卡片一并转为纯文本连贴。",
+        "ja": "ヒント：複数選択後に ⇧↩ を押すとすべてプレーンテキストで貼り付けます。"
+    },
+    "lab.m3.footerTip": {
+        "en": "Tip: Click the ↑/↓ arrow on the right Stack panel to flip FIFO / LIFO order.",
+        "zh-Hans": "提示：点击屏幕右侧队列面板顶部的 ↑/↓ 按钮可随时切换先进先出 / 后进先出。",
+        "ja": "ヒント：右側のスタック上部の ↑/↓ ボタンで FIFO / LIFO の順序を切り替えられます。"
+    },
+    # Tiered Onboarding Completion -> Lab CTA & What's New v4 Upgrade Card
+    "onboarding.v2.done.labTitle": {
+        "en": "Unlock 4 Power Features",
+        "zh-Hans": "继续解锁 4 项进阶技巧",
+        "ja": "4つの応用スキルをさらに体験"
+    },
+    "onboarding.v2.done.labSubtitle": {
+        "en": "Practice Space preview & ⌘E edit, ⌃⌘V plain paste, ⌘-click multi-select, and ⇧⌘C Paste Stack in real panels.",
+        "zh-Hans": "在真实面板里亲手体验 Space 预览原地改字、⌃⌘V 纯文本、⌘ 多选连贴与 ⇧⌘C 粘贴队列。",
+        "ja": "実際のパネルで Space プレビュー＆⌘E 編集、⌃⌘V 書式なし、⌘複数選択、⇧⌘C スタックを体験できます。"
+    },
+    "onboarding.v2.done.labCTA": {
+        "en": "Try Lab",
+        "zh-Hans": "开始体验",
+        "ja": "ラボを開く"
+    },
+    "whatsNew.v4.badge": {
+        "en": "Interactive Experience Update",
+        "zh-Hans": "全新交互体验升级",
+        "ja": "インタラクティブ体験アップデート"
+    },
+    "whatsNew.v4.title": {
+        "en": "Master Paste It Right Inside Live Panels",
+        "zh-Hans": "在真实面板中解锁 4 项高频进阶技巧",
+        "ja": "実際のパネルを操作して4つの応用機能を習得"
+    },
+    "whatsNew.v4.subtitle": {
+        "en": "Your clipboard history and settings are untouched. Spend 1 minute trying 4 power workflows hands-on — click any skill to jump right in:",
+        "zh-Hans": "你的剪贴板历史与偏好设置均完好保留。花 1 分钟亲手实操以下 4 项高阶工作流（点击任一卡片可直接跳转体验）：",
+        "ja": "履歴と設定はそのまま保持されています。1分で4つの便利なワークフローを実際に試してみましょう（カードをクリックで直接開始）："
+    },
+    "whatsNew.v4.card1Title": {
+        "en": "Space Preview & Inline Edit",
+        "zh-Hans": "Space 预览与 ⌘E 原地改字",
+        "ja": "Space プレビュー＆⌘E 編集"
+    },
+    "whatsNew.v4.card1Subtitle": {
+        "en": "Peek full content above the timeline and press ⌘E to edit text in place.",
+        "zh-Hans": "在时间线上方弹出大号气泡预览，粘贴前直接按 ⌘E 修改文字并保存。",
+        "ja": "タイムライン上で全文をプレビューし、⌘E で貼り付け前にその場で編集・保存。"
+    },
+    "whatsNew.v4.card2Title": {
+        "en": "One-Shot Plain Paste",
+        "zh-Hans": "⌃⌘V 单次纯文本净化",
+        "ja": "⌃⌘V 書式なしペースト"
+    },
+    "whatsNew.v4.card2Subtitle": {
+        "en": "Strip loud web fonts and colors once while keeping your rich clipboard intact.",
+        "zh-Hans": "一键剥离网页与文档的花哨字号底色，同时完整保留原富文本剪贴板。",
+        "ja": "一度だけ余分なフォントや色を除去し、元のリッチテキストはそのまま保持。"
+    },
+    "whatsNew.v4.card3Title": {
+        "en": "⌘-Click Sequential Paste",
+        "zh-Hans": "⌘-点击多选顺序连贴",
+        "ja": "⌘-クリック複数選択ペースト"
+    },
+    "whatsNew.v4.card3Subtitle": {
+        "en": "Select multiple timeline cards and press Return to paste them all in order.",
+        "zh-Hans": "按住 ⌘ 在时间线点选多张卡片，按 Return 一次性按顺序批量输出。",
+        "ja": "タイムラインで複数のカードを選び、Return で順番どおり一括ペースト。"
+    },
+    "whatsNew.v4.card4Title": {
+        "en": "Paste Stack Queue",
+        "zh-Hans": "⇧⌘C 连续粘贴队列",
+        "ja": "⇧⌘C ペーストスタック"
+    },
+    "whatsNew.v4.card4Subtitle": {
+        "en": "Collect multiple fields into the side rail, then press ⌘V repeatedly to fill forms.",
+        "zh-Hans": "开启右侧收集队列连续复制多项，切到表单后只需连按 ⌘V 逐格填入。",
+        "ja": "右端のキューに複数項目を集め、フォームで ⌘V を繰り返すだけで順番に入力。"
+    },
+    "whatsNew.v4.replayBasics": {
+        "en": "Replay 30s Basics",
+        "zh-Hans": "重温 30 秒新版基础引导",
+        "ja": "30秒の基本ガイドを見る"
+    },
+    "whatsNew.v4.later": {
+        "en": "Later",
+        "zh-Hans": "稍后再说",
+        "ja": "あとで"
+    },
+    "whatsNew.v4.tryLabButton": {
+        "en": "Try Power Features Lab →",
+        "zh-Hans": "体验 4 项进阶技巧 →",
+        "ja": "応用機能ラボを試す →"
     }
 })
 

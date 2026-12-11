@@ -288,4 +288,40 @@ struct ProductExperienceTests {
         _ = f.store.undoLastRemoval()
         #expect(board.itemIDs == [newer.id, olderID])
     }
+
+    @Test func unlimitedItemCountPrunesOnlyAttachmentQuotaOverflowAndProtectsSaved() throws {
+        let f = Fixture()
+        defer { f.close() }
+
+        f.settings.maxHistoryItems = 0 // Unlimited item count
+        f.settings.maxBlobMegabytes = 1 // 1 MB attachment quota
+
+        let pinnedImage = f.clip("Pinned synthetic image", age: 120, type: .image)
+        let pinnedBlob = try f.store.blobStore.store(data: Data(repeating: 0x11, count: 800 * 1024), preferredExtension: "png")
+        pinnedImage.blobRelativePath = pinnedBlob
+        f.store.pinToPinnedBoard(pinnedImage)
+
+        let olderUnsavedImage = f.clip("Older unsaved image", age: 90, type: .image)
+        let olderBlob = try f.store.blobStore.store(data: Data(repeating: 0x22, count: 700 * 1024), preferredExtension: "png")
+        olderUnsavedImage.blobRelativePath = olderBlob
+
+        let newerUnsavedImage = f.clip("Newer unsaved image", age: 30, type: .image)
+        let newerBlob = try f.store.blobStore.store(data: Data(repeating: 0x33, count: 600 * 1024), preferredExtension: "png")
+        newerUnsavedImage.blobRelativePath = newerBlob
+
+        let plainTextClip = f.clip("Lightweight text survives unlimited count", age: 200)
+
+        // Total unsaved attachments = 1.3 MB (> 1 MB quota); olderUnsavedImage should be pruned,
+        // while newerUnsavedImage, plainTextClip, and pinnedImage (plus its blob) survive.
+        f.store.pruneHistory(force: true)
+
+        let survivingIDs = Set(f.store.clips.map(\.id))
+        #expect(survivingIDs.contains(pinnedImage.id))
+        #expect(survivingIDs.contains(newerUnsavedImage.id))
+        #expect(survivingIDs.contains(plainTextClip.id))
+        #expect(!survivingIDs.contains(olderUnsavedImage.id))
+        #expect(f.store.blobStore.data(for: pinnedBlob) != nil)
+        #expect(f.store.blobStore.data(for: newerBlob) != nil)
+        #expect(f.store.blobStore.data(for: olderBlob) == nil)
+    }
 }

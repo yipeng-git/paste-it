@@ -83,6 +83,8 @@ final class AppState: ObservableObject {
     @Published var previewClip: ClipItem?
     /// Bumped to ask the open preview bubble to enter text-editing mode.
     @Published var previewEditRequest: Int = 0
+    /// Bumped when ⇧Return is pressed on the timeline panel to paste the selection as plain text.
+    @Published var plainPasteSelectionRequest: Int = 0
 
     let settings: AppSettings
     let historyStore: HistoryStore

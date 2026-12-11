@@ -1,6 +1,7 @@
 import AppKit
 import Carbon
 import Foundation
+import PasteItCore
 
 /// Registers system-wide hotkeys via Carbon, which is more reliable than
 /// `NSEvent.addGlobalMonitorForEvents` for menu-bar apps (especially unsigned
@@ -11,6 +12,8 @@ final class HotkeyManager {
     private let togglePasteStack: () -> Void
     private let pastePlain: () -> Bool
     private let editSelected: () -> Bool
+    var openSettings: (() -> Void)?
+    var onChordTriggered: (([InteractiveKeyToken]) -> Void)?
 
     private var eventHandler: EventHandlerRef?
     private var hotKeyShow: EventHotKeyRef?
@@ -147,10 +150,13 @@ final class HotkeyManager {
         Task { @MainActor in
             switch HotKeyID(rawValue: hotKeyID.id) {
             case .showTimeline:
+                self.onChordTriggered?([.shift, .command, .v])
                 self.showTimeline()
             case .togglePasteStack:
+                self.onChordTriggered?([.shift, .command, .c])
                 self.togglePasteStack()
             case .pastePlain:
+                self.onChordTriggered?([.control, .command, .v])
                 _ = self.pastePlain()
             case nil:
                 break
@@ -179,7 +185,18 @@ final class HotkeyManager {
            !flags.contains(.shift),
            !flags.contains(.option),
            event.keyCode == UInt16(kVK_ANSI_V) {
+            onChordTriggered?([.control, .command, .v])
             return pastePlain()
+        }
+
+        // ⌘, opens the unified SettingsWindowController window while Paste It is key.
+        if !flags.contains(.shift),
+           !flags.contains(.option),
+           !flags.contains(.control),
+           event.keyCode == UInt16(kVK_ANSI_Comma),
+           let openSettings {
+            openSettings()
+            return true
         }
 
         // ⌘E opens the editor for the currently selected clip while the panel is key.
@@ -196,9 +213,11 @@ final class HotkeyManager {
 
         switch Int(event.keyCode) {
         case kVK_ANSI_V:
+            onChordTriggered?([.shift, .command, .v])
             showTimeline()
             return true
         case kVK_ANSI_C:
+            onChordTriggered?([.shift, .command, .c])
             togglePasteStack()
             return true
         default:

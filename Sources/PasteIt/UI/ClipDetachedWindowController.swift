@@ -117,7 +117,12 @@ final class ClipDetachedWindowController: NSObject, NSWindowDelegate {
         let midX = timeline?.midX ?? visible.midX
         // Panel top in AppKit coords; bubble minY anchors here and grows upward.
         let panelTop = timeline?.maxY ?? (visible.minY + 332)
-        let availableAbove = max(160, visible.maxY - margin - (panelTop + bubbleGap))
+        var maxTop = visible.maxY - margin
+        if let coachFrame = OnboardingWindowController.shared.coachHUDFrameIfActive,
+           coachFrame.minY > panelTop + 160 {
+            maxTop = min(maxTop, coachFrame.minY - 12)
+        }
+        let availableAbove = max(150, maxTop - (panelTop + bubbleGap))
 
         let size = PreviewBubbleMetrics.size(
             for: item,

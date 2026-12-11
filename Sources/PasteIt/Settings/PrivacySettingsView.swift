@@ -7,14 +7,156 @@ struct PrivacySettingsView: View {
     @ObservedObject var settings: AppSettings
 
     @State private var installedApps: [InstalledApp] = []
-    @State private var selectedBundleIDs: Set<String> = []
     @State private var isLoadingApps = false
     @State private var isShowingAddSheet = false
+    @State private var didCopyMCPURL = false
 
     var body: some View {
         Form {
             Section(L10n.tr("settings.group.permissions", default: "System Permissions")) {
-                DirectPastePermissionView()
+                DirectPastePermissionView(showsReadyDetail: true)
+            }
+
+            Section {
+                if ignoredApps.isEmpty {
+                    HStack(spacing: 10) {
+                        Image(systemName: "app.dashed")
+                            .font(.system(size: 16))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 28, height: 28)
+
+                        Text(L10n.tr("privacy.noIgnoredApps", default: "No ignored apps"))
+                            .foregroundStyle(.secondary)
+
+                        Spacer()
+                    }
+                    .padding(.vertical, 4)
+                } else {
+                    ForEach(ignoredApps) { app in
+                        HStack(spacing: 10) {
+                            Image(nsImage: app.icon)
+                                .resizable()
+                                .frame(width: 28, height: 28)
+
+                            if app.name == app.bundleIdentifier {
+                                Text(app.bundleIdentifier)
+                                    .font(.callout.monospaced())
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            } else {
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(app.name)
+                                        .lineLimit(1)
+                                    Text(app.bundleIdentifier)
+                                        .font(.caption2.monospaced())
+                                        .foregroundStyle(.tertiary)
+                                        .lineLimit(1)
+                                }
+                            }
+
+                            Spacer()
+
+                            Button(role: .destructive) {
+                                removeApp(bundleID: app.bundleIdentifier)
+                            } label: {
+                                Image(systemName: "minus.circle")
+                                    .font(.system(size: 13))
+                                    .foregroundStyle(.secondary)
+                                    .frame(width: 24, height: 24)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.borderless)
+                            .help(L10n.tr("privacy.removeApp", default: "Remove App"))
+                        }
+                        .padding(.vertical, 1)
+                        .contextMenu {
+                            Button(L10n.tr("privacy.removeApp", default: "Remove App"), role: .destructive) {
+                                removeApp(bundleID: app.bundleIdentifier)
+                            }
+                        }
+                    }
+                }
+
+                HStack {
+                    HStack(spacing: 6) {
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 12))
+                            .foregroundStyle(.green)
+                        Text(L10n.tr("privacy.protectedInlineBadge", default: "Password & transient pasteboard markers are skipped automatically"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    Button {
+                        isShowingAddSheet = true
+                        loadAppsIfNeeded()
+                    } label: {
+                        Label(L10n.tr("privacy.addApp", default: "Add App"), systemImage: "plus")
+                    }
+                    .controlSize(.small)
+                }
+                .padding(.top, 2)
+            } header: {
+                Text(L10n.tr("privacy.ignoredApps", default: "Ignored Apps"))
+            } footer: {
+                Text(L10n.tr("privacy.ignoredAppsFooter", default: "Copies made in these apps are never saved to history. Use this for password managers and other sensitive apps."))
+            }
+
+            // Local MCP Server (Agent Integration)
+            Section {
+                Toggle(
+                    L10n.tr("privacy.mcpEnable", default: "Enable local MCP server"),
+                    isOn: Binding(
+                        get: { settings.agentAPIEnabled },
+                        set: { enabled in
+                            AppRuntime.shared.setAgentAPIEnabled(enabled, copyURLOnEnable: false)
+                        }
+                    )
+                )
+
+                HStack(spacing: 10) {
+                    Circle()
+                        .fill(settings.agentAPIEnabled ? Color.green : Color.secondary.opacity(0.35))
+                        .frame(width: 8, height: 8)
+
+                    Text(AgentAPIServer.defaultBaseURL)
+                        .font(.system(.caption, design: .monospaced))
+                        .foregroundStyle(settings.agentAPIEnabled ? .primary : .secondary)
+                        .textSelection(.enabled)
+
+                    Text(L10n.tr("privacy.mcpReadOnlyBadge", default: "Loopback · Read-only"))
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 2)
+                        .background(Color.primary.opacity(0.06), in: Capsule())
+
+                    Spacer()
+
+                    Button {
+                        AppRuntime.shared.copyAgentAPIURLAction()
+                        didCopyMCPURL = true
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(1.5))
+                            didCopyMCPURL = false
+                        }
+                    } label: {
+                        if didCopyMCPURL {
+                            Label(L10n.tr("privacy.mcpCopied", default: "Copied"), systemImage: "checkmark")
+                        } else {
+                            Label(L10n.tr("menu.copyMcpURL", default: "Copy MCP URL"), systemImage: "doc.on.doc")
+                        }
+                    }
+                    .controlSize(.small)
+                }
+                .padding(.vertical, 2)
+            } header: {
+                Text(L10n.tr("privacy.mcpSection", default: "Local MCP Server"))
+            } footer: {
+                Text(L10n.tr("privacy.mcpFooter", default: "Lets local AI agents search and read your clipboard history over 127.0.0.1 while Paste It is running. Timeline, capture, and settings modification are never exposed."))
             }
 
             Section {
@@ -77,78 +219,6 @@ struct PrivacySettingsView: View {
                     )
                 )
             }
-
-            Section {
-                if ignoredApps.isEmpty {
-                    Text(L10n.tr("privacy.noIgnoredApps", default: "No ignored apps"))
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.vertical, 8)
-                } else {
-                    List(selection: $selectedBundleIDs) {
-                        ForEach(ignoredApps) { app in
-                            HStack(spacing: 10) {
-                                Image(nsImage: app.icon)
-                                    .resizable()
-                                    .frame(width: 28, height: 28)
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(app.name)
-                                    Text(app.bundleIdentifier)
-                                        .font(.caption2)
-                                        .foregroundStyle(.tertiary)
-                                        .lineLimit(1)
-                                }
-                            }
-                            .tag(app.bundleIdentifier)
-                        }
-                    }
-                    .frame(minHeight: 140, maxHeight: 220)
-                    .listStyle(.plain)
-                }
-
-                HStack(spacing: 0) {
-                    Button {
-                        isShowingAddSheet = true
-                        loadAppsIfNeeded()
-                    } label: {
-                        Image(systemName: "plus")
-                            .frame(width: 28, height: 22)
-                    }
-                    .buttonStyle(.borderless)
-                    .help(L10n.tr("privacy.addApp", default: "Add App"))
-
-                    Divider()
-                        .frame(height: 16)
-
-                    Button {
-                        removeSelectedApps()
-                    } label: {
-                        Image(systemName: "minus")
-                            .frame(width: 28, height: 22)
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(selectedBundleIDs.isEmpty)
-                    .help(L10n.tr("privacy.removeApp", default: "Remove App"))
-
-                    Spacer()
-                }
-                .padding(.top, 2)
-            } header: {
-                Text(L10n.tr("privacy.ignoredApps", default: "Ignored Apps"))
-            } footer: {
-                Text(L10n.tr("privacy.ignoredAppsFooter", default: "Copies made in these apps are never saved to history. Use this for password managers and other sensitive apps."))
-            }
-
-            Section {
-                Text(L10n.tr("privacy.protectedBlurb", default: "Sensitive clipboard markers from apps — such as password fields and temporary clips — are ignored automatically."))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } header: {
-                Text(L10n.tr("privacy.protectedContent", default: "Protected Content"))
-            } footer: {
-                Text(L10n.tr("privacy.protectedFooter", default: "Ignored Apps skip everything from a whole app. Protected Content skips only marked sensitive pasteboard data, from any app."))
-            }
         }
         .formStyle(.grouped)
         .sheet(isPresented: $isShowingAddSheet) {
@@ -182,11 +252,10 @@ struct PrivacySettingsView: View {
         }
     }
 
-    private func removeSelectedApps() {
+    private func removeApp(bundleID: String) {
         var next = settings.ignoredBundleIdentifiers
-        next.subtract(selectedBundleIDs)
+        next.remove(bundleID)
         settings.ignoredBundleIdentifiers = next
-        selectedBundleIDs.removeAll()
     }
 
     private func loadAppsIfNeeded() {

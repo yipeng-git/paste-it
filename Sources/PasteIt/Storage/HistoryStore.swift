@@ -104,12 +104,50 @@ final class HistoryStore: ObservableObject {
         return clips.filter { $0.pinboardIDs.isEmpty && $0.createdAt < cutoff }
     }
 
+    func maxItemsCandidates(_ maxItems: Int) -> [ClipItem] {
+        guard HistoryItemLimitPreset.enforcesCountLimit(maxItems) else { return [] }
+        let unsaved = clips.filter { $0.pinboardIDs.isEmpty }
+        return Array(unsaved.dropFirst(maxItems))
+    }
+
+    func storageOverflowCandidates(maxMegabytes: Int, excluding excludedIDs: Set<UUID> = []) -> [ClipItem] {
+        let limitBytes = Int64(max(1, maxMegabytes)) * 1024 * 1024
+        var runningBytes: Int64 = 0
+        var overflow: [ClipItem] = []
+
+        // `clips` is ordered newest `lastUsedAt` first; keep newest attachment clips within quota.
+        for item in clips where item.pinboardIDs.isEmpty && !excludedIDs.contains(item.id) {
+            let paths = item.attachmentPaths
+            guard !paths.isEmpty else { continue }
+            let itemBytes = blobStore.totalBytes(for: paths)
+            guard itemBytes > 0 else { continue }
+            if runningBytes + itemBytes > limitBytes {
+                overflow.append(item)
+            } else {
+                runningBytes += itemBytes
+            }
+        }
+        return overflow
+    }
+
     func pruneCandidates() -> [ClipItem] {
         let unsaved = clips.filter { $0.pinboardIDs.isEmpty }
         let expired = Set(retentionCandidates(settings.keepHistory).map(\.id))
         let remaining = unsaved.filter { !expired.contains($0.id) }
-        let overflow = Set(remaining.dropFirst(max(0, settings.maxHistoryItems)).map(\.id))
-        return unsaved.filter { expired.contains($0.id) || overflow.contains($0.id) }
+        let countOverflow: Set<UUID>
+        if HistoryItemLimitPreset.enforcesCountLimit(settings.maxHistoryItems) {
+            countOverflow = Set(remaining.dropFirst(settings.maxHistoryItems).map(\.id))
+        } else {
+            countOverflow = []
+        }
+        let storageOverflow = Set(
+            storageOverflowCandidates(
+                maxMegabytes: settings.maxBlobMegabytes,
+                excluding: expired.union(countOverflow)
+            ).map(\.id)
+        )
+        let toRemove = expired.union(countOverflow).union(storageOverflow)
+        return unsaved.filter { toRemove.contains($0.id) }
     }
 
     /// Delete exactly the reviewed set. New captures after the confirmation opened survive.
@@ -118,8 +156,12 @@ final class HistoryStore: ObservableObject {
         let victims = clips.filter { ids.contains($0.id) && (!keepSaved || $0.pinboardIDs.isEmpty) }
         let victimIDs = Set(victims.map(\.id))
         let victimKeys = Set(victims.map(\.duplicateContentKey))
+        let candidateAttachmentPaths = victims.reduce(into: Set<String>()) { $0.formUnion($1.attachmentPaths) }
         for board in pinboards { board.itemIDs.removeAll { victimIDs.contains($0) } }
-        for item in victims { context.delete(item) }
+        for item in victims {
+            removeFromIndexes(item)
+            context.delete(item)
+        }
         guard saveQuietly() else {
             context.rollback()
             refresh()
@@ -133,6 +175,8 @@ final class HistoryStore: ObservableObject {
             updateRemovalProtection()
         }
         clips.removeAll { victimIDs.contains($0.id) }
+        syncLiveAttachmentProtection()
+        removeUnreferencedAttachmentFiles(candidates: candidateAttachmentPaths)
         rebuildIndexes()
         notifyChange()
         return true
@@ -849,6 +893,7 @@ final class HistoryStore: ObservableObject {
             pinboard.itemIDs.insert(item.id, at: 0)
         }
         saveQuietly()
+        syncLiveAttachmentProtection()
         notifyChange()
     }
 
@@ -868,6 +913,7 @@ final class HistoryStore: ObservableObject {
             item.pinboardIDs = []
         }
         saveQuietly()
+        syncLiveAttachmentProtection()
         notifyChange()
         purgeIfOrphaned(item)
     }
@@ -881,9 +927,11 @@ final class HistoryStore: ObservableObject {
         expireRemovalUndo()
         let undoIDs = Set(removals.map { $0.snapshot.id })
         var didDelete = false
+        var removedAttachmentPaths = Set<String>()
         if let cutoff = settings.keepHistory.cutoffDate {
             let expired = clips.filter { $0.createdAt < cutoff && $0.pinboardIDs.isEmpty && !undoIDs.contains($0.id) }
             for item in expired {
+                removedAttachmentPaths.formUnion(item.attachmentPaths)
                 removeFromIndexes(item)
                 context.delete(item)
                 didDelete = true
@@ -894,21 +942,43 @@ final class HistoryStore: ObservableObject {
             }
         }
 
-        let unpinned = clips.filter { $0.pinboardIDs.isEmpty && !undoIDs.contains($0.id) }
-        if unpinned.count > settings.maxHistoryItems {
-            let overflow = Array(unpinned.dropFirst(settings.maxHistoryItems))
-            for item in overflow {
+        if HistoryItemLimitPreset.enforcesCountLimit(settings.maxHistoryItems) {
+            let unpinned = clips.filter { $0.pinboardIDs.isEmpty && !undoIDs.contains($0.id) }
+            if unpinned.count > settings.maxHistoryItems {
+                let overflow = Array(unpinned.dropFirst(settings.maxHistoryItems))
+                for item in overflow {
+                    removedAttachmentPaths.formUnion(item.attachmentPaths)
+                    removeFromIndexes(item)
+                    context.delete(item)
+                    didDelete = true
+                }
+                let overflowIDs = Set(overflow.map(\.id))
+                clips.removeAll { overflowIDs.contains($0.id) }
+            }
+        }
+
+        let quotaOverflow = storageOverflowCandidates(
+            maxMegabytes: settings.maxBlobMegabytes,
+            excluding: undoIDs
+        )
+        if !quotaOverflow.isEmpty {
+            for item in quotaOverflow {
+                removedAttachmentPaths.formUnion(item.attachmentPaths)
                 removeFromIndexes(item)
                 context.delete(item)
                 didDelete = true
             }
-            let overflowIDs = Set(overflow.map(\.id))
-            clips.removeAll { overflowIDs.contains($0.id) }
+            let quotaIDs = Set(quotaOverflow.map(\.id))
+            clips.removeAll { quotaIDs.contains($0.id) }
         }
 
         if didDelete {
             saveQuietly()
+            syncLiveAttachmentProtection()
+            removeUnreferencedAttachmentFiles(candidates: removedAttachmentPaths)
             notifyChange()
+        } else {
+            syncLiveAttachmentProtection()
         }
 
         scheduleBlobPrune()
@@ -925,6 +995,28 @@ final class HistoryStore: ObservableObject {
                 self.updateOCRText(for: id, text: text)
             }
         }
+    }
+
+    /// Protects attachments of all surviving live clips so background `BlobStore.prune`
+    /// only sweeps orphaned files and never strips the blob from an active timeline card.
+    private func syncLiveAttachmentProtection() {
+        let livePaths = clips.reduce(into: Set<String>()) { $0.formUnion($1.attachmentPaths) }
+        blobStore.protectSaved(livePaths)
+    }
+
+    private func removeUnreferencedAttachmentFiles(candidates: Set<String>) {
+        guard !candidates.isEmpty else { return }
+        var stillReferenced = Set<String>()
+        for clip in clips {
+            stillReferenced.formUnion(clip.attachmentPaths)
+        }
+        for removal in removals {
+            stillReferenced.formUnion(removal.snapshot.attachmentPaths)
+        }
+        syncLiveAttachmentProtection()
+        let unreferenced = candidates.subtracting(stillReferenced)
+        guard !unreferenced.isEmpty else { return }
+        blobStore.removeFiles(for: unreferenced)
     }
 
     private func scheduleBlobPrune() {

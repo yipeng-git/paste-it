@@ -720,34 +720,106 @@ struct InteractiveOnboardingView: View {
         }
     }
 
-    // MARK: - Step 3d Action Slot (Inline Completion)
+    // MARK: - Step 3d Action Slot (Inline Completion + Power Features Lab Invitation)
 
     private var completedControls: some View {
-        VStack(spacing: 12) {
-            HStack {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
                 Label(
                     state.isAccessibilityTrusted
                         ? L10n.tr("onboarding.v2.done.modeDirect", default: "Direct Paste enabled — one-step paste ready")
                         : L10n.tr("onboarding.v2.done.modeCopyOnly", default: "Copy Only mode — enable Direct Paste anytime in Settings"),
                     systemImage: state.isAccessibilityTrusted ? "bolt.fill" : "doc.on.clipboard"
                 )
-                .font(.system(size: 12))
+                .font(.system(size: 11.5))
                 .foregroundStyle(.secondary)
-                Spacer()
-            }
+                .lineLimit(1)
 
-            Toggle(
-                L10n.tr("settings.launchAtLogin", default: "Launch at login"),
-                isOn: Binding(
-                    get: { controller.launchAtLogin },
-                    set: { controller.setLaunchAtLogin($0) }
+                Spacer(minLength: 8)
+
+                Toggle(
+                    L10n.tr("settings.launchAtLogin", default: "Launch at login"),
+                    isOn: Binding(
+                        get: { controller.launchAtLogin },
+                        set: { controller.setLaunchAtLogin($0) }
+                    )
                 )
-            )
-            .disabled(!LaunchAtLoginManager.supportsLaunchAtLogin)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .font(.system(size: 12.5))
+                .toggleStyle(.checkbox)
+                .disabled(!LaunchAtLoginManager.supportsLaunchAtLogin)
+                .font(.system(size: 12))
+                .fixedSize(horizontal: true, vertical: false)
+            }
+            .padding(.horizontal, 2)
+
+            Button {
+                controller.openPowerFeaturesLab()
+            } label: {
+                HStack(spacing: 12) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(Color.indigo.opacity(0.14))
+                            .frame(width: 36, height: 36)
+                        Image(systemName: "sparkles.rectangle.stack.fill")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.indigo)
+                    }
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            Text(L10n.tr("onboarding.v2.done.labTitle", default: "Unlock 4 Power Features"))
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+
+                            Text(L10n.tr("settings.guideLabBadge", default: "4 Skills"))
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(.indigo)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 1.5)
+                                .background(Color.indigo.opacity(0.13), in: Capsule())
+                        }
+
+                        Text(
+                            L10n.tr(
+                                "onboarding.v2.done.labSubtitle",
+                                default: "Practice Space preview & ⌘E edit, ⌃⌘V plain paste, ⌘-click multi-select, and ⇧⌘C Paste Stack in real panels."
+                            )
+                        )
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    }
+
+                    Spacer(minLength: 6)
+
+                    HStack(spacing: 4) {
+                        Text(L10n.tr("onboarding.v2.done.labCTA", default: "Try Lab"))
+                        Image(systemName: "arrow.right")
+                            .font(.system(size: 10.5, weight: .bold))
+                    }
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Color.accentColor.opacity(0.12), in: Capsule())
+                    .fixedSize(horizontal: true, vertical: false)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color(nsColor: .windowBackgroundColor))
+                )
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(Color.indigo.opacity(0.28), lineWidth: 1)
+                }
+                .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.plain)
         }
-        .padding(.horizontal, 4)
     }
 
     // MARK: - Footer

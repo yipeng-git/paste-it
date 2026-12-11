@@ -698,6 +698,646 @@ BATCH_CJK.update({
     "onboarding.v2.done.startButton": {
         "zh-Hant": "開始使用 Paste It",
         "ko": "Paste It 시작하기"
+    },
+    "settings.tab.historyStorage": {
+        "zh-Hant": "歷史與儲存空間",
+        "ko": "기록 및 저장 공간"
+    },
+    "settings.tab.stackFolders": {
+        "zh-Hant": "堆疊與檔案夾",
+        "ko": "스택 및 폴더"
+    },
+    "settings.tab.privacyIntegrations": {
+        "zh-Hant": "隱私權與整合",
+        "ko": "개인정보 및 연동"
+    },
+    "settings.sidebar.historyStorage": {
+        "zh-Hant": "歷史與儲存",
+        "ko": "기록 및 저장 공간"
+    },
+    "settings.sidebar.stackFolders": {
+        "zh-Hant": "堆疊與檔案夾",
+        "ko": "스택 및 폴더"
+    },
+    "settings.sidebar.privacyIntegrations": {
+        "zh-Hant": "隱私權與整合",
+        "ko": "개인정보 및 연동"
+    },
+    "settings.defaultBadge": {
+        "zh-Hant": "預設",
+        "ko": "기본"
+    },
+    "settings.pasteCardSubtitle": {
+        "zh-Hant": "點兩下、按 Return 或 ⌘1–9 直接貼入目前作用中的 App。",
+        "ko": "이중 클릭, Return 또는 ⌘1–9로 현재 활성 앱에 바로 붙여넣습니다."
+    },
+    "settings.copyCardSubtitle": {
+        "zh-Hant": "無須輔助使用權限，僅寫入剪貼簿後由你手動按 ⌘V。",
+        "ko": "손쉬운 사용 권한 없이 클립보드에 복사하며 직접 ⌘V를 누릅니다."
+    },
+    "settings.permissionReadyDetail": {
+        "zh-Hant": "已授權輔助使用，支援一步直貼、⌃⌘V 純文字貼上與貼上堆疊。",
+        "ko": "손쉬운 사용이 허용되어 바로 붙여넣기, ⌃⌘V, 붙여넣기 스택을 사용할 수 있습니다."
+    },
+    "settings.statusReady": {
+        "zh-Hant": "已就緒",
+        "ko": "준비됨"
+    },
+    "settings.shortcutPauseCapture": {
+        "zh-Hant": "暫停 / 恢復擷取（選單內）",
+        "ko": "캡처 일시 정지 / 재개(메뉴)"
+    },
+    "settings.storageQuotaSummary": {
+        "zh-Hant": "/ %@ 附件上限 · 共 %lld 項",
+        "ko": "/ 첨부 한도 %@ · %lld개"
+    },
+    "settings.storageAttachments": {
+        "zh-Hant": "原圖與檔案",
+        "ko": "첨부 파일"
+    },
+    "settings.storageThumbnails": {
+        "zh-Hant": "縮圖",
+        "ko": "썸네일"
+    },
+    "settings.storageDatabase": {
+        "zh-Hant": "文字與索引",
+        "ko": "텍스트 및 색인"
+    },
+    "settings.storageLimitLabel": {
+        "zh-Hant": "附件儲存空間上限",
+        "ko": "첨부 파일 저장 한도"
+    },
+    "settings.cleanupUnsavedLabel": {
+        "zh-Hant": "未收藏的一般歷史項目",
+        "ko": "저장되지 않은 일반 기록"
+    },
+    "settings.cleanupEverythingLabel": {
+        "zh-Hant": "包含已釘選與檔案夾在內的全部記錄",
+        "ko": "고정됨 및 폴더를 포함한 모든 기록"
+    },
+    "settings.stackFifoCardSubtitle": {
+        "zh-Hant": "依複製的先後順序逐一貼上，最適合連續填寫表單。",
+        "ko": "복사한 순서대로 차례로 붙여넣어 여러 입력란 작성에 적합합니다."
+    },
+    "settings.stackLifoCardSubtitle": {
+        "zh-Hant": "優先貼上最新複製的項目，從堆疊頂端往後依序回退。",
+        "ko": "가장 최근에 복사한 항목부터 역순으로 붙여넣습니다."
+    },
+    "folders.previewLabel": {
+        "zh-Hant": "時間軸標籤列預覽",
+        "ko": "타임라인 탭 미리보기"
+    },
+    "folders.pinnedSubtitle": {
+        "zh-Hant": "系統內建標籤 · 可在任意項目上釘選或取消釘選",
+        "ko": "기본 탭 · 모든 클립에서 고정 또는 고정 해제"
+    },
+    "folders.quotaCount": {
+        "zh-Hant": "已使用 %lld / %lld 個自訂檔案夾",
+        "ko": "사용자 지정 폴더 %lld / %lld개 사용 중"
+    },
+    "privacy.protectedInlineBadge": {
+        "zh-Hant": "密碼欄位與暫存剪貼簿標記已預設全域自動略過",
+        "ko": "비밀번호 및 임시 클립보드 마커는 자동으로 건너뜁니다"
+    },
+    "privacy.mcpSection": {
+        "zh-Hant": "本機 MCP 伺服器",
+        "ko": "로컬 MCP 서버"
+    },
+    "privacy.mcpEnable": {
+        "zh-Hant": "啟用本機 MCP 伺服器",
+        "ko": "로컬 MCP 서버 활성화"
+    },
+    "privacy.mcpReadOnlyBadge": {
+        "zh-Hant": "僅限本機 · 唯讀",
+        "ko": "로컬 전용 · 읽기 전용"
+    },
+    "privacy.mcpCopied": {
+        "zh-Hant": "已複製",
+        "ko": "복사됨"
+    },
+    "privacy.mcpFooter": {
+        "zh-Hant": "允許本機 AI Agent 在 Paste It 執行期間透過 127.0.0.1 搜尋與讀取剪貼簿歷史。絕不開放修改時間軸、擷取或設定。",
+        "ko": "Paste It 실행 중 로컬 AI 에이전트가 127.0.0.1을 통해 기록을 검색하고 읽을 수 있도록 합니다. 기록이나 설정 변경 권한은 노출되지 않습니다."
+    },
+    "settings.unlimitedByStorage": {
+        "zh-Hant": "不限筆數（依儲存空間控制）",
+        "ko": "무제한(저장 공간 한도 기준)"
+    },
+    "settings.newMaxItemsNotice": {
+        "zh-Hant": "新的筆數上限：%@",
+        "ko": "새 항목 수 한도: %@"
+    },
+    "settings.sidebarCapturing": {
+        "zh-Hant": "監聽中",
+        "ko": "캡처 중"
+    },
+    "settings.sidebarPaused": {
+        "zh-Hant": "已暫停擷取",
+        "ko": "일시 정지됨"
+    },
+    "settings.sidebarClipCount": {
+        "zh-Hant": "本機已存 %lld 項",
+        "ko": "이 Mac에 %lld개 저장됨"
+    },
+    "settings.guidePracticeBadge": {
+        "zh-Hant": "動手實作",
+        "ko": "직접 실습"
+    },
+    "settings.guidePracticeTitle": {
+        "zh-Hant": "新手實作練習",
+        "ko": "기본 조작 실습"
+    },
+    "settings.guidePracticeSubtitle": {
+        "zh-Hant": "在互動輸入框中親手練習複製、⇧⌘V 叫出面板與一鍵貼上。",
+        "ko": "실습용 입력창에서 복사, ⇧⌘V 열기, 바로 붙여넣기를 직접 연습합니다."
+    },
+    "settings.guideTourTitle": {
+        "zh-Hant": "進階技巧實驗室",
+        "ko": "고급 기능 실습실"
+    },
+    "settings.guideLabBadge": {
+        "zh-Hant": "4 關實作",
+        "ko": "4단계 실습"
+    },
+    "settings.guideLabSubtitle": {
+        "zh-Hant": "親手實作空白鍵預覽、就地編輯、⌘ 多選連貼與貼上堆疊。",
+        "ko": "Space 미리보기, 인라인 편집, 다중 선택, 붙여넣기 스택을 직접 실습합니다."
+    },
+    "common.close": {
+        "zh-Hant": "關閉",
+        "ko": "닫기"
+    },
+    "lab.windowTitle": {
+        "zh-Hant": "進階技巧互動實驗室",
+        "ko": "고급 기능 인터랙티브 실습실"
+    },
+    "lab.reset": {
+        "zh-Hant": "重置進度",
+        "ko": "초기화"
+    },
+    "lab.allMasteredBadge": {
+        "zh-Hant": "已全部掌握 4 / 4 ✓",
+        "ko": "4 / 4 모두 마스터 ✓"
+    },
+    "lab.masteredCountBadge": {
+        "zh-Hant": "已掌握 %lld / 4",
+        "ko": "%lld / 4 완료"
+    },
+    "lab.tab.previewEdit": {
+        "zh-Hant": "預覽與編輯",
+        "ko": "미리보기·편집"
+    },
+    "lab.tab.plainPaste": {
+        "zh-Hant": "純文字淨化",
+        "ko": "순수 텍스트"
+    },
+    "lab.tab.multiSelect": {
+        "zh-Hant": "⌘ 多選連貼",
+        "ko": "다중 선택"
+    },
+    "lab.tab.pasteStack": {
+        "zh-Hant": "連續貼上堆疊",
+        "ko": "붙여넣기 스택"
+    },
+    "lab.completedTag": {
+        "zh-Hant": "已過關 ✓",
+        "ko": "완료됨 ✓"
+    },
+    "lab.nextSkill": {
+        "zh-Hant": "下一關 →",
+        "ko": "다음 스킬 →"
+    },
+    "lab.doneButton": {
+        "zh-Hant": "完成",
+        "ko": "완료"
+    },
+    "lab.orWord": {
+        "zh-Hant": "或",
+        "ko": "또는"
+    },
+    "lab.m0.title": {
+        "zh-Hant": "空白鍵大氣泡預覽 & 貼上前原地改字",
+        "ko": "Space 미리보기 및 붙여넣기 전 즉시 편집"
+    },
+    "lab.m0.subtitle": {
+        "zh-Hant": "按 Space 叫出預覽氣泡，再按 ⌘E（或直接點擊文字）即可原地微調內容並儲存。",
+        "ko": "Space를 눌러 큰 미리보기를 열고 ⌘E(또는 텍스트 클릭)로 내용을 바로 수정해 보세요."
+    },
+    "lab.m0.step1Hint": {
+        "zh-Hant": "第 1 步：按 Space 叫出預覽",
+        "ko": "1단계: Space로 미리보기"
+    },
+    "lab.m0.step2Hint": {
+        "zh-Hant": "第 2 步：按 ⌘E 或點文字修改",
+        "ko": "2단계: ⌘E 또는 텍스트 클릭"
+    },
+    "lab.m0.sampleText": {
+        "zh-Hant": "週四 15:00 產品設計評審 — 3號會議室",
+        "ko": "제품 디자인 리뷰 — 목요일 15:00 · 회의실 B"
+    },
+    "lab.m0.quickEditedText": {
+        "zh-Hant": "週五 16:30 產品設計評審 — 線上會議",
+        "ko": "제품 디자인 리뷰 — 금요일 16:30 · 온라인"
+    },
+    "lab.m0.bubbleHeader": {
+        "zh-Hant": "Space 預覽氣泡",
+        "ko": "Space 미리보기"
+    },
+    "lab.m0.saveEdit": {
+        "zh-Hant": "儲存修改 ↩",
+        "ko": "저장 ↩"
+    },
+    "lab.m0.editButton": {
+        "zh-Hant": "編輯 (⌘E)",
+        "ko": "편집(⌘E)"
+    },
+    "lab.m0.quickTry": {
+        "zh-Hant": "一鍵填入範例：",
+        "ko": "빠른 변경:"
+    },
+    "lab.m0.pressSpacePrompt": {
+        "zh-Hant": "按下鍵盤上的空白鍵 Space（或點擊下方 Space 鍵帽）",
+        "ko": "키보드의 스페이스바를 누르세요(또는 아래 Space 클릭)"
+    },
+    "lab.m0.updatedTag": {
+        "zh-Hant": "已原地更新",
+        "ko": "수정됨"
+    },
+    "lab.m1.title": {
+        "zh-Hant": "⌃⌘V 單次純文字無格式淨化貼上",
+        "ko": "⌃⌘V 일회성 서식 제거 붙여넣기"
+    },
+    "lab.m1.subtitle": {
+        "zh-Hant": "按 ⌃⌘V（或時間軸內按 ⇧↩）剝離大字級與花俏底色，同時完整保留原剪貼簿裡的富文字。",
+        "ko": "⌃⌘V(타임라인에서는 ⇧↩)를 눌러 원본 서식은 클립보드에 유지한 채 깔끔한 텍스트만 붙여넣습니다."
+    },
+    "lab.m1.stepHint": {
+        "zh-Hant": "試試方式 1 或方式 2",
+        "ko": "방법 1 또는 2 시도"
+    },
+    "lab.m1.richSourceTitle": {
+        "zh-Hant": "目前剪貼簿（帶樣式富文字）",
+        "ko": "현재 클립보드(서식 있는 HTML)"
+    },
+    "lab.m1.richPreserved": {
+        "zh-Hant": "原剪貼簿中的富文字依然完整保留！",
+        "ko": "클립보드의 원본 서식 텍스트는 그대로 유지됩니다!"
+    },
+    "lab.m1.richWarning": {
+        "zh-Hant": "直接按 ⌘V 會把刺眼的大字級與底色一起貼過去。",
+        "ko": "일반 ⌘V를 누르면 크고 화려한 보라색 서식까지 그대로 붙여넣어집니다."
+    },
+    "lab.m1.targetDocTitle": {
+        "zh-Hant": "目標郵件草稿框",
+        "ko": "이메일 답장 초안"
+    },
+    "lab.m1.cleanedBadge": {
+        "zh-Hant": "純文字已貼入 ✓",
+        "ko": "순수 텍스트 ✓"
+    },
+    "lab.m1.emailGreeting": {
+        "zh-Hant": "Hi 團隊，同步一下最新進展：",
+        "ko": "안녕하세요 팀, 주요 현황 공유드립니다:"
+    },
+    "lab.m1.waitingPlaceholder": {
+        "zh-Hant": "按下 ⌃⌘V（或點擊下方按鈕）將純淨文字貼入此處…",
+        "ko": "⌃⌘V를 누르거나 아래 버튼을 클릭해 깔끔한 텍스트를 붙여넣으세요…"
+    },
+    "lab.m1.tryButton": {
+        "zh-Hant": "無格式淨化貼上 (⌃⌘V)",
+        "ko": "서식 없이 붙여넣기(⌃⌘V)"
+    },
+    "lab.m2.title": {
+        "zh-Hant": "⌘-點擊多選與依序批次連貼",
+        "ko": "⌘-클릭 다중 선택 및 순서대로 붙여넣기"
+    },
+    "lab.m2.subtitle": {
+        "zh-Hant": "依任意順序點選多張卡片產生 ① ② ③ 序號徽章，再按 Return 一次性依序輸出。",
+        "ko": "원하는 순서대로 여러 카드를 클릭해 ① ② ③ 번호를 매긴 뒤 Return으로 한 번에 붙여넣습니다."
+    },
+    "lab.m2.step1Hint": {
+        "zh-Hant": "第 1 步：點選下方 2–3 張卡片",
+        "ko": "1단계: 아래 카드 2~3개 클릭"
+    },
+    "lab.m2.step2Hint": {
+        "zh-Hant": "第 2 步：按 Return 依序連貼",
+        "ko": "2단계: Return으로 순서대로 붙여넣기"
+    },
+    "lab.m2.card1Label": {
+        "zh-Hant": "聯絡人",
+        "ko": "담당자"
+    },
+    "lab.m2.card2Label": {
+        "zh-Hant": "信箱",
+        "ko": "이메일"
+    },
+    "lab.m2.card3Label": {
+        "zh-Hant": "工單號",
+        "ko": "주문 번호"
+    },
+    "lab.m2.targetTitle": {
+        "zh-Hant": "目標記錄框",
+        "ko": "대상 메모창"
+    },
+    "lab.m2.pasteSelectedButton": {
+        "zh-Hant": "依順序貼上已選 %lld 項 ↩",
+        "ko": "선택한 %lld개 순서대로 붙여넣기 ↩"
+    },
+    "lab.m2.emptyTargetHint": {
+        "zh-Hant": "在下方點選 2–3 張卡片（試試倒序點選！），然後按 Return…",
+        "ko": "아래 카드 2~3개를 클릭한 뒤(역순으로도 클릭해 보세요!) Return을 누르세요…"
+    },
+    "lab.m2.plusClick": {
+        "zh-Hant": "+ 點選多張卡片",
+        "ko": "+ 카드 클릭"
+    },
+    "lab.m3.title": {
+        "zh-Hant": "⇧⌘C Paste Stack 跨應用連續填表佇列",
+        "ko": "⇧⌘C 붙여넣기 스택으로 연속 폼 입력"
+    },
+    "lab.m3.subtitle": {
+        "zh-Hant": "按 ⇧⌘C 開啟佇列，連續複製多項入列；切到表格後只需連按 ⌘V 即可逐項取出填入。",
+        "ko": "⇧⌘C로 스택을 열고 여러 항목을 복사한 뒤 ⌘V만 반복해서 누르면 순서대로 입력됩니다."
+    },
+    "lab.m3.step1Hint": {
+        "zh-Hant": "第 1 步：按 ⇧⌘C 開啟收集佇列",
+        "ko": "1단계: ⇧⌘C로 스택 열기"
+    },
+    "lab.m3.step2Hint": {
+        "zh-Hant": "第 2 步：按 ⌘C 或點擊素材入列",
+        "ko": "2단계: ⌘C 또는 항목 클릭"
+    },
+    "lab.m3.step3Hint": {
+        "zh-Hant": "第 3 步：連按 ⌘V 逐項出列填表",
+        "ko": "3단계: ⌘V로 차례대로 붙여넣기"
+    },
+    "lab.m3.sampleCity": {
+        "zh-Hant": "台北市信義區",
+        "ko": "서울특별시 강남구"
+    },
+    "lab.m3.field1": {
+        "zh-Hant": "姓名",
+        "ko": "이름"
+    },
+    "lab.m3.field2": {
+        "zh-Hant": "信箱",
+        "ko": "이메일"
+    },
+    "lab.m3.field3": {
+        "zh-Hant": "城市",
+        "ko": "지역"
+    },
+    "lab.m3.sourceHeader": {
+        "zh-Hant": "1. 複製欄位送入佇列（按 ⌘C 或直接點擊）：",
+        "ko": "1. 항목을 스택에 복사(⌘C 또는 클릭):"
+    },
+    "lab.m3.formHeader": {
+        "zh-Hant": "2. 目標報名表單（連續按 ⌘V 逐格填入）：",
+        "ko": "2. 대상 입력 폼(⌘V를 반복해서 누르기):"
+    },
+    "lab.m3.pasteNextButton": {
+        "zh-Hant": "貼上下一項 (⌘V)",
+        "ko": "다음 항목 붙여넣기(⌘V)"
+    },
+    "lab.m3.awaitingCmdV": {
+        "zh-Hant": "待按 ⌘V 填入…",
+        "ko": "⌘V 대기 중…"
+    },
+    "lab.m3.queueDrained": {
+        "zh-Hant": "佇列已全部貼上完畢 ✓",
+        "ko": "스택 항목 모두 붙여넣기 완료 ✓"
+    },
+    "lab.m3.stackClosed": {
+        "zh-Hant": "貼上堆疊尚未開啟",
+        "ko": "붙여넣기 스택이 닫혀 있습니다"
+    },
+    "lab.m1.sampleRichText": {
+        "zh-Hant": "Q4 發布計畫 — 一鍵淨化多餘樣式",
+        "ko": "Q4 출시 계획 — 서식 없이 깔끔하게 붙여넣기"
+    },
+    "lab.spatial.belowTimeline": {
+        "zh-Hant": "↓ 直接在螢幕下方的真實時間軸中操作",
+        "ko": "↓ 화면 아래 실제 타임라인에서 조작하세요"
+    },
+    "lab.spatial.hereAndBelow": {
+        "zh-Hant": "在下方輸入框對比 · 連動底部真實時間軸",
+        "ko": "아래 입력란에서 비교 · 실제 타임라인 연동"
+    },
+    "lab.spatial.rightStack": {
+        "zh-Hant": "→ 螢幕右側滑出真實 Paste Stack 佇列",
+        "ko": "→ 화면 오른쪽에 실제 붙여넣기 스택 표시"
+    },
+    "lab.capturePausedNotice": {
+        "zh-Hant": "剪貼簿擷取已暫停 —— 恢復後範例複製才能進入真實面板。",
+        "ko": "클립보드 캡처가 일시정지됨 — 재개해야 샘플이 실제 패널에 표시됩니다."
+    },
+    "lab.m0.liveSpaceLabel": {
+        "zh-Hant": "彈出預覽氣泡",
+        "ko": "미리보기 열기"
+    },
+    "lab.m0.liveEditLabel": {
+        "zh-Hant": "修改文字並按 Esc 儲存",
+        "ko": "텍스트 수정 후 Esc로 저장"
+    },
+    "lab.m0.focusTimeline": {
+        "zh-Hant": "聚焦底部時間軸 ↓",
+        "ko": "타임라인 포커스 ↓"
+    },
+    "lab.m0.liveSavedPrefix": {
+        "zh-Hant": "已真實寫回底部時間軸卡片：",
+        "ko": "실제 타임라인 카드에 저장됨:"
+    },
+    "lab.m0.liveCurrentPrefix": {
+        "zh-Hant": "底部目前選取卡片：",
+        "ko": "선택된 타임라인 카드:"
+    },
+    "lab.m1.tryRichFirst": {
+        "zh-Hant": "對比體驗：",
+        "ko": "비교:"
+    },
+    "lab.m1.vsPlain": {
+        "zh-Hant": "帶樣式 vs",
+        "ko": "서식 포함 vs"
+    },
+    "lab.m1.plainTag": {
+        "zh-Hant": "純文字",
+        "ko": "순수 텍스트"
+    },
+    "lab.clearBox": {
+        "zh-Hant": "清空",
+        "ko": "지우기"
+    },
+    "lab.m1.option1Badge": {
+        "zh-Hant": "方式 1",
+        "ko": "방법 1"
+    },
+    "lab.m1.option1Context": {
+        "zh-Hant": "輸入框內：",
+        "ko": "입력창:"
+    },
+    "lab.m1.option2Badge": {
+        "zh-Hant": "方式 2",
+        "ko": "방법 2"
+    },
+    "lab.m1.option2Context": {
+        "zh-Hant": "選中下方時間軸卡片：",
+        "ko": "타임라인 카드 선택 시:"
+    },
+    "lab.m1.option2Action": {
+        "zh-Hant": "直接無格式貼上",
+        "ko": "바로 순수 텍스트 붙여넣기"
+    },
+    "lab.m1.nowTryPlainHint": {
+        "zh-Hant": "已帶樣式！再試純文字",
+        "ko": "서식 확인! 이제 순수 텍스트"
+    },
+    "lab.m1.livePlaceholder": {
+        "zh-Hant": "富文字已就緒！在此框試方式 1（⌘V 對比 ⌃⌘V），或點擊下方時間軸卡片按 ⇧↩ 試方式 2…",
+        "ko": "서식 텍스트 준비 완료! 여기서 방법 1(⌘V vs ⌃⌘V)을 써보거나, 아래 타임라인 카드를 클릭해 ⇧↩(방법 2)을 눌러보세요…"
+    },
+    "lab.m2.livePromptPrefix": {
+        "zh-Hant": "在下方時間軸按住",
+        "ko": "아래 타임라인에서"
+    },
+    "lab.m2.livePromptMid": {
+        "zh-Hant": "點選多張卡片，再按",
+        "ko": "키를 누른 채 여러 카드를 클릭 후"
+    },
+    "lab.m2.liveCountZero": {
+        "zh-Hant": "請至少點選 2 張",
+        "ko": "2장 이상 선택"
+    },
+    "lab.m2.liveCountOne": {
+        "zh-Hant": "已選 1 張 · 再點選 1 張",
+        "ko": "1장 선택됨 · 1장 더 클릭"
+    },
+    "lab.m2.liveCountNeedMore": {
+        "zh-Hant": "已選 %lld 項（請選至少 2 項）",
+        "ko": "%lld개 선택됨(2개 이상 선택)"
+    },
+    "lab.m2.liveSelectionHeader": {
+        "zh-Hant": "底部時間軸已選順序",
+        "ko": "타임라인 선택 순서"
+    },
+    "lab.m2.liveEmptySelection": {
+        "zh-Hant": "按住 ⌘ 點選下方時間軸卡片…",
+        "ko": "아래 타임라인 카드를 ⌘-클릭하세요…"
+    },
+    "lab.m2.needTwoWarning": {
+        "zh-Hant": "請先按住 ⌘ 點選至少 2 張卡片",
+        "ko": "먼저 ⌘ 키를 누른 채 카드를 2장 이상 선택하세요"
+    },
+    "lab.m2.outputHeader": {
+        "zh-Hant": "順序連貼輸出區",
+        "ko": "순차 붙여넣기 결과"
+    },
+    "lab.m2.readyPressReturn": {
+        "zh-Hant": "已就緒！按 Return 一次性貼入…",
+        "ko": "준비 완료! Return 키로 순서대로 붙여넣기…"
+    },
+    "lab.m2.outputPlaceholder": {
+        "zh-Hant": "所選卡片將按順序貼入此處…",
+        "ko": "선택한 카드가 순서대로 여기에 입력됩니다…"
+    },
+    "lab.m3.liveQueueBadge": {
+        "zh-Hant": "右側佇列：%lld 項 · %@",
+        "ko": "오른쪽 스택: %lld개 · %@"
+    },
+    "lab.m3.copySourceLabel": {
+        "zh-Hant": "點選或按 ⌘C 入列：",
+        "ko": "스택에 복사(클릭 또는 ⌘C):"
+    },
+    "lab.m3.pressCmdVHere": {
+        "zh-Hant": "點擊並按 ⌘V",
+        "ko": "클릭 후 ⌘V"
+    },
+    "lab.axOptionalHint": {
+        "zh-Hant": "跨外部應用自動貼上需開啟輔助使用權限。",
+        "ko": "외부 앱으로 자동 붙여넣기에는 손쉬운 사용 권한이 필요합니다."
+    },
+    "lab.m0.footerTip": {
+        "zh-Hant": "提示：對圖片卡按 Space 還可直接檢視與複製 OCR 辨識文字。",
+        "ko": "팁: 이미지 카드에서 Space를 누르면 OCR 텍스트 탭도 바로 확인할 수 있습니다."
+    },
+    "lab.m1.footerTip": {
+        "zh-Hant": "提示：⌃⌘V 只在本次貼上去除樣式，剪貼簿裡原本的富文字仍完整保留。",
+        "ko": "팁: ⌃⌘V는 이번 한 번만 서식을 제거하며 원래 클립보드의 서식은 그대로 유지됩니다."
+    },
+    "lab.m2.footerTip": {
+        "zh-Hant": "提示：多選後按 ⇧↩ 可將所有選取卡片一併轉為純文字連貼。",
+        "ko": "팁: 다중 선택 후 ⇧↩를 누르면 선택한 모든 카드를 순수 텍스트로 붙여넣습니다."
+    },
+    "lab.m3.footerTip": {
+        "zh-Hant": "提示：點擊螢幕右側佇列面板頂部的 ↑/↓ 按鈕可隨時切換 FIFO / LIFO 順序。",
+        "ko": "팁: 오른쪽 스택 패널 상단의 ↑/↓ 버튼으로 FIFO / LIFO 순서를 전환할 수 있습니다."
+    },
+    "onboarding.v2.done.labTitle": {
+        "zh-Hant": "繼續解鎖 4 項進階技巧",
+        "ko": "4가지 고급 기능 이어서 체험하기"
+    },
+    "onboarding.v2.done.labSubtitle": {
+        "zh-Hant": "在真實面板裡親手體驗 Space 預覽原地改字、⌃⌘V 純文字、⌘ 多選連貼與 ⇧⌘C 貼上佇列。",
+        "ko": "실제 패널에서 Space 미리보기·⌘E 편집, ⌃⌘V 순수 텍스트, ⌘ 다중 선택, ⇧⌘C 붙여넣기 스택을 직접 실습해 보세요."
+    },
+    "onboarding.v2.done.labCTA": {
+        "zh-Hant": "開始體驗",
+        "ko": "실습 시작"
+    },
+    "whatsNew.v4.badge": {
+        "zh-Hant": "全新互動體驗升級",
+        "ko": "인터랙티브 경험 업데이트"
+    },
+    "whatsNew.v4.title": {
+        "zh-Hant": "在真實面板中解鎖 4 項高頻進階技巧",
+        "ko": "실제 패널에서 직접 익히는 4가지 고급 워크플로"
+    },
+    "whatsNew.v4.subtitle": {
+        "zh-Hant": "你的剪貼簿歷史與偏好設定均完好保留。花 1 分鐘親手實作以下 4 項高階工作流（點擊任一卡片可直接跳轉體驗）：",
+        "ko": "클립보드 기록과 설정은 그대로 안전하게 유지됩니다. 1분 동안 4가지 핵심 기능을 직접 체험해 보세요(카드를 클릭하면 바로 시작):"
+    },
+    "whatsNew.v4.card1Title": {
+        "zh-Hant": "Space 預覽與 ⌘E 原地改字",
+        "ko": "Space 미리보기 및 ⌘E 즉시 편집"
+    },
+    "whatsNew.v4.card1Subtitle": {
+        "zh-Hant": "在時間軸上方彈出大號氣泡預覽，貼上前直接按 ⌘E 修改文字並儲存。",
+        "ko": "타임라인 위에 큰 미리보기를 띄우고 붙여넣기 전에 ⌘E로 텍스트를 바로 수정합니다."
+    },
+    "whatsNew.v4.card2Title": {
+        "zh-Hant": "⌃⌘V 單次純文字淨化",
+        "ko": "⌃⌘V 일회성 서식 제거 붙여넣기"
+    },
+    "whatsNew.v4.card2Subtitle": {
+        "zh-Hant": "一鍵剝離網頁與文件的花俏字級底色，同時完整保留原富文字剪貼簿。",
+        "ko": "웹이나 문서의 화려한 서식만 한 번 제거하고 원래 서식 있는 클립보드는 유지합니다."
+    },
+    "whatsNew.v4.card3Title": {
+        "zh-Hant": "⌘-點擊多選順序連貼",
+        "ko": "⌘-클릭 다중 선택 순차 붙여넣기"
+    },
+    "whatsNew.v4.card3Subtitle": {
+        "zh-Hant": "按住 ⌘ 在時間軸點選多張卡片，按 Return 一次性依序批次輸出。",
+        "ko": "⌘ 키를 누른 채 여러 카드를 선택하고 Return으로 순서대로 한 번에 붙여넣습니다."
+    },
+    "whatsNew.v4.card4Title": {
+        "zh-Hant": "⇧⌘C 連續貼上佇列",
+        "ko": "⇧⌘C 연속 붙여넣기 스택"
+    },
+    "whatsNew.v4.card4Subtitle": {
+        "zh-Hant": "開啟右側收集佇列連續複製多項，切到表單後只需連按 ⌘V 逐格填入。",
+        "ko": "오른쪽 스택에 여러 항목을 복사해 두고 폼에서 ⌘V만 반복해 차례대로 입력합니다."
+    },
+    "whatsNew.v4.replayBasics": {
+        "zh-Hant": "重溫 30 秒新版基礎引導",
+        "ko": "30초 기본 가이드 다시 보기"
+    },
+    "whatsNew.v4.later": {
+        "zh-Hant": "稍後再說",
+        "ko": "나중에"
+    },
+    "whatsNew.v4.tryLabButton": {
+        "zh-Hant": "體驗 4 項進階技巧 →",
+        "ko": "4가지 고급 기능 체험하기 →"
     }
 })
 

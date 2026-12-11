@@ -21,6 +21,7 @@ final class OnboardingInteractiveController: ObservableObject {
     private let hotkeyManager: HotkeyManager
     private let analytics: OnboardingAnalyticsHandle
     private let onActivateWindow: () -> Void
+    private let onOpenPowerLab: () -> Void
     private let onFinished: () -> Void
 
     private let keyMonitor = OnboardingKeyEventMonitor()
@@ -42,6 +43,7 @@ final class OnboardingInteractiveController: ObservableObject {
         hotkeyManager: HotkeyManager,
         analytics: OnboardingAnalyticsHandle,
         onActivateWindow: @escaping () -> Void,
+        onOpenPowerLab: @escaping () -> Void = {},
         onFinished: @escaping () -> Void
     ) {
         let trusted = SystemPasteSynthesizer.isAccessibilityTrusted
@@ -64,6 +66,7 @@ final class OnboardingInteractiveController: ObservableObject {
         self.hotkeyManager = hotkeyManager
         self.analytics = analytics
         self.onActivateWindow = onActivateWindow
+        self.onOpenPowerLab = onOpenPowerLab
         self.onFinished = onFinished
     }
 
@@ -345,6 +348,13 @@ final class OnboardingInteractiveController: ObservableObject {
         analytics.markFinished(outcome: "completed", metadata: analyticsMetadata)
         stampCompletion()
         onFinished()
+    }
+
+    func openPowerFeaturesLab() {
+        stop()
+        analytics.markFinished(outcome: "completed", metadata: analyticsMetadata)
+        stampCompletion()
+        onOpenPowerLab()
     }
 
     func skip() {

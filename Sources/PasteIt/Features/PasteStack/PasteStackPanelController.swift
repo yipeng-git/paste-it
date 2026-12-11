@@ -207,6 +207,9 @@ final class PasteStackPanelController: NSObject, NSWindowDelegate {
     }
 
     private func screenForCurrentFocus() -> NSScreen? {
+        if let tutorialScreen = OnboardingWindowController.shared.activeTutorialScreen {
+            return tutorialScreen
+        }
         let mouse = NSEvent.mouseLocation
         return NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main
     }

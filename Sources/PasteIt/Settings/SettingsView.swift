@@ -1,49 +1,61 @@
+import AppKit
 import SwiftUI
 import PasteItCore
 
 struct SettingsView: View {
-    // System Settings on macOS 26: 215 pt of glass plus the 8 pt leading inset.
-    static let sidebarWidth: CGFloat = 223
+    // Accommodates Liquid Glass capsule insets on macOS 26 without wrapping or truncating sidebar labels.
+    static let sidebarWidth: CGFloat = 236
 
     private enum Page: Hashable {
-        case general, clipboard, stack, folders, privacy, storage, about
+        case general, history, organization, privacy, about
 
         var title: String {
             switch self {
-            case .general: L10n.tr("settings.tab.general", default: "General")
-            case .clipboard: L10n.tr("settings.tab.clipboard", default: "Clipboard & History")
-            case .stack: L10n.tr("settings.tab.stack", default: "Stack")
-            case .folders: L10n.tr("settings.tab.folders", default: "Folders")
-            case .privacy: L10n.tr("settings.tab.privacy", default: "Privacy")
-            case .storage: L10n.tr("settings.tab.storage", default: "Storage")
-            case .about: L10n.tr("settings.tab.about", default: "About")
+            case .general:
+                L10n.tr("settings.tab.general", default: "General")
+            case .history:
+                L10n.tr("settings.tab.historyStorage", default: "History & Storage")
+            case .organization:
+                L10n.tr("settings.tab.stackFolders", default: "Stack & Folders")
+            case .privacy:
+                L10n.tr("settings.tab.privacyIntegrations", default: "Privacy & Integrations")
+            case .about:
+                L10n.tr("settings.tab.about", default: "About")
+            }
+        }
+
+        var sidebarTitle: String {
+            switch self {
+            case .general:
+                L10n.tr("settings.tab.general", default: "General")
+            case .history:
+                L10n.tr("settings.sidebar.historyStorage", default: "History & Storage")
+            case .organization:
+                L10n.tr("settings.sidebar.stackFolders", default: "Stack & Folders")
+            case .privacy:
+                L10n.tr("settings.sidebar.privacyIntegrations", default: "Privacy & Integrations")
+            case .about:
+                L10n.tr("settings.tab.about", default: "About")
             }
         }
 
         var symbol: String {
             switch self {
             case .general: "gearshape.fill"
-            case .clipboard: "clipboard.fill"
-            case .stack: "square.3.layers.3d"
-            case .folders: "folder.fill"
+            case .history: "clipboard.fill"
+            case .organization: "square.3.layers.3d"
             case .privacy: "hand.raised.fill"
-            case .storage: "internaldrive.fill"
-            case .about: "info"
+            case .about: "sparkles"
             }
-        }
-
-        var sidebarTitle: String {
-            self == .clipboard
-                ? L10n.tr("settings.sidebar.clipboard", default: "Clipboard")
-                : title
         }
 
         var tint: Color {
             switch self {
-            case .general, .storage: .gray
-            case .clipboard, .privacy, .about: .blue
-            case .stack: .indigo
-            case .folders: .orange
+            case .general: .gray
+            case .history: .teal
+            case .organization: .indigo
+            case .privacy: .blue
+            case .about: .orange
             }
         }
     }
@@ -58,12 +70,14 @@ struct SettingsView: View {
     @State private var pendingCleanup: PendingCleanup?
     @State private var selectedPage: Page? = .general
     @State private var accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
+    @State private var storageSummary = StorageUsageSummary()
 
     private struct PendingCleanup: Identifiable {
         let id = UUID()
         let ids: Set<UUID>
         let keepSaved: Bool
         let retention: AppSettings.KeepHistory?
+        var maxItems: Int? = nil
     }
 
     init(appState: AppState) {
@@ -79,19 +93,25 @@ struct SettingsView: View {
             List(selection: $selectedPage) {
                 Section {
                     navigationRow(.general)
-                    navigationRow(.clipboard)
-                    navigationRow(.stack)
-                    navigationRow(.folders)
+                    navigationRow(.history)
+                    navigationRow(.organization)
                 }
                 Section {
                     navigationRow(.privacy)
-                    navigationRow(.storage)
                 }
                 Section {
                     navigationRow(.about)
                 }
             }
             .listStyle(.sidebar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                SidebarStatusFooterView(
+                    isCapturePaused: settings.capturePaused,
+                    clipCount: historyStore.clips.count,
+                    isMCPEnabled: settings.agentAPIEnabled,
+                    onToggleCapture: { settings.capturePaused.toggle() }
+                )
+            }
             .navigationSplitViewColumnWidth(
                 min: Self.sidebarWidth,
                 ideal: Self.sidebarWidth,
@@ -100,18 +120,36 @@ struct SettingsView: View {
             .toolbar(removing: .sidebarToggle)
         } detail: {
             detail
-                .frame(maxWidth: 760)
+                .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .navigationTitle((selectedPage ?? .general).title)
         }
         .navigationSplitViewStyle(.balanced)
         .toggleStyle(.switch)
-        .frame(minWidth: 760, minHeight: 580)
+        .frame(minWidth: 760, minHeight: 540)
         .onAppear {
+            SettingsKeycapMonitor.shared.retainMonitoring()
             accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
+            refreshStorageSummary()
+        }
+        .onDisappear {
+            SettingsKeycapMonitor.shared.releaseMonitoring()
+        }
+        .onChange(of: selectedPage) { _, page in
+            if page == .history {
+                refreshStorageSummary()
+            }
+        }
+        .onChange(of: historyStore.revision) { _, _ in
+            if selectedPage == .history {
+                refreshStorageSummary()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
+            if selectedPage == .history {
+                refreshStorageSummary()
+            }
         }
         .sheet(item: $pendingCleanup) { cleanup in
             VStack(alignment: .leading, spacing: 16) {
@@ -126,16 +164,30 @@ struct SettingsView: View {
                 if let retention = cleanup.retention {
                     Text(L10n.tr("removal.newRetention", default: "New retention period: %@", retention.title))
                 }
+                if let maxItems = cleanup.maxItems {
+                    Text(
+                        L10n.tr(
+                            "settings.newMaxItemsNotice",
+                            default: "New item limit: %@",
+                            formatHistoryItemLimit(maxItems)
+                        )
+                    )
+                }
                 HStack {
                     Spacer()
                     Button(L10n.tr("common.cancel", default: "Cancel"), role: .cancel) { pendingCleanup = nil }
                         .keyboardShortcut(.cancelAction)
                     Button(L10n.tr("removal.confirmDelete", default: "Delete Reviewed Clips"), role: .destructive) {
-                        if historyStore.deleteReviewedClips(ids: cleanup.ids, keepSaved: cleanup.keepSaved),
-                           let retention = cleanup.retention {
-                            settings.keepHistory = retention
+                        if historyStore.deleteReviewedClips(ids: cleanup.ids, keepSaved: cleanup.keepSaved) {
+                            if let retention = cleanup.retention {
+                                settings.keepHistory = retention
+                            }
+                            if let maxItems = cleanup.maxItems {
+                                settings.maxHistoryItems = maxItems
+                            }
                         }
                         pendingCleanup = nil
+                        refreshStorageSummary()
                     }
                 }
             }
@@ -157,109 +209,46 @@ struct SettingsView: View {
             Label {
                 Text(page.sidebarTitle)
                     .font(.system(size: 13))
-                    .lineLimit(2)
+                    .lineLimit(1)
             } icon: {
                 Image(systemName: page.symbol)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 20, height: 20)
-                    .background(page.tint.gradient, in: RoundedRectangle(cornerRadius: 5))
+                    .background(page.tint.gradient, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, 3.5)
         }
     }
 
     @ViewBuilder
     private var detail: some View {
         switch selectedPage ?? .general {
-        case .general: general
-        case .clipboard: clipboard
-        case .stack: stack
-        case .folders: FoldersSettingsView(historyStore: historyStore)
-        case .privacy: PrivacySettingsView(settings: settings)
-        case .storage: storage
-        case .about: about
+        case .general:
+            general
+        case .history:
+            historyAndStorage
+        case .organization:
+            stackAndFolders
+        case .privacy:
+            PrivacySettingsView(settings: settings)
+        case .about:
+            about
         }
     }
 
-    private var versionLabel: String {
-        let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
-        return L10n.tr("settings.version", default: "Paste It %@ (%@)", short, build)
-    }
-
-    private var about: some View {
-        Form {
-            Section {
-                HStack(spacing: 14) {
-                    Image(nsImage: NSApplication.shared.applicationIconImage)
-                        .resizable()
-                        .frame(width: 56, height: 56)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Paste It")
-                            .font(.title2.bold())
-                        Text(versionLabel)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .padding(.vertical, 8)
-                Text(L10n.tr("settings.aboutBlurb", default: "Paste It is a local-first clipboard manager. History stays on this Mac."))
-                    .foregroundStyle(.secondary)
-            }
-
-            Section(L10n.tr("settings.group.help", default: "Help")) {
-                Button(L10n.tr("settings.showTutorial", default: "Show Tutorial…")) {
-                    OnboardingWindowController.shared.show(
-                        settings: settings,
-                        flow: .install,
-                        source: "settings"
-                    )
-                }
-                Button(L10n.tr("settings.featureGuide", default: "Feature Guide…")) {
-                    OnboardingWindowController.shared.show(
-                        settings: settings,
-                        flow: .guide,
-                        source: "settings"
-                    )
-                }
-                Button(L10n.tr("settings.whatsNew", default: "What's New…")) {
-                    OnboardingWindowController.shared.show(
-                        settings: settings,
-                        flow: .update,
-                        source: "settings"
-                    )
-                }
-            }
-
-            Section(L10n.tr("settings.group.updates", default: "Updates")) {
-                Toggle(
-                    L10n.tr("settings.automaticallyCheckUpdates", default: "Automatically check for updates"),
-                    isOn: $updateChecker.automaticallyChecksForUpdates
-                )
-                Toggle(
-                    L10n.tr("settings.automaticallyDownloadUpdates", default: "Automatically download updates"),
-                    isOn: $updateChecker.automaticallyDownloadsUpdates
-                )
-                .disabled(!updateChecker.automaticallyChecksForUpdates)
-                Text(L10n.tr(
-                    "settings.automaticUpdatesHelp",
-                    default: "Updates download in the background. When an update is ready, you’ll be asked to restart Paste It. You can also install when you quit."
-                ))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-                Button(L10n.tr("menu.checkUpdates", default: "Check for Updates…")) {
-                    updateChecker.checkForUpdates(source: "settings")
-                }
-                .disabled(!updateChecker.canCheckForUpdates)
+    private func refreshStorageSummary() {
+        let rootURL = historyStore.blobStore.rootURL
+        Task.detached(priority: .utility) {
+            let measured = StorageUsageSummary.measure(rootURL: rootURL)
+            await MainActor.run {
+                storageSummary = measured
             }
         }
-        .formStyle(.grouped)
-        .pasteItGlassButtonStyle()
     }
+
+    // MARK: - General
 
     private var general: some View {
         Form {
@@ -269,8 +258,6 @@ struct SettingsView: View {
                     set: { enabled in
                         LaunchAtLoginManager.setEnabled(enabled)
                         settings.launchAtLogin = enabled
-                        // Read back: registration can stay pending (.requiresApproval)
-                        // when the user previously disabled it in System Settings.
                         launchAtLoginEnabled = LaunchAtLoginManager.isEnabled
                     }
                 ))
@@ -286,15 +273,48 @@ struct SettingsView: View {
             }
 
             Section {
-                Picker(L10n.tr("action.setting", default: "Timeline primary action"), selection: Binding(
-                    get: { settings.timelinePrimaryAction },
-                    set: { settings.timelinePrimaryAction = $0 }
-                )) {
-                    ForEach(TimelinePrimaryAction.allCases) { action in
-                        Text(action.title).tag(action)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L10n.tr("action.setting", default: "Timeline primary action"))
+                        .font(.callout.weight(.medium))
+
+                    HStack(alignment: .top, spacing: 10) {
+                        SettingsVisualOptionCard(
+                            title: TimelinePrimaryAction.paste.title,
+                            subtitle: L10n.tr("settings.pasteCardSubtitle", default: "Double-click, Return, or ⌘1–9 pastes straight into your active app."),
+                            badge: L10n.tr("settings.defaultBadge", default: "Default"),
+                            illustrationHeight: 78,
+                            isSelected: settings.timelinePrimaryAction == .paste,
+                            action: { settings.timelinePrimaryAction = .paste }
+                        ) {
+                            PrimaryActionSchematicView(
+                                action: .paste,
+                                isSelected: settings.timelinePrimaryAction == .paste
+                            )
+                        }
+
+                        SettingsVisualOptionCard(
+                            title: TimelinePrimaryAction.copyOnly.title,
+                            subtitle: L10n.tr("settings.copyCardSubtitle", default: "Writes to the clipboard without Accessibility; press ⌘V yourself."),
+                            badge: nil,
+                            illustrationHeight: 78,
+                            isSelected: settings.timelinePrimaryAction == .copyOnly,
+                            action: { settings.timelinePrimaryAction = .copyOnly }
+                        ) {
+                            PrimaryActionSchematicView(
+                                action: .copyOnly,
+                                isSelected: settings.timelinePrimaryAction == .copyOnly
+                            )
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                Toggle(L10n.tr("settings.pastePlainDefault", default: "Paste as plain text by default"), isOn: $settings.pasteAsPlainTextByDefault)
+                .padding(.vertical, 4)
+
+                Toggle(
+                    L10n.tr("settings.pastePlainDefault", default: "Paste as plain text by default"),
+                    isOn: $settings.pasteAsPlainTextByDefault
+                )
+
                 if settings.timelinePrimaryAction == .paste && !accessibilityTrusted {
                     DirectPastePermissionView()
                 }
@@ -307,9 +327,26 @@ struct SettingsView: View {
             }
 
             Section {
-                shortcutRow(L10n.tr("menu.openPaste", default: "Open Paste"), keys: "⇧⌘V")
-                shortcutRow(L10n.tr("stack.open", default: "Open Paste Stack"), keys: "⇧⌘C")
-                shortcutRow(L10n.tr("menu.pastePlain", default: "Paste Without Formatting"), keys: "⌃⌘V")
+                keycapShortcutRow(
+                    L10n.tr("menu.openPaste", default: "Open Paste"),
+                    tokens: [.shift, .command, .v],
+                    summary: "⇧⌘V"
+                )
+                keycapShortcutRow(
+                    L10n.tr("stack.open", default: "Open Paste Stack"),
+                    tokens: [.shift, .command, .c],
+                    summary: "⇧⌘C"
+                )
+                keycapShortcutRow(
+                    L10n.tr("menu.pastePlain", default: "Paste Without Formatting"),
+                    tokens: [.control, .command, .v],
+                    summary: "⌃⌘V"
+                )
+                keycapShortcutRow(
+                    L10n.tr("settings.shortcutPauseCapture", default: "Pause / Resume Capture (in menu)"),
+                    tokens: [.shift, .command, .t],
+                    summary: "⇧⌘T"
+                )
             } header: {
                 Text(L10n.tr("settings.group.shortcuts", default: "Keyboard Shortcuts"))
             } footer: {
@@ -321,22 +358,43 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
-    private func shortcutRow(_ title: String, keys: String) -> some View {
-        LabeledContent(title) {
-            Text(keys)
-                .font(.system(.body, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(keys)
+    private func keycapShortcutRow(
+        _ title: String,
+        tokens: [InteractiveKeyToken],
+        summary: String
+    ) -> some View {
+        LabeledContent {
+            CompactKeyChordView(tokens: tokens, accessibilitySummary: summary)
+        } label: {
+            Text(title)
         }
     }
 
-    private var clipboard: some View {
+    // MARK: - History & Storage
+
+    private var historyAndStorage: some View {
         Form {
-            Section(L10n.tr("settings.group.capture", default: "Capture")) {
-                Toggle(L10n.tr("settings.pauseCapture", default: "Pause clipboard capture"), isOn: $settings.capturePaused)
+            Section(L10n.tr("settings.tab.storage", default: "Storage")) {
+                StorageTelemetrySectionView(
+                    summary: storageSummary,
+                    clipCount: historyStore.clips.count,
+                    maxBlobMegabytes: $settings.maxBlobMegabytes,
+                    onPruneNow: {
+                        pendingCleanup = PendingCleanup(
+                            ids: Set(historyStore.pruneCandidates().map(\.id)),
+                            keepSaved: true,
+                            retention: nil
+                        )
+                    }
+                )
             }
 
             Section {
+                Toggle(
+                    L10n.tr("settings.pauseCapture", default: "Pause clipboard capture"),
+                    isOn: $settings.capturePaused
+                )
+
                 Picker(L10n.tr("settings.keepHistory", default: "Keep history"), selection: Binding(
                     get: { settings.keepHistory },
                     set: { retention in
@@ -350,34 +408,58 @@ struct SettingsView: View {
                     }
                 }
 
-                LabeledContent(L10n.tr("settings.maxHistoryItems", default: "Max history items")) {
-                    HStack(spacing: 6) {
-                        TextField(
-                            "",
-                            value: $settings.maxHistoryItems,
-                            format: .number
-                        )
-                        .labelsHidden()
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 72)
-                        .textFieldStyle(.roundedBorder)
-                        .onChange(of: settings.maxHistoryItems) { _, newValue in
-                            settings.maxHistoryItems = min(50_000, max(100, newValue))
+                Picker(L10n.tr("settings.maxHistoryItems", default: "Max history items"), selection: Binding(
+                    get: { settings.maxHistoryItems },
+                    set: { newLimit in
+                        let ids = Set(historyStore.maxItemsCandidates(newLimit).map(\.id))
+                        if ids.isEmpty {
+                            settings.maxHistoryItems = newLimit
+                        } else {
+                            pendingCleanup = PendingCleanup(
+                                ids: ids,
+                                keepSaved: true,
+                                retention: nil,
+                                maxItems: newLimit
+                            )
                         }
-
-                        Stepper(
-                            "",
-                            value: $settings.maxHistoryItems,
-                            in: 100...50_000,
-                            step: 100
-                        )
-                        .labelsHidden()
+                    }
+                )) {
+                    ForEach(historyItemLimitOptions, id: \.self) { option in
+                        Text(formatHistoryItemLimit(option)).tag(option)
                     }
                 }
             } header: {
                 Text(L10n.tr("settings.group.history", default: "History"))
             } footer: {
                 Text(L10n.tr("removal.keepSaved", default: "Pinned clips and clips in folders will be kept."))
+            }
+
+            Section(L10n.tr("settings.group.cleanup", default: "History Cleanup")) {
+                LabeledContent {
+                    Button(L10n.tr("removal.clearKeepSaved", default: "Clear History, Keep Pinned & Folders…"), role: .destructive) {
+                        pendingCleanup = PendingCleanup(
+                            ids: Set(historyStore.clearHistoryCandidates(keepSaved: true).map(\.id)),
+                            keepSaved: true,
+                            retention: nil
+                        )
+                    }
+                } label: {
+                    Text(L10n.tr("settings.cleanupUnsavedLabel", default: "Unsaved timeline clips"))
+                        .foregroundStyle(.secondary)
+                }
+
+                LabeledContent {
+                    Button(L10n.tr("settings.clearAllHistory", default: "Clear All History"), role: .destructive) {
+                        pendingCleanup = PendingCleanup(
+                            ids: Set(historyStore.clips.map(\.id)),
+                            keepSaved: false,
+                            retention: nil
+                        )
+                    }
+                } label: {
+                    Text(L10n.tr("settings.cleanupEverythingLabel", default: "Everything including Pinned & folders"))
+                        .foregroundStyle(.secondary)
+                }
             }
 
             Section {
@@ -420,54 +502,186 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
-    private var stack: some View {
+    // MARK: - Stack & Folders
+
+    private var stackAndFolders: some View {
         Form {
             Section {
-                Picker(L10n.tr("settings.stackDirection", default: "Default paste direction"), selection: Binding(
-                    get: { settings.pasteStackDefaultDirection },
-                    set: { newValue in
-                        settings.pasteStackDefaultDirection = newValue
-                        appState.pasteStackController?.direction = newValue
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(L10n.tr("settings.stackDirection", default: "Default paste direction"))
+                        .font(.callout.weight(.medium))
+
+                    HStack(alignment: .top, spacing: 10) {
+                        SettingsVisualOptionCard(
+                            title: PasteStackController.Direction.oldestFirst.title,
+                            subtitle: L10n.tr("settings.stackFifoCardSubtitle", default: "Pastes in the order you copied — ideal for filling multi-field forms."),
+                            badge: "FIFO",
+                            isSelected: settings.pasteStackDefaultDirection == .oldestFirst,
+                            action: {
+                                settings.pasteStackDefaultDirection = .oldestFirst
+                                appState.pasteStackController?.direction = .oldestFirst
+                            }
+                        ) {
+                            StackDirectionSchematicView(
+                                isFIFO: true,
+                                isSelected: settings.pasteStackDefaultDirection == .oldestFirst
+                            )
+                        }
+
+                        SettingsVisualOptionCard(
+                            title: PasteStackController.Direction.newestFirst.title,
+                            subtitle: L10n.tr("settings.stackLifoCardSubtitle", default: "Pastes your most recent copy first, stepping backward through the stack."),
+                            badge: "LIFO",
+                            isSelected: settings.pasteStackDefaultDirection == .newestFirst,
+                            action: {
+                                settings.pasteStackDefaultDirection = .newestFirst
+                                appState.pasteStackController?.direction = .newestFirst
+                            }
+                        ) {
+                            StackDirectionSchematicView(
+                                isFIFO: false,
+                                isSelected: settings.pasteStackDefaultDirection == .newestFirst
+                            )
+                        }
                     }
-                )) {
-                    ForEach(PasteStackController.Direction.allCases) { direction in
-                        Text(direction.title).tag(direction)
-                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
+                .padding(.vertical, 4)
+
+                keycapShortcutRow(
+                    L10n.tr("stack.open", default: "Open Paste Stack"),
+                    tokens: [.shift, .command, .c],
+                    summary: "⇧⌘C"
+                )
+            } header: {
+                Text(L10n.tr("settings.tab.stack", default: "Stack"))
             } footer: {
                 Text(L10n.tr("settings.stackFootnote", default: "⇧⌘C opens or closes Paste Stack. While the stack has items, ⌘V in any app pastes the next one (Accessibility required). Runtime controls live in the Stack panel and the ⋯ menu."))
             }
 
-            Section(L10n.tr("settings.group.shortcuts", default: "Keyboard Shortcuts")) {
-                shortcutRow(L10n.tr("stack.open", default: "Open Paste Stack"), keys: "⇧⌘C")
-            }
+            FoldersSettingsSectionContent(historyStore: historyStore)
         }
         .formStyle(.grouped)
     }
 
-    private var storage: some View {
-        Form {
-            Section(L10n.tr("settings.tab.storage", default: "Storage")) {
-                Stepper(
-                    L10n.tr("settings.maxBinaryStorage", default: "Max binary storage: %lld MB", settings.maxBlobMegabytes),
-                    value: $settings.maxBlobMegabytes,
-                    in: 128...20_480,
-                    step: 128
-                )
+    private var historyItemLimitOptions: [Int] {
+        var values = Set(HistoryItemLimitPreset.allCases.map(\.count))
+        if settings.maxHistoryItems > 0 {
+            values.insert(settings.maxHistoryItems)
+        }
+        // Keep `0` (Unlimited) first, followed by ascending numeric caps.
+        return [0] + values.filter { $0 > 0 }.sorted()
+    }
 
-                Button(L10n.tr("settings.pruneNow", default: "Prune Now")) {
-                    pendingCleanup = PendingCleanup(ids: Set(historyStore.pruneCandidates().map(\.id)), keepSaved: true, retention: nil)
+    private func formatHistoryItemLimit(_ limit: Int) -> String {
+        if limit <= 0 {
+            return L10n.tr("settings.unlimitedByStorage", default: "Unlimited (by storage limit)")
+        }
+        return NumberFormatter.localizedString(from: NSNumber(value: limit), number: .decimal)
+    }
+
+    // MARK: - About
+
+    private var shortVersionString: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    }
+
+    private var about: some View {
+        Form {
+            Section {
+                HStack(alignment: .center, spacing: 14) {
+                    Image(nsImage: NSApplication.shared.applicationIconImage)
+                        .resizable()
+                        .frame(width: 56, height: 56)
+                        .accessibilityHidden(true)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text("Paste It")
+                                .font(.title2.bold())
+
+                            Text(shortVersionString)
+                                .font(.caption.monospaced())
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(Color.primary.opacity(0.06), in: Capsule())
+                        }
+
+                        Text(L10n.tr("settings.aboutBlurb", default: "Paste It is a local-first clipboard manager. History stays on this Mac."))
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .padding(.vertical, 6)
             }
 
-            Section(L10n.tr("settings.group.cleanup", default: "History Cleanup")) {
-                Button(L10n.tr("removal.clearKeepSaved", default: "Clear History, Keep Pinned & Folders…"), role: .destructive) {
-                    pendingCleanup = PendingCleanup(ids: Set(historyStore.clearHistoryCandidates(keepSaved: true).map(\.id)), keepSaved: true, retention: nil)
+            Section(L10n.tr("settings.group.help", default: "Help")) {
+                HStack(alignment: .top, spacing: 12) {
+                    AboutGuideCardView(
+                        symbol: "keyboard.fill",
+                        tint: .blue,
+                        badge: L10n.tr("settings.guidePracticeBadge", default: "Hands-on"),
+                        title: L10n.tr("settings.guidePracticeTitle", default: "Hands-On Practice"),
+                        subtitle: L10n.tr("settings.guidePracticeSubtitle", default: "Try copying, opening with ⇧⌘V, and pasting into a live practice box.")
+                    ) {
+                        OnboardingWindowController.shared.show(
+                            settings: settings,
+                            flow: .install,
+                            source: "settings"
+                        )
+                    }
+
+                    AboutGuideCardView(
+                        symbol: "sparkles.rectangle.stack.fill",
+                        tint: .indigo,
+                        badge: L10n.tr("settings.guideLabBadge", default: "4 Skills"),
+                        title: L10n.tr("settings.guideTourTitle", default: "Power Features Lab"),
+                        subtitle: L10n.tr("settings.guideLabSubtitle", default: "Hands-on playground for Space preview, inline editing, multi-select, and Paste Stack.")
+                    ) {
+                        OnboardingWindowController.shared.show(
+                            settings: settings,
+                            flow: .guide,
+                            source: "settings"
+                        )
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 4)
+            }
+
+            Section(L10n.tr("settings.group.updates", default: "Updates")) {
+                LabeledContent {
+                    Button(L10n.tr("menu.checkUpdates", default: "Check for Updates…")) {
+                        updateChecker.checkForUpdates(source: "settings")
+                    }
+                    .disabled(!updateChecker.canCheckForUpdates)
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(L10n.tr("settings.versionLabel", default: "Version"))
+                        Text(shortVersionString)
+                            .font(.callout.monospaced())
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
-                Button(L10n.tr("settings.clearAllHistory", default: "Clear All History"), role: .destructive) {
-                    pendingCleanup = PendingCleanup(ids: Set(historyStore.clips.map(\.id)), keepSaved: false, retention: nil)
-                }
+                Toggle(
+                    L10n.tr("settings.automaticallyCheckUpdates", default: "Automatically check for updates"),
+                    isOn: $updateChecker.automaticallyChecksForUpdates
+                )
+                Toggle(
+                    L10n.tr("settings.automaticallyDownloadUpdates", default: "Automatically download updates"),
+                    isOn: $updateChecker.automaticallyDownloadsUpdates
+                )
+                .disabled(!updateChecker.automaticallyChecksForUpdates)
+                Text(L10n.tr(
+                    "settings.automaticUpdatesHelp",
+                    default: "Updates download in the background. When an update is ready, you’ll be asked to restart Paste It. You can also install when you quit."
+                ))
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

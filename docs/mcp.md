@@ -1,6 +1,6 @@
 # Paste It MCP
 
-Local [Model Context Protocol](https://modelcontextprotocol.io) server for agents. **Off by default** — enable from the menu bar **MCP** checkbox after opening Paste It normally.
+Local [Model Context Protocol](https://modelcontextprotocol.io) server for agents. **Off by default** — enable from **Settings → Privacy & Integrations** or the menu bar **MCP** checkbox after opening Paste It normally.
 
 - MCP URL: `http://127.0.0.1:17321/mcp`
 - Transport: **Stateless HTTP** only (`POST /mcp`)
@@ -12,7 +12,7 @@ Configure clients with this **HTTP MCP URL** (not a command/args spawn). Paste I
 ## Prerequisites
 
 1. Open Paste It (double-click the app as usual)
-2. Right-click the menu bar icon → enable **MCP** (copies the URL automatically)
+2. Turn on **Enable local MCP server** in **Settings → Privacy & Integrations**, or right-click the menu bar icon → enable **MCP** (copies the URL automatically)
 3. Or use **Copy MCP URL** while MCP is on
 
 ## Client config (example)

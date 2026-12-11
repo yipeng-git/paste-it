@@ -60,6 +60,9 @@ final class AppRuntime: NSObject {
         hotkeyManager = HotkeyManager(
             showTimeline: { [panelController] in panelController.toggle(source: .hotkey) },
             togglePasteStack: { [pasteStackController, appState] in
+                if OnboardingWindowController.shared.handlePowerLabGlobalShortcut(.togglePasteStack) {
+                    return
+                }
                 pasteStackController.toggle()
                 if pasteStackController.isCollecting {
                     appState.setStatus("Paste Stack open — copy, then ⌘V to paste in order")
@@ -68,7 +71,10 @@ final class AppRuntime: NSObject {
                 }
             },
             pastePlain: { [pasteController, pasteStackController, panelController, appState] in
-                AppRuntime.performPasteWithoutFormatting(
+                if OnboardingWindowController.shared.handlePowerLabGlobalShortcut(.pastePlain) {
+                    return true
+                }
+                return AppRuntime.performPasteWithoutFormatting(
                     pasteController: pasteController,
                     pasteStackController: pasteStackController,
                     panelController: panelController,
@@ -99,6 +105,12 @@ final class AppRuntime: NSObject {
         pasteStackController.onChange = { [weak self] in
             self?.refreshStatusItem()
         }
+        hotkeyManager.openSettings = { [weak self] in
+            self?.openSettings()
+        }
+        hotkeyManager.onChordTriggered = { chord in
+            SettingsKeycapMonitor.shared.pulseTriggeredChord(chord)
+        }
     }
 
     func start() {
@@ -118,6 +130,7 @@ final class AppRuntime: NSObject {
             pasteController: pasteController,
             pasteboardMonitor: pasteboardMonitor,
             panelController: panelController,
+            pasteStackController: pasteStackController,
             hotkeyManager: hotkeyManager
         )
         // Retain Sparkle updater for automatic background checks.
@@ -291,6 +304,29 @@ final class AppRuntime: NSObject {
     func quitAction() { quit() }
     func clearPasteStackAction() { clearPasteStack() }
 
+    func setAgentAPIEnabled(_ enabled: Bool, copyURLOnEnable: Bool = false) {
+        let changed = settings.agentAPIEnabled != enabled
+        if changed {
+            settings.agentAPIEnabled = enabled
+        }
+        applyAgentAPIEnabled(enabled)
+        guard changed else { return }
+        if enabled {
+            if copyURLOnEnable {
+                copyAgentAPIURLToPasteboard()
+                appState.setStatus("MCP on — URL copied")
+            } else {
+                appState.setStatus("MCP on")
+            }
+        } else {
+            appState.setStatus("MCP off")
+        }
+    }
+
+    func copyAgentAPIURLAction() {
+        copyAgentAPIURL()
+    }
+
     var isCapturePaused: Bool { settings.capturePaused }
     var pasteStackToggleTitle: String { pasteStackController.toggleMenuTitle }
     var pasteStackItemCount: Int { pasteStackController.items.count }
@@ -435,14 +471,7 @@ final class AppRuntime: NSObject {
     }
 
     @objc private func toggleAgentAPI() {
-        settings.agentAPIEnabled.toggle()
-        applyAgentAPIEnabled(settings.agentAPIEnabled)
-        if settings.agentAPIEnabled {
-            copyAgentAPIURLToPasteboard()
-            appState.setStatus("MCP on — URL copied")
-        } else {
-            appState.setStatus("MCP off")
-        }
+        setAgentAPIEnabled(!settings.agentAPIEnabled, copyURLOnEnable: true)
     }
 
     @objc private func copyAgentAPIURL() {

@@ -94,6 +94,9 @@ struct TimelineView: View {
                 resignSearch()
                 refreshPermission()
             }
+            .onChange(of: appState.plainPasteSelectionRequest) { _, _ in
+                pasteSelectionSequentially(mode: .plainText, trigger: "shift_return")
+            }
             .onChange(of: appState.selectedClipID) { _, _ in
                 // Quick Look retarget: ←/→ or click another card keeps the bubble, swaps content.
                 // Defer so we don't nest @Published mutations during view update.
@@ -454,6 +457,23 @@ struct TimelineView: View {
             OnboardingWindowController.shared.handleTimelineCardActivated(item: clip, trigger: trigger)
             return
         }
+        if OnboardingWindowController.shared.isInterceptingPowerLabTimelinePaste {
+            let targets: [ClipItem]
+            if appState.selectedCount > 1 {
+                targets = appState.orderedSelectedClips
+            } else if let single = item ?? appState.selectedClip {
+                targets = [single]
+            } else {
+                targets = []
+            }
+            if OnboardingWindowController.shared.handlePowerLabTimelineActivation(
+                items: targets,
+                mode: .normal,
+                trigger: trigger
+            ) {
+                return
+            }
+        }
         if settings.timelinePrimaryAction.shouldPaste {
             pasteSelectionSequentially(trigger: trigger)
         } else {
@@ -531,6 +551,19 @@ struct TimelineView: View {
     ) {
         let ordered = appState.orderedSelectedClips
         guard !isWorking, !ordered.isEmpty else { return }
+        if OnboardingWindowController.shared.isAwaitingOnboardingPaste,
+           let first = ordered.first {
+            OnboardingWindowController.shared.handleTimelineCardActivated(item: first, trigger: trigger)
+            return
+        }
+        if OnboardingWindowController.shared.isInterceptingPowerLabTimelinePaste,
+           OnboardingWindowController.shared.handlePowerLabTimelineActivation(
+               items: ordered,
+               mode: mode,
+               trigger: trigger
+           ) {
+            return
+        }
         refreshPermission()
         guard accessibilityTrusted else {
             if ordered.count == 1, let only = ordered.first {
@@ -647,11 +680,6 @@ struct TimelineView: View {
                 activate(trigger: "return")
             }
             .keyboardShortcut(.return, modifiers: [])
-
-            Button("") {
-                pasteSelectionSequentially(mode: .plainText, trigger: "shift_return")
-            }
-            .keyboardShortcut(.return, modifiers: [.shift])
 
             // Paste: ⌘C copies selected item to the clipboard and promotes it.
             Button("") {

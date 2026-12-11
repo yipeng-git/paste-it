@@ -1,3 +1,4 @@
+import PasteItCore
 import SwiftUI
 
 @main
@@ -10,6 +11,14 @@ struct PasteItApp: App {
     var body: some Scene {
         Settings {
             SettingsView(appState: runtime.state)
+        }
+        .commands {
+            CommandGroup(replacing: .appSettings) {
+                Button(L10n.tr("menu.preferences", default: "Preferences…")) {
+                    SettingsWindowController.shared.show(appState: runtime.state)
+                }
+                .keyboardShortcut(",", modifiers: .command)
+            }
         }
     }
 }

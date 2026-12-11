@@ -970,6 +970,966 @@ BATCH2.update({
         "de": "Paste It starten",
         "es": "Empezar a usar Paste It",
         "pl": "Zacznij korzystać z Paste It"
+    },
+    "settings.tab.historyStorage": {
+        "fr": "Historique et stockage",
+        "de": "Verlauf & Speicher",
+        "es": "Historial y almacenamiento",
+        "pl": "Historia i pamięć"
+    },
+    "settings.tab.stackFolders": {
+        "fr": "Pile et dossiers",
+        "de": "Stapel & Ordner",
+        "es": "Pila y carpetas",
+        "pl": "Stos i foldery"
+    },
+    "settings.tab.privacyIntegrations": {
+        "fr": "Confidentialité et intégrations",
+        "de": "Datenschutz & Integrationen",
+        "es": "Privacidad e integraciones",
+        "pl": "Prywatność i integracje"
+    },
+    "settings.sidebar.historyStorage": {
+        "fr": "Historique",
+        "de": "Verlauf & Speicher",
+        "es": "Historial",
+        "pl": "Historia i pamięć"
+    },
+    "settings.sidebar.stackFolders": {
+        "fr": "Pile et dossiers",
+        "de": "Stapel & Ordner",
+        "es": "Pila y carpetas",
+        "pl": "Stos i foldery"
+    },
+    "settings.sidebar.privacyIntegrations": {
+        "fr": "Confidentialité",
+        "de": "Datenschutz",
+        "es": "Privacidad",
+        "pl": "Prywatność"
+    },
+    "settings.defaultBadge": {
+        "fr": "Par défaut",
+        "de": "Standard",
+        "es": "Predeterminado",
+        "pl": "Domyślne"
+    },
+    "settings.pasteCardSubtitle": {
+        "fr": "Double-clic, Entrée ou ⌘1–9 colle directement dans l’app active.",
+        "de": "Doppelklick, Eingabe oder ⌘1–9 fügt direkt in die aktive App ein.",
+        "es": "Doble clic, Intro o ⌘1–9 pega directamente en la app activa.",
+        "pl": "Dwuklik, Return lub ⌘1–9 wkleja od razu do aktywnej aplikacji."
+    },
+    "settings.copyCardSubtitle": {
+        "fr": "Copie dans le presse-papiers sans Accessibilité ; appuyez sur ⌘V.",
+        "de": "Kopiert ohne Bedienungshilfen in die Zwischenablage; selbst ⌘V drücken.",
+        "es": "Copia al portapapeles sin Accesibilidad; pulsa ⌘V manualmente.",
+        "pl": "Kopiuje do schowka bez Dostępności; naciśnij ⌘V samodzielnie."
+    },
+    "settings.permissionReadyDetail": {
+        "fr": "Accessibilité accordée pour le collage direct, ⌃⌘V et la pile de collage.",
+        "de": "Bedienungshilfen aktiv für Direktes Einfügen, ⌃⌘V und Einfügestapel.",
+        "es": "Accesibilidad activa para pegado directo, ⌃⌘V y la pila de pegado.",
+        "pl": "Dostępność aktywna dla bezpośredniego wklejania, ⌃⌘V i stosu."
+    },
+    "settings.statusReady": {
+        "fr": "Actif",
+        "de": "Bereit",
+        "es": "Listo",
+        "pl": "Gotowe"
+    },
+    "settings.shortcutPauseCapture": {
+        "fr": "Suspendre / reprendre la capture (menu)",
+        "de": "Erfassung pausieren / fortsetzen (Menü)",
+        "es": "Pausar / reanudar captura (en menú)",
+        "pl": "Wstrzymaj / wznów przechwytywanie (menu)"
+    },
+    "settings.storageQuotaSummary": {
+        "fr": "sur %@ de limite · %lld éléments",
+        "de": "von %@ Anhangslimit · %lld Einträge",
+        "es": "de %@ de límite · %lld elementos",
+        "pl": "z limitu %@ · %lld elementów"
+    },
+    "settings.storageAttachments": {
+        "fr": "Pièces jointes",
+        "de": "Anhänge",
+        "es": "Adjuntos",
+        "pl": "Załączniki"
+    },
+    "settings.storageThumbnails": {
+        "fr": "Miniatures",
+        "de": "Vorschaubilder",
+        "es": "Miniaturas",
+        "pl": "Miniatury"
+    },
+    "settings.storageDatabase": {
+        "fr": "Texte et index",
+        "de": "Text & Index",
+        "es": "Texto e índice",
+        "pl": "Tekst i indeks"
+    },
+    "settings.storageLimitLabel": {
+        "fr": "Limite de stockage des pièces jointes",
+        "de": "Speicherlimit für Anhänge",
+        "es": "Límite de almacenamiento de adjuntos",
+        "pl": "Limit pamięci załączników"
+    },
+    "settings.cleanupUnsavedLabel": {
+        "fr": "Éléments non enregistrés",
+        "de": "Ungespeicherte Verlaufseinträge",
+        "es": "Elementos no guardados",
+        "pl": "Niezapisane elementy historii"
+    },
+    "settings.cleanupEverythingLabel": {
+        "fr": "Tout, y compris Épinglés et dossiers",
+        "de": "Alles inkl. Angeheftet & Ordner",
+        "es": "Todo, incluidos Fijados y carpetas",
+        "pl": "Wszystko wraz z Przypiętymi i folderami"
+    },
+    "settings.stackFifoCardSubtitle": {
+        "fr": "Colle dans l’ordre de copie — idéal pour remplir des formulaires.",
+        "de": "Fügt in Kopierreihenfolge ein — ideal zum Ausfüllen von Formularen.",
+        "es": "Pega en el orden en que copiaste — ideal para rellenar formularios.",
+        "pl": "Wkleja w kolejności kopiowania — idealne do formularzy."
+    },
+    "settings.stackLifoCardSubtitle": {
+        "fr": "Colle d’abord la copie la plus récente puis remonte la pile.",
+        "de": "Fügt den neuesten Eintrag zuerst ein und geht rückwärts durch den Stapel.",
+        "es": "Pega primero la copia más reciente y retrocede por la pila.",
+        "pl": "Wkleja najpierw najnowszy element, cofając się po stosie."
+    },
+    "folders.previewLabel": {
+        "fr": "Aperçu des onglets",
+        "de": "Vorschau der Verlaufs-Tabs",
+        "es": "Vista previa de pestañas",
+        "pl": "Podgląd kart osi czasu"
+    },
+    "folders.pinnedSubtitle": {
+        "fr": "Onglet intégré · Épinglez depuis n’importe quel élément",
+        "de": "Integrierter Tab · Einträge beliebig anheften oder lösen",
+        "es": "Pestaña integrada · Fija o desfija desde cualquier elemento",
+        "pl": "Wbudowana karta · Przypinaj lub odpinaj z dowolnego elementu"
+    },
+    "folders.quotaCount": {
+        "fr": "%lld sur %lld dossiers personnalisés utilisés",
+        "de": "%lld von %lld eigenen Ordnern verwendet",
+        "es": "%lld de %lld carpetas personalizadas en uso",
+        "pl": "Użyto %lld z %lld własnych folderów"
+    },
+    "privacy.protectedInlineBadge": {
+        "fr": "Les mots de passe et marqueurs temporaires sont ignorés automatiquement",
+        "de": "Passwörter und temporäre Zwischenablage-Marker werden automatisch übersprungen",
+        "es": "Las contraseñas y marcadores temporales se omiten automáticamente",
+        "pl": "Hasła i tymczasowe znaczniki schowka są pomijane automatycznie"
+    },
+    "privacy.mcpSection": {
+        "fr": "Serveur MCP local",
+        "de": "Lokaler MCP-Server",
+        "es": "Servidor MCP local",
+        "pl": "Lokalny serwer MCP"
+    },
+    "privacy.mcpEnable": {
+        "fr": "Activer le serveur MCP local",
+        "de": "Lokalen MCP-Server aktivieren",
+        "es": "Activar servidor MCP local",
+        "pl": "Włącz lokalny serwer MCP"
+    },
+    "privacy.mcpReadOnlyBadge": {
+        "fr": "Local · Lecture seule",
+        "de": "Loopback · Schreibgeschützt",
+        "es": "Local · Solo lectura",
+        "pl": "Lokalny · Tylko odczyt"
+    },
+    "privacy.mcpCopied": {
+        "fr": "Copié",
+        "de": "Kopiert",
+        "es": "Copiado",
+        "pl": "Skopiowano"
+    },
+    "privacy.mcpFooter": {
+        "fr": "Permet aux agents IA locaux de lire et rechercher l’historique via 127.0.0.1 quand Paste It est ouvert. Aucune modification n’est exposée.",
+        "de": "Erlaubt lokalen KI-Agenten das Durchsuchen und Lesen des Verlaufs über 127.0.0.1, solange Paste It läuft. Schreibzugriffe sind ausgeschlossen.",
+        "es": "Permite a agentes de IA locales buscar y leer tu historial en 127.0.0.1 mientras Paste It está abierto. Nunca expone escritura.",
+        "pl": "Pozwala lokalnym agentom AI przeszukiwać i czytać historię przez 127.0.0.1, gdy Paste It działa. Zapis i zmiana ustawień są niedostępne."
+    },
+    "settings.unlimitedByStorage": {
+        "fr": "Illimité (selon l’espace)",
+        "de": "Unbegrenzt (nach Speicherlimit)",
+        "es": "Ilimitado (según espacio)",
+        "pl": "Bez limitu (wg miejsca)"
+    },
+    "settings.newMaxItemsNotice": {
+        "fr": "Nouvelle limite d’éléments : %@",
+        "de": "Neues Eintragslimit: %@",
+        "es": "Nuevo límite de elementos: %@",
+        "pl": "Nowy limit elementów: %@"
+    },
+    "settings.sidebarCapturing": {
+        "fr": "Capture active",
+        "de": "Erfassung aktiv",
+        "es": "Capturando",
+        "pl": "Przechwytywanie"
+    },
+    "settings.sidebarPaused": {
+        "fr": "En pause",
+        "de": "Pausiert",
+        "es": "En pausa",
+        "pl": "Wstrzymano"
+    },
+    "settings.sidebarClipCount": {
+        "fr": "%lld éléments sur ce Mac",
+        "de": "%lld Einträge auf diesem Mac",
+        "es": "%lld elementos en este Mac",
+        "pl": "%lld elementów na tym Macu"
+    },
+    "settings.guidePracticeBadge": {
+        "fr": "Pratique",
+        "de": "Praxis",
+        "es": "Práctica",
+        "pl": "Ćwiczenie"
+    },
+    "settings.guidePracticeTitle": {
+        "fr": "Exercice interactif",
+        "de": "Interaktive Übung",
+        "es": "Práctica interactiva",
+        "pl": "Ćwiczenie praktyczne"
+    },
+    "settings.guidePracticeSubtitle": {
+        "fr": "Testez la copie, l’ouverture avec ⇧⌘V et le collage dans une zone d’essai.",
+        "de": "Kopieren, ⇧⌘V und Einfügen direkt im Übungsfeld ausprobieren.",
+        "es": "Prueba copiar, abrir con ⇧⌘V y pegar en un cuadro de práctica real.",
+        "pl": "Wypróbuj kopiowanie, ⇧⌘V i wklejanie w polu ćwiczeń na żywo."
+    },
+    "settings.guideTourTitle": {
+        "fr": "Labo fonctions avancées",
+        "de": "Profi-Funktionen-Labor",
+        "es": "Laboratorio avanzado",
+        "pl": "Laboratorium funkcji"
+    },
+    "settings.guideLabBadge": {
+        "fr": "4 ateliers",
+        "de": "4 Übungen",
+        "es": "4 prácticas",
+        "pl": "4 ćwiczenia"
+    },
+    "settings.guideLabSubtitle": {
+        "fr": "Bac à sable interactif : aperçu Espace, édition, multi-sélection et pile de collage.",
+        "de": "Interaktive Übungen für Leertasten-Vorschau, Direktbearbeitung, Mehrfachauswahl und Stapel.",
+        "es": "Práctica interactiva de vista previa con Espacio, edición, multiselección y Pila.",
+        "pl": "Interaktywne ćwiczenia: podgląd Spacją, edycja, wielowybór i Stos wklejania."
+    },
+    "common.close": {
+        "fr": "Fermer",
+        "de": "Schließen",
+        "es": "Cerrar",
+        "pl": "Zamknij"
+    },
+    "lab.windowTitle": {
+        "fr": "Labo des fonctions avancées",
+        "de": "Profi-Funktionen-Labor",
+        "es": "Laboratorio de funciones avanzadas",
+        "pl": "Laboratorium zaawansowanych funkcji"
+    },
+    "lab.reset": {
+        "fr": "Réinitialiser",
+        "de": "Zurücksetzen",
+        "es": "Reiniciar",
+        "pl": "Resetuj"
+    },
+    "lab.allMasteredBadge": {
+        "fr": "4 / 4 maîtrisées ✓",
+        "de": "Alle 4 gemeistert ✓",
+        "es": "4 / 4 dominadas ✓",
+        "pl": "Opanowano 4 / 4 ✓"
+    },
+    "lab.masteredCountBadge": {
+        "fr": "%lld / 4 maîtrisées",
+        "de": "%lld / 4 gemeistert",
+        "es": "%lld / 4 dominadas",
+        "pl": "Opanowano %lld / 4"
+    },
+    "lab.tab.previewEdit": {
+        "fr": "Aperçu & édition",
+        "de": "Vorschau & Edit",
+        "es": "Vista y edición",
+        "pl": "Podgląd i edycja"
+    },
+    "lab.tab.plainPaste": {
+        "fr": "Texte brut",
+        "de": "Reiner Text",
+        "es": "Texto sin formato",
+        "pl": "Czysty tekst"
+    },
+    "lab.tab.multiSelect": {
+        "fr": "Multi-sélection",
+        "de": "Mehrfachauswahl",
+        "es": "Multiselección",
+        "pl": "Wielowybór"
+    },
+    "lab.tab.pasteStack": {
+        "fr": "Pile de collage",
+        "de": "Einfügestapel",
+        "es": "Pila de pegado",
+        "pl": "Stos wklejania"
+    },
+    "lab.completedTag": {
+        "fr": "Terminé ✓",
+        "de": "Abgeschlossen ✓",
+        "es": "Completado ✓",
+        "pl": "Ukończono ✓"
+    },
+    "lab.nextSkill": {
+        "fr": "Suivant →",
+        "de": "Nächste Übung →",
+        "es": "Siguiente →",
+        "pl": "Dalej →"
+    },
+    "lab.doneButton": {
+        "fr": "Terminé",
+        "de": "Fertig",
+        "es": "Listo",
+        "pl": "Gotowe"
+    },
+    "lab.orWord": {
+        "fr": "ou",
+        "de": "oder",
+        "es": "o",
+        "pl": "lub"
+    },
+    "lab.m0.title": {
+        "fr": "Aperçu avec Espace et édition directe",
+        "de": "Vorschau per Leertaste & direkt bearbeiten",
+        "es": "Vista previa con Espacio y edición directa",
+        "pl": "Podgląd Spacją i edycja przed wklejeniem"
+    },
+    "lab.m0.subtitle": {
+        "fr": "Appuyez sur Espace pour ouvrir l’aperçu, puis sur ⌘E (ou cliquez sur le texte) pour le modifier sur place.",
+        "de": "Leertaste öffnet die Vorschau, mit ⌘E (oder Klick auf den Text) ändern Sie den Inhalt sofort.",
+        "es": "Pulsa Espacio para previsualizar y ⌘E (o haz clic en el texto) para editarlo al instante.",
+        "pl": "Naciśnij Spację, aby podejrzeć, a potem ⌘E (lub kliknij tekst), aby edytować w miejscu."
+    },
+    "lab.m0.step1Hint": {
+        "fr": "Étape 1 : Espace pour l’aperçu",
+        "de": "Schritt 1: Leertaste drücken",
+        "es": "Paso 1: Pulsa Espacio",
+        "pl": "Krok 1: Naciśnij Spację"
+    },
+    "lab.m0.step2Hint": {
+        "fr": "Étape 2 : ⌘E ou clic pour modifier",
+        "de": "Schritt 2: ⌘E oder Text klicken",
+        "es": "Paso 2: ⌘E o clic para editar",
+        "pl": "Krok 2: ⌘E lub kliknij tekst"
+    },
+    "lab.m0.sampleText": {
+        "fr": "Point design — Jeu. 15h00 · Salle B",
+        "de": "Design-Sync — Do. 15:00 · Raum B",
+        "es": "Revisión diseño — Jue 15:00 · Sala B",
+        "pl": "Spotkanie projektowe — Czw. 15:00 · Sala B"
+    },
+    "lab.m0.quickEditedText": {
+        "fr": "Point design — Ven. 16h30 · En ligne",
+        "de": "Design-Sync — Fr. 16:30 · Online",
+        "es": "Revisión diseño — Vie 16:30 · Online",
+        "pl": "Spotkanie projektowe — Pt. 16:30 · Online"
+    },
+    "lab.m0.bubbleHeader": {
+        "fr": "Aperçu Espace",
+        "de": "Leertasten-Vorschau",
+        "es": "Vista previa Espacio",
+        "pl": "Podgląd Spacją"
+    },
+    "lab.m0.saveEdit": {
+        "fr": "Enregistrer ↩",
+        "de": "Speichern ↩",
+        "es": "Guardar ↩",
+        "pl": "Zapisz ↩"
+    },
+    "lab.m0.editButton": {
+        "fr": "Modifier (⌘E)",
+        "de": "Bearbeiten (⌘E)",
+        "es": "Editar (⌘E)",
+        "pl": "Edytuj (⌘E)"
+    },
+    "lab.m0.quickTry": {
+        "fr": "Modification rapide :",
+        "de": "Schnelländerung:",
+        "es": "Cambio rápido:",
+        "pl": "Szybka zmiana:"
+    },
+    "lab.m0.pressSpacePrompt": {
+        "fr": "Appuyez sur la barre d’espace (ou cliquez sur Space ci-dessous)",
+        "de": "Drücken Sie die Leertaste (oder klicken Sie unten auf Space)",
+        "es": "Pulsa la barra espaciadora (o haz clic en Space abajo)",
+        "pl": "Naciśnij klawisz Spacji (lub kliknij Space poniżej)"
+    },
+    "lab.m0.updatedTag": {
+        "fr": "Mis à jour",
+        "de": "Aktualisiert",
+        "es": "Actualizado",
+        "pl": "Zaktualizowano"
+    },
+    "lab.m1.title": {
+        "fr": "Collage ponctuel sans mise en forme",
+        "de": "Einmalig ohne Formatierung einfügen",
+        "es": "Pegado puntual sin formato",
+        "pl": "Jednorazowe wklejenie bez formatowania"
+    },
+    "lab.m1.subtitle": {
+        "fr": "Appuyez sur ⌃⌘V (ou ⇧↩ dans l’historique) pour coller en texte brut tout en conservant le presse-papiers enrichi.",
+        "de": "⌃⌘V (oder ⇧↩ im Verlauf) entfernt Farben und Größen einmalig, ohne die Originalkopie zu verändern.",
+        "es": "Pulsa ⌃⌘V (o ⇧↩ en el historial) para limpiar estilos una vez manteniendo intacto el portapapeles original.",
+        "pl": "Naciśnij ⌃⌘V (lub ⇧↩ na osi czasu), aby wkleić czysty tekst bez utraty formatowania w schowku."
+    },
+    "lab.m1.stepHint": {
+        "fr": "Essayez l’option 1 ou 2",
+        "de": "Option 1 oder 2 testen",
+        "es": "Prueba la opción 1 o 2",
+        "pl": "Wypróbuj opcję 1 lub 2"
+    },
+    "lab.m1.richSourceTitle": {
+        "fr": "Presse-papiers actuel (HTML enrichi)",
+        "de": "Aktuelle Zwischenablage (Rich HTML)",
+        "es": "Portapapeles actual (HTML enriquecido)",
+        "pl": "Bieżący schowek (bogaty HTML)"
+    },
+    "lab.m1.richPreserved": {
+        "fr": "Le texte enrichi d’origine est toujours préservé !",
+        "de": "Die formatierte Originalkopie bleibt erhalten!",
+        "es": "¡El formato original sigue intacto en el portapapeles!",
+        "pl": "Oryginalny sformatowany tekst w schowku pozostał nienaruszony!"
+    },
+    "lab.m1.richWarning": {
+        "fr": "Un ⌘V normal collerait le style violet géant.",
+        "de": "Normales ⌘V würde die große violette Schrift übernehmen.",
+        "es": "Un ⌘V normal pegaría el texto gigante y morado.",
+        "pl": "Zwykłe ⌘V wkleiłoby wielki fioletowy styl."
+    },
+    "lab.m1.targetDocTitle": {
+        "fr": "Brouillon d’e-mail",
+        "de": "E-Mail-Entwurf",
+        "es": "Borrador de correo",
+        "pl": "Szkic wiadomości"
+    },
+    "lab.m1.cleanedBadge": {
+        "fr": "Texte brut ✓",
+        "de": "Reiner Text ✓",
+        "es": "Texto limpio ✓",
+        "pl": "Czysty tekst ✓"
+    },
+    "lab.m1.emailGreeting": {
+        "fr": "Bonjour à tous, point rapide :",
+        "de": "Hallo Team, kurzes Update:",
+        "es": "Hola equipo, actualización rápida:",
+        "pl": "Cześć, szybka aktualizacja:"
+    },
+    "lab.m1.waitingPlaceholder": {
+        "fr": "Appuyez sur ⌃⌘V (ou cliquez ci-dessous) pour coller en texte brut…",
+        "de": "⌃⌘V drücken (oder unten klicken), um reinen Text einzufügen…",
+        "es": "Pulsa ⌃⌘V (o haz clic abajo) para pegar texto limpio aquí…",
+        "pl": "Naciśnij ⌃⌘V (lub kliknij poniżej), aby wkleić czysty tekst…"
+    },
+    "lab.m1.tryButton": {
+        "fr": "Coller sans mise en forme (⌃⌘V)",
+        "de": "Ohne Formatierung einfügen (⌃⌘V)",
+        "es": "Pegar sin formato (⌃⌘V)",
+        "pl": "Wklej bez formatowania (⌃⌘V)"
+    },
+    "lab.m2.title": {
+        "fr": "Multi-sélection ⌘-clic et collage séquentiel",
+        "de": "⌘-Klick-Mehrfachauswahl & Reihenfolge-Einfügen",
+        "es": "Multiselección con ⌘-clic y pegado en orden",
+        "pl": "Wielowybór ⌘-klik i wklejanie po kolei"
+    },
+    "lab.m2.subtitle": {
+        "fr": "Cliquez sur plusieurs cartes dans l’ordre voulu (① ② ③), puis appuyez sur Entrée pour tout coller d’un coup.",
+        "de": "Mehrere Karten in beliebiger Reihenfolge wählen (① ② ③) und mit Eingabe gesammelt einfügen.",
+        "es": "Selecciona varias tarjetas en cualquier orden (① ② ③) y pulsa Intro para pegarlas en secuencia.",
+        "pl": "Kliknij kilka kart w dowolnej kolejności (① ② ③), a potem naciśnij Return, aby wkleić je po kolei."
+    },
+    "lab.m2.step1Hint": {
+        "fr": "Étape 1 : Cliquez sur 2–3 cartes",
+        "de": "Schritt 1: 2–3 Karten wählen",
+        "es": "Paso 1: Elige 2–3 tarjetas",
+        "pl": "Krok 1: Kliknij 2–3 karty"
+    },
+    "lab.m2.step2Hint": {
+        "fr": "Étape 2 : Entrée pour coller dans l’ordre",
+        "de": "Schritt 2: Eingabe zum Einfügen",
+        "es": "Paso 2: Pulsa Intro para pegar",
+        "pl": "Krok 2: Return, aby wkleić"
+    },
+    "lab.m2.card1Label": {
+        "fr": "Contact",
+        "de": "Kontakt",
+        "es": "Contacto",
+        "pl": "Kontakt"
+    },
+    "lab.m2.card2Label": {
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo",
+        "pl": "E-mail"
+    },
+    "lab.m2.card3Label": {
+        "fr": "N° commande",
+        "de": "Bestell-Nr.",
+        "es": "Pedido",
+        "pl": "Nr zamówienia"
+    },
+    "lab.m2.targetTitle": {
+        "fr": "Note cible",
+        "de": "Zielnotiz",
+        "es": "Nota de destino",
+        "pl": "Notatka docelowa"
+    },
+    "lab.m2.pasteSelectedButton": {
+        "fr": "Coller %lld éléments dans l’ordre ↩",
+        "de": "%lld Einträge der Reihe nach einfügen ↩",
+        "es": "Pegar %lld elementos en orden ↩",
+        "pl": "Wklej %lld elementów po kolei ↩"
+    },
+    "lab.m2.emptyTargetHint": {
+        "fr": "Cliquez sur 2 ou 3 cartes ci-dessous (essayez en ordre inverse !) puis appuyez sur Entrée…",
+        "de": "Wählen Sie unten 2–3 Karten (gern auch rückwärts!) und drücken Sie Eingabe…",
+        "es": "Haz clic en 2 o 3 tarjetas abajo (¡prueba en orden inverso!) y pulsa Intro…",
+        "pl": "Kliknij 2 lub 3 karty poniżej (spróbuj w odwrotnej kolejności!) i naciśnij Return…"
+    },
+    "lab.m2.plusClick": {
+        "fr": "+ Cliquer cartes",
+        "de": "+ Karten klicken",
+        "es": "+ Clic en tarjetas",
+        "pl": "+ Kliknij karty"
+    },
+    "lab.m3.title": {
+        "fr": "Pile de collage ⇧⌘C pour formulaires",
+        "de": "Einfügestapel ⇧⌘C für Formulare",
+        "es": "Pila de pegado ⇧⌘C para formularios",
+        "pl": "Stos wklejania ⇧⌘C do formularzy"
+    },
+    "lab.m3.subtitle": {
+        "fr": "Ouvrez la pile avec ⇧⌘C, copiez plusieurs champs, puis répétez ⌘V pour remplir le formulaire case par case.",
+        "de": "Stapel mit ⇧⌘C öffnen, Felder kopieren und mit wiederholtem ⌘V nacheinander ausfüllen.",
+        "es": "Abre la pila con ⇧⌘C, copia varios datos y pulsa ⌘V repetidamente para rellenar cada campo.",
+        "pl": "Otwórz stos przez ⇧⌘C, skopiuj elementy, a potem naciskaj ⌘V, aby wypełniać pola jedno po drugim."
+    },
+    "lab.m3.step1Hint": {
+        "fr": "Étape 1 : ⇧⌘C pour ouvrir la pile",
+        "de": "Schritt 1: ⇧⌘C öffnet den Stapel",
+        "es": "Paso 1: ⇧⌘C abre la pila",
+        "pl": "Krok 1: ⇧⌘C otwiera stos"
+    },
+    "lab.m3.step2Hint": {
+        "fr": "Étape 2 : ⌘C ou clic sur les champs",
+        "de": "Schritt 2: ⌘C oder Felder klicken",
+        "es": "Paso 2: ⌘C o clic en fragmentos",
+        "pl": "Krok 2: ⌘C lub kliknij pola"
+    },
+    "lab.m3.step3Hint": {
+        "fr": "Étape 3 : ⌘V pour dépiler et coller",
+        "de": "Schritt 3: ⌘V fügt nacheinander ein",
+        "es": "Paso 3: ⌘V pega el siguiente",
+        "pl": "Krok 3: ⌘V wkleja kolejne"
+    },
+    "lab.m3.sampleCity": {
+        "fr": "Paris, France",
+        "de": "Berlin",
+        "es": "Madrid",
+        "pl": "Warszawa"
+    },
+    "lab.m3.field1": {
+        "fr": "Nom",
+        "de": "Name",
+        "es": "Nombre",
+        "pl": "Imię"
+    },
+    "lab.m3.field2": {
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo",
+        "pl": "E-mail"
+    },
+    "lab.m3.field3": {
+        "fr": "Ville",
+        "de": "Ort",
+        "es": "Ciudad",
+        "pl": "Miasto"
+    },
+    "lab.m3.sourceHeader": {
+        "fr": "1. Copiez des champs dans la file (⌘C ou clic) :",
+        "de": "1. Felder in den Stapel kopieren (⌘C oder Klick):",
+        "es": "1. Copia campos a la cola (⌘C o clic):",
+        "pl": "1. Skopiuj pola do kolejki (⌘C lub klik):"
+    },
+    "lab.m3.formHeader": {
+        "fr": "2. Formulaire cible (appuyez plusieurs fois sur ⌘V) :",
+        "de": "2. Zielformular (mehrmals ⌘V drücken):",
+        "es": "2. Formulario destino (pulsa ⌘V varias veces):",
+        "pl": "2. Formularz docelowy (naciskaj ⌘V):"
+    },
+    "lab.m3.pasteNextButton": {
+        "fr": "Coller suivant (⌘V)",
+        "de": "Nächstes (⌘V)",
+        "es": "Pegar siguiente (⌘V)",
+        "pl": "Wklej następny (⌘V)"
+    },
+    "lab.m3.awaitingCmdV": {
+        "fr": "En attente de ⌘V…",
+        "de": "Warte auf ⌘V…",
+        "es": "Esperando ⌘V…",
+        "pl": "Oczekiwanie na ⌘V…"
+    },
+    "lab.m3.queueDrained": {
+        "fr": "File collée dans l’ordre ✓",
+        "de": "Stapel komplett eingefügt ✓",
+        "es": "Cola pegada en orden ✓",
+        "pl": "Kolejka wklejona po kolei ✓"
+    },
+    "lab.m3.stackClosed": {
+        "fr": "La pile de collage est fermée",
+        "de": "Einfügestapel ist geschlossen",
+        "es": "La pila de pegado está cerrada",
+        "pl": "Stos wklejania jest zamknięty"
+    },
+    "lab.m1.sampleRichText": {
+        "fr": "Lancement T4 — Copier sans style superflu",
+        "de": "Q4-Launch — Sauber ohne Formatballast",
+        "es": "Lanzamiento Q4 — Texto limpio al instante",
+        "pl": "Start Q4 — Czysty tekst bez formatowania"
+    },
+    "lab.spatial.belowTimeline": {
+        "fr": "↓ Utilisez la vraie chronologie en bas",
+        "de": "↓ Unten in der echten Timeline bedienen",
+        "es": "↓ Opera en la línea de tiempo real abajo",
+        "pl": "↓ Działaj na prawdziwej osi czasu poniżej"
+    },
+    "lab.spatial.hereAndBelow": {
+        "fr": "Zone d’essai ci-dessous + chronologie réelle",
+        "de": "Übungsfeld unten + echte Timeline",
+        "es": "Cuadro de práctica + línea de tiempo real",
+        "pl": "Pole ćwiczeń poniżej + prawdziwa oś czasu"
+    },
+    "lab.spatial.rightStack": {
+        "fr": "→ La vraie pile s’ouvre à droite",
+        "de": "→ Echter Stapel öffnet sich rechts",
+        "es": "→ La pila real se abre a la derecha",
+        "pl": "→ Prawdziwy stos otwiera się po prawej"
+    },
+    "lab.capturePausedNotice": {
+        "fr": "Capture en pause — reprenez-la pour envoyer les exemples aux panneaux.",
+        "de": "Erfassung pausiert — fortsetzen, damit Beispiele in den Panels erscheinen.",
+        "es": "Captura en pausa — reanúdala para ver ejemplos en los paneles reales.",
+        "pl": "Przechwytywanie wstrzymane — wznów je, aby przykłady trafiły do paneli."
+    },
+    "lab.m0.liveSpaceLabel": {
+        "fr": "Ouvrir l’aperçu",
+        "de": "Blase öffnen",
+        "es": "Abrir vista",
+        "pl": "Otwórz podgląd"
+    },
+    "lab.m0.liveEditLabel": {
+        "fr": "Modifier puis Échap",
+        "de": "Bearbeiten & Esc",
+        "es": "Editar y pulsar Esc",
+        "pl": "Edytuj i naciśnij Esc"
+    },
+    "lab.m0.focusTimeline": {
+        "fr": "Chronologie ↓",
+        "de": "Timeline ↓",
+        "es": "Ir abajo ↓",
+        "pl": "Oś czasu ↓"
+    },
+    "lab.m0.liveSavedPrefix": {
+        "fr": "Enregistré sur la carte réelle :",
+        "de": "In echter Timeline-Karte gespeichert:",
+        "es": "Guardado en la tarjeta real:",
+        "pl": "Zapisano na prawdziwej karcie:"
+    },
+    "lab.m0.liveCurrentPrefix": {
+        "fr": "Carte sélectionnée :",
+        "de": "Ausgewählte Karte:",
+        "es": "Tarjeta seleccionada:",
+        "pl": "Wybrana karta:"
+    },
+    "lab.m1.tryRichFirst": {
+        "fr": "Comparer :",
+        "de": "Vergleich:",
+        "es": "Comparar:",
+        "pl": "Porównaj:"
+    },
+    "lab.m1.vsPlain": {
+        "fr": "enrichi vs",
+        "de": "formatiert vs",
+        "es": "con estilo vs",
+        "pl": "styl vs"
+    },
+    "lab.m1.plainTag": {
+        "fr": "brut",
+        "de": "rein",
+        "es": "limpio",
+        "pl": "czysty"
+    },
+    "lab.clearBox": {
+        "fr": "Effacer",
+        "de": "Leeren",
+        "es": "Limpiar",
+        "pl": "Wyczyść"
+    },
+    "lab.m1.option1Badge": {
+        "fr": "Option 1",
+        "de": "Option 1",
+        "es": "Opción 1",
+        "pl": "Opcja 1"
+    },
+    "lab.m1.option1Context": {
+        "fr": "Éditeur :",
+        "de": "Im Feld:",
+        "es": "Editor:",
+        "pl": "W polu:"
+    },
+    "lab.m1.option2Badge": {
+        "fr": "Option 2",
+        "de": "Option 2",
+        "es": "Opción 2",
+        "pl": "Opcja 2"
+    },
+    "lab.m1.option2Context": {
+        "fr": "Carte sélectionnée :",
+        "de": "Gewählte Karte:",
+        "es": "Tarjeta seleccionada:",
+        "pl": "Wybrana karta:"
+    },
+    "lab.m1.option2Action": {
+        "fr": "coller brut direct",
+        "de": "direkt ohne Stil",
+        "es": "pegar plano directo",
+        "pl": "wklej czysty tekst"
+    },
+    "lab.m1.nowTryPlainHint": {
+        "fr": "Stylé ! Essayez en brut",
+        "de": "Mit Stil! Jetzt ohne Stil",
+        "es": "¡Con estilo! Prueba plano",
+        "pl": "Ze stylem! Teraz czysty"
+    },
+    "lab.m1.livePlaceholder": {
+        "fr": "Texte riche prêt ! Essayez l’option 1 ici (⌘V vs ⌃⌘V), ou cliquez une carte en bas et appuyez sur ⇧↩ (option 2)…",
+        "de": "Formatierter Text bereit! Hier Option 1 testen (⌘V vs. ⌃⌘V) oder unten eine Karte wählen und ⇧↩ drücken (Option 2)…",
+        "es": "¡Texto con formato listo! Prueba aquí la opción 1 (⌘V vs ⌃⌘V) o haz clic en una tarjeta abajo y pulsa ⇧↩ (opción 2)…",
+        "pl": "Tekst z formatem gotowy! Wypróbuj tu opcję 1 (⌘V vs ⌃⌘V) lub kliknij kartę na dole i naciśnij ⇧↩ (opcja 2)…"
+    },
+    "lab.m2.livePromptPrefix": {
+        "fr": "Maintenez",
+        "de": "Halten Sie",
+        "es": "Mantén",
+        "pl": "Przytrzymaj"
+    },
+    "lab.m2.livePromptMid": {
+        "fr": "et cliquez plusieurs cartes, puis",
+        "de": "und mehrere Karten klicken, dann",
+        "es": "y haz clic en varias tarjetas, luego",
+        "pl": "i kliknij wiele kart, potem"
+    },
+    "lab.m2.liveCountZero": {
+        "fr": "Sélectionnez-en 2",
+        "de": "Mind. 2 wählen",
+        "es": "Elige al menos 2",
+        "pl": "Wybierz min. 2"
+    },
+    "lab.m2.liveCountOne": {
+        "fr": "1 sélect. · cliquez-en 1 autre",
+        "de": "1 gewählt · noch 1 klicken",
+        "es": "1 selec. · clic en 1 más",
+        "pl": "Wybrano 1 · kliknij jeszcze 1"
+    },
+    "lab.m2.liveCountNeedMore": {
+        "fr": "%lld sélect. (min. 2)",
+        "de": "%lld gewählt (mind. 2)",
+        "es": "%lld selec. (mín. 2)",
+        "pl": "Wybrano %lld (min. 2)"
+    },
+    "lab.m2.liveSelectionHeader": {
+        "fr": "Ordre de sélection",
+        "de": "Auswahlreihenfolge",
+        "es": "Orden seleccionado",
+        "pl": "Kolejność wyboru"
+    },
+    "lab.m2.liveEmptySelection": {
+        "fr": "⌘-cliquez sur les cartes en bas…",
+        "de": "Unten Karten mit ⌘ anklicken…",
+        "es": "Haz ⌘-clic en las tarjetas de abajo…",
+        "pl": "Klikaj karty na dole z klawiszem ⌘…"
+    },
+    "lab.m2.needTwoWarning": {
+        "fr": "⌘-cliquez d’abord sur au moins 2 cartes",
+        "de": "Erst mindestens 2 Karten mit ⌘ wählen",
+        "es": "Selecciona al menos 2 tarjetas con ⌘",
+        "pl": "Najpierw wybierz z ⌘ co najmniej 2 karty"
+    },
+    "lab.m2.outputHeader": {
+        "fr": "Résultat séquentiel",
+        "de": "Reihenfolge-Ausgabe",
+        "es": "Resultado en orden",
+        "pl": "Wynik wklejania"
+    },
+    "lab.m2.readyPressReturn": {
+        "fr": "Prêt ! Appuyez sur Entrée en bas…",
+        "de": "Bereit! Unten Eingabe drücken…",
+        "es": "¡Listo! Pulsa Intro en el panel…",
+        "pl": "Gotowe! Naciśnij Return na dole…"
+    },
+    "lab.m2.outputPlaceholder": {
+        "fr": "Les cartes choisies s’afficheront ici…",
+        "de": "Gewählte Karten erscheinen hier der Reihe nach…",
+        "es": "Las tarjetas elegidas se pegarán aquí…",
+        "pl": "Wybrane karty wkleją się tutaj po kolei…"
+    },
+    "lab.m3.liveQueueBadge": {
+        "fr": "Pile à droite : %lld · %@",
+        "de": "Stapel rechts: %lld · %@",
+        "es": "Pila derecha: %lld · %@",
+        "pl": "Stos po prawej: %lld · %@"
+    },
+    "lab.m3.copySourceLabel": {
+        "fr": "Copier dans la pile :",
+        "de": "In Stapel kopieren:",
+        "es": "Copiar a la pila:",
+        "pl": "Kopiuj do stosu:"
+    },
+    "lab.m3.pressCmdVHere": {
+        "fr": "Cliquez et ⌘V",
+        "de": "Klicken & ⌘V",
+        "es": "Clic y ⌘V",
+        "pl": "Kliknij i ⌘V"
+    },
+    "lab.axOptionalHint": {
+        "fr": "Le collage auto vers d’autres apps requiert Accessibilité.",
+        "de": "Auto-Einfügen in andere Apps benötigt Bedienungshilfen.",
+        "es": "El pegado automático en otras apps requiere Accesibilidad.",
+        "pl": "Automatyczne wklejanie do innych aplikacji wymaga Dostępności."
+    },
+    "lab.m0.footerTip": {
+        "fr": "Astuce : Espace prévisualise aussi les images (avec onglet OCR) et les liens.",
+        "de": "Tipp: Leertaste zeigt auch Bilder (inkl. OCR-Text) und Weblinks als Vorschau.",
+        "es": "Consejo: Espacio también previsualiza imágenes (con pestaña OCR) y enlaces.",
+        "pl": "Wskazówka: Spacja pokazuje też podgląd obrazów (z kartą OCR) oraz linków."
+    },
+    "lab.m1.footerTip": {
+        "fr": "Astuce : ⌃⌘V retire le style une fois sans écraser le presse-papiers enrichi.",
+        "de": "Tipp: ⌃⌘V entfernt Stile einmalig; die formatierte Kopie bleibt erhalten.",
+        "es": "Consejo: ⌃⌘V quita el formato una vez conservando el portapapeles original.",
+        "pl": "Wskazówka: ⌃⌘V usuwa styl jednorazowo, zachowując oryginał w schowku."
+    },
+    "lab.m2.footerTip": {
+        "fr": "Astuce : Après une multi-sélection, ⇧↩ colle tout en texte brut.",
+        "de": "Tipp: Nach Mehrfachauswahl fügt ⇧↩ alle Karten als reinen Text ein.",
+        "es": "Consejo: Tras elegir varias tarjetas, ⇧↩ las pega todas como texto limpio.",
+        "pl": "Wskazówka: Po wybraniu wielu kart ⇧↩ wklei wszystkie jako czysty tekst."
+    },
+    "lab.m3.footerTip": {
+        "fr": "Astuce : Cliquez sur ↑/↓ sur le panneau de droite pour inverser FIFO / LIFO.",
+        "de": "Tipp: Mit ↑/↓ im rechten Stapel-Panel wechseln Sie zwischen FIFO und LIFO.",
+        "es": "Consejo: Pulsa ↑/↓ en el panel derecho para cambiar entre orden FIFO y LIFO.",
+        "pl": "Wskazówka: Kliknij ↑/↓ na prawym panelu stosu, aby przełączyć FIFO / LIFO."
+    },
+    "onboarding.v2.done.labTitle": {
+        "fr": "Découvrir 4 fonctions avancées",
+        "de": "4 Profi-Funktionen entdecken",
+        "es": "Descubre 4 funciones avanzadas",
+        "pl": "Poznaj 4 funkcje zaawansowane"
+    },
+    "onboarding.v2.done.labSubtitle": {
+        "fr": "Pratiquez l’aperçu Espace & ⌘E, le collage brut ⌃⌘V, la multi-sélection ⌘-clic et la pile ⇧⌘C dans les vrais panneaux.",
+        "de": "Leertasten-Vorschau & ⌘E, ⌃⌘V ohne Stil, ⌘-Mehrfachauswahl und ⇧⌘C-Stapel direkt in den echten Panels üben.",
+        "es": "Practica vista previa con Espacio y ⌘E, texto limpio ⌃⌘V, multiselección ⌘-clic y la pila ⇧⌘C en los paneles reales.",
+        "pl": "Przećwicz podgląd Spacją i ⌘E, czysty tekst ⌃⌘V, wielowybór ⌘-klik oraz stos ⇧⌘C w prawdziwych panelach."
+    },
+    "onboarding.v2.done.labCTA": {
+        "fr": "Ouvrir le labo",
+        "de": "Labor starten",
+        "es": "Abrir lab",
+        "pl": "Otwórz lab"
+    },
+    "whatsNew.v4.badge": {
+        "fr": "Mise à jour interactive",
+        "de": "Interaktives Funktions-Update",
+        "es": "Actualización interactiva",
+        "pl": "Interaktywna aktualizacja"
+    },
+    "whatsNew.v4.title": {
+        "fr": "Maîtrisez Paste It directement dans les vrais panneaux",
+        "de": "Profi-Workflows direkt in den echten Panels erleben",
+        "es": "Domina Paste It directamente en los paneles reales",
+        "pl": "Opanuj Paste It bezpośrednio w prawdziwych panelach"
+    },
+    "whatsNew.v4.subtitle": {
+        "fr": "Votre historique et vos réglages sont intacts. Prenez 1 minute pour essayer 4 flux avancés — cliquez sur une carte pour commencer :",
+        "de": "Verlauf und Einstellungen bleiben unverändert. Probieren Sie 4 Profi-Workflows in 1 Minute aus — Karte anklicken und direkt loslegen:",
+        "es": "Tu historial y ajustes siguen intactos. Dedica 1 minuto a probar 4 flujos avanzados — haz clic en cualquiera para empezar:",
+        "pl": "Historia i ustawienia pozostały bez zmian. Poświęć minutę na 4 zaawansowane techniki — kliknij dowolną kartę, aby zacząć:"
+    },
+    "whatsNew.v4.card1Title": {
+        "fr": "Aperçu Espace & édition ⌘E",
+        "de": "Leertasten-Vorschau & ⌘E",
+        "es": "Vista previa Espacio y edición ⌘E",
+        "pl": "Podgląd Spacją i edycja ⌘E"
+    },
+    "whatsNew.v4.card1Subtitle": {
+        "fr": "Affichez une bulle au-dessus de la chronologie et modifiez le texte avec ⌘E.",
+        "de": "Inhalt über der Timeline prüfen und vor dem Einfügen mit ⌘E direkt anpassen.",
+        "es": "Inspecciona el contenido sobre la línea de tiempo y edítalo al instante con ⌘E.",
+        "pl": "Podejrzyj treść nad osią czasu i edytuj tekst przed wklejeniem za pomocą ⌘E."
+    },
+    "whatsNew.v4.card2Title": {
+        "fr": "Collage brut ponctuel",
+        "de": "Einmalig ohne Formatierung",
+        "es": "Pegado limpio en un paso",
+        "pl": "Jednorazowy czysty tekst"
+    },
+    "whatsNew.v4.card2Subtitle": {
+        "fr": "Retirez polices et couleurs une fois tout en gardant le presse-papiers enrichi.",
+        "de": "Entfernt Stile für ein Einfügen, während die formatierte Kopie erhalten bleibt.",
+        "es": "Elimina fuentes y colores una vez conservando el portapapeles enriquecido.",
+        "pl": "Usuń zbędne formatowanie raz, zachowując bogaty oryginał w schowku."
+    },
+    "whatsNew.v4.card3Title": {
+        "fr": "Collage séquentiel ⌘-clic",
+        "de": "⌘-Klick Reihenfolge-Einfügen",
+        "es": "Pegado en orden con ⌘-clic",
+        "pl": "Wklejanie po kolei ⌘-klik"
+    },
+    "whatsNew.v4.card3Subtitle": {
+        "fr": "Sélectionnez plusieurs cartes et appuyez sur Entrée pour tout coller dans l’ordre.",
+        "de": "Mehrere Karten auswählen und mit Eingabe gesammelt der Reihe nach einfügen.",
+        "es": "Elige varias tarjetas en la línea de tiempo y pulsa Intro para pegarlas en orden.",
+        "pl": "Zaznacz kilka kart na osi czasu i naciśnij Return, aby wkleić je po kolei."
+    },
+    "whatsNew.v4.card4Title": {
+        "fr": "File Paste Stack",
+        "de": "Einfügestapel-Warteschlange",
+        "es": "Cola Paste Stack",
+        "pl": "Kolejka Paste Stack"
+    },
+    "whatsNew.v4.card4Subtitle": {
+        "fr": "Collectez plusieurs champs à droite, puis répétez ⌘V pour remplir vos formulaires.",
+        "de": "Mehrere Felder rechts sammeln und Formulare durch wiederholtes ⌘V ausfüllen.",
+        "es": "Reúne varios datos en el panel lateral y pulsa ⌘V seguidamente para formularios.",
+        "pl": "Zbierz wiele pól w bocznym stosie i naciskaj ⌘V, aby wypełniać formularze."
+    },
+    "whatsNew.v4.replayBasics": {
+        "fr": "Revoir les bases (30 s)",
+        "de": "30-Sek.-Grundlagen wiederholen",
+        "es": "Repasar guía básica (30 s)",
+        "pl": "Powtórz podstawy (30 s)"
+    },
+    "whatsNew.v4.later": {
+        "fr": "Plus tard",
+        "de": "Später",
+        "es": "Más tarde",
+        "pl": "Później"
+    },
+    "whatsNew.v4.tryLabButton": {
+        "fr": "Essayer le labo avancé →",
+        "de": "Profi-Labor ausprobieren →",
+        "es": "Probar laboratorio avanzado →",
+        "pl": "Wypróbuj laboratorium →"
     }
 })
 

@@ -7,6 +7,7 @@ final class BlobStore: @unchecked Sendable {
     private let fileManager = FileManager.default
     private let protectionLock = NSLock()
     private var undoProtectedPaths = Set<String>()
+    private var savedProtectedPaths = Set<String>()
 
     func protectForUndo(_ paths: Set<String>) {
         protectionLock.lock()
@@ -14,6 +15,41 @@ final class BlobStore: @unchecked Sendable {
         undoProtectedPaths = Set(paths.map {
             rootURL.appendingPathComponent($0).standardizedFileURL.resolvingSymlinksInPath().path
         })
+    }
+
+    /// Protects attachments belonging to Pinned or custom-folder clips during background storage pruning.
+    func protectSaved(_ paths: Set<String>) {
+        protectionLock.lock()
+        defer { protectionLock.unlock() }
+        savedProtectedPaths = Set(paths.map {
+            rootURL.appendingPathComponent($0).standardizedFileURL.resolvingSymlinksInPath().path
+        })
+    }
+
+    func totalBytes(for relativePaths: Set<String>) -> Int64 {
+        var sum: Int64 = 0
+        for rel in relativePaths {
+            let fileURL = rootURL.appendingPathComponent(rel)
+            if let values = try? fileURL.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
+               values.isRegularFile == true,
+               let size = values.fileSize {
+                sum += Int64(max(0, size))
+            }
+        }
+        return sum
+    }
+
+    func removeFiles(for relativePaths: Set<String>) {
+        protectionLock.lock()
+        let protected = undoProtectedPaths.union(savedProtectedPaths)
+        protectionLock.unlock()
+
+        for rel in relativePaths {
+            let fileURL = rootURL.appendingPathComponent(rel)
+            let canonical = fileURL.standardizedFileURL.resolvingSymlinksInPath().path
+            guard !protected.contains(canonical) else { continue }
+            try? fileManager.removeItem(at: fileURL)
+        }
     }
 
     let rootURL: URL
@@ -138,9 +174,11 @@ final class BlobStore: @unchecked Sendable {
 
         var runningTotal = total
         for file in files.sorted(by: { $0.1 < $1.1 }) {
-            // Check dynamically: an undo can start while this background prune is running.
+            // Check dynamically: an undo or pin can happen while this background prune is running.
             protectionLock.lock()
-            if !undoProtectedPaths.contains(file.0.standardizedFileURL.resolvingSymlinksInPath().path) {
+            let canonical = file.0.standardizedFileURL.resolvingSymlinksInPath().path
+            let isProtected = undoProtectedPaths.contains(canonical) || savedProtectedPaths.contains(canonical)
+            if !isProtected {
                 do {
                     try fileManager.removeItem(at: file.0)
                     runningTotal -= file.2

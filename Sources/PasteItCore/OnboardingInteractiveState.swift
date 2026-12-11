@@ -8,6 +8,9 @@ public enum InteractiveKeyToken: String, CaseIterable, Hashable, Sendable {
     case option
     case c
     case v
+    case t
+    case e
+    case space
     case returnKey
 
     public var symbol: String {
@@ -18,6 +21,9 @@ public enum InteractiveKeyToken: String, CaseIterable, Hashable, Sendable {
         case .option: return "⌥"
         case .c: return "C"
         case .v: return "V"
+        case .t: return "T"
+        case .e: return "E"
+        case .space: return "Space"
         case .returnKey: return "↩"
         }
     }
@@ -26,7 +32,7 @@ public enum InteractiveKeyToken: String, CaseIterable, Hashable, Sendable {
         switch self {
         case .command, .shift, .control, .option:
             return true
-        case .c, .v, .returnKey:
+        case .c, .v, .t, .e, .space, .returnKey:
             return false
         }
     }

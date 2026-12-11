@@ -60,7 +60,7 @@ Image OCR runs in the background and automatically detects the language using ma
 | **⌃⌘V** | Paste current clipboard as plain text once |
 | **⇧⌘T** | Pause / resume capture (from the menu) |
 
-**Paste Stack:** press **⇧⌘C**, copy several things into the queue, then **⌘V** in the target app to paste them one by one. Direction (oldest / newest first) is in Settings → Stack.
+**Paste Stack:** press **⇧⌘C**, copy several things into the queue, then **⌘V** in the target app to paste them one by one. Direction (oldest / newest first) is in **Settings → Stack & Folders**.
 
 **Multi-select:** **⌘**-click several cards, then **Return** in Direct Paste mode to paste in displayed order. **⇧Return** pastes them as plain text in any mode.
 
@@ -72,17 +72,17 @@ Direct paste needs Accessibility. Without it, a single clip is copied and a reco
 
 Ordinary removal shows a **3-second toast with Undo**; hovering pauses its dismissal, then the remaining display time resumes when the pointer leaves. The toast floats centered 12 points above the panel without changing its layout or taking keyboard focus. It uses native Liquid Glass on macOS 26+ and standard material on older macOS versions; short messages fit a capsule and long messages wrap into a rounded rectangle. Undo highlights on hover and responds visually when pressed; the toast adds no extra window shadow. After it disappears, the menu and **⌘Z** still work within the original 30-second undo window. Folder actions name their destination, such as **Remove from “Work”**. **Delete Everywhere…** opens the permanent-deletion confirmation.
 
-Settings use an always-visible native sidebar without a collapse button, opening on **General**. Like System Settings, the sidebar extends through the titlebar and uses compact rows with colored icons; version information lives under **About**. General only shows an Accessibility prompt when Direct Paste is selected and permission is missing; full permission status remains under **Privacy**. **Clipboard** contains capture, retention, and history limits; clipboard polling is under **Advanced**. Permissions are also available under **Privacy**, and cleanup stays under **Storage**. The sidebar adopts native Liquid Glass on macOS 26, with standard system styling on earlier releases. Window size and position are remembered.
+Settings use an always-visible native sidebar without a collapse button, organized into five pages and opening on **General**. Like System Settings, the sidebar extends through the titlebar and uses compact rows with colored icons; version information and interactive guides live under **About**. **General** offers visual option cards for **Timeline primary action** and tactile keycap shortcuts, showing an Accessibility prompt only when Direct Paste is selected and permission is missing. **History & Storage** combines live attachment/database usage, storage quota presets, capture, retention, history limits, cleanup, and **Advanced** polling. **Stack & Folders** groups visual FIFO/LIFO direction cards with a live timeline tabs preview and folder management. **Privacy & Integrations** brings together full permission status, ignored apps, local MCP server controls, and analytics. The sidebar adopts native Liquid Glass on macOS 26, with standard system styling on earlier releases. Window size and position are remembered.
 
 ## Privacy
 
 History stays on this Mac — no account, no cloud sync. Password managers and other protected pasteboard types are skipped by default. You can pause capture, ignore apps, and limit how long history is kept in Settings.
 
-Optional anonymous analytics (on in official builds) never includes clipboard contents, OCR, paths, or search queries. Turn it off anytime in **Settings → Privacy**. Details: [`docs/analytics.md`](docs/analytics.md).
+Optional anonymous analytics (on in official builds) never includes clipboard contents, OCR, paths, or search queries. Turn it off anytime in **Settings → Privacy & Integrations**. Details: [`docs/analytics.md`](docs/analytics.md).
 
 ## For agents (optional)
 
-Paste It can expose a local [MCP](https://modelcontextprotocol.io) server so agents can read and search history. **Off by default** — enable **MCP** from the menu bar while the app is running (`http://127.0.0.1:17321/mcp`). Setup and tools: [`docs/mcp.md`](docs/mcp.md).
+Paste It can expose a local [MCP](https://modelcontextprotocol.io) server so agents can read and search history. **Off by default** — enable **MCP** in **Settings → Privacy & Integrations** or from the menu bar while the app is running (`http://127.0.0.1:17321/mcp`). Setup and tools: [`docs/mcp.md`](docs/mcp.md).
 
 ## Build from source
 
