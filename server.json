@@ -3,7 +3,7 @@
   "name": "app.paste-it/paste-it",
   "title": "Paste It! Clipboard History",
   "description": "Read-only local macOS clipboard history, Apple Vision screenshot OCR search, and file retrieval.",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "websiteUrl": "https://paste-it.app/blog/clipboard-history-mcp-mac",
   "repository": {
     "url": "https://github.com/yipeng-git/paste-it",
