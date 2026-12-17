@@ -13,8 +13,14 @@ public enum SparkleUpdateAbortDisposition: Equatable, Sendable {
     case fail(result: String)
 
     public static let sparkleErrorDomain = "SUSparkleErrorDomain"
+    public static let pasteItUpdaterGateDomain = "app.pasteit.updater.gate"
+    public static let backgroundCheckSkippedForInstallLocationCode = 1
 
     public static func classify(domain: String, code: Int) -> SparkleUpdateAbortDisposition {
+        if domain == pasteItUpdaterGateDomain,
+           code == backgroundCheckSkippedForInstallLocationCode {
+            return .ignore
+        }
         if domain == sparkleErrorDomain {
             switch code {
             case 1001:

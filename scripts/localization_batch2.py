@@ -2020,6 +2020,48 @@ BATCH2.update({
         "de": "macOS hat den Zwischenablagedienst im Hintergrund neu gestartet, wodurch Mac → iPhone pausiert. Schalte Handoff in den Systemeinstellungen kurz aus und wieder ein (oder starte den Mac neu).",
         "es": "macOS reinició el servicio del portapapeles en segundo plano, pausando la sincronización Mac → iPhone. Desactiva y vuelve a activar Handoff en Ajustes del Sistema (o reinicia el Mac).",
         "pl": "macOS uruchomił ponownie usługę schowka w tle, co wstrzymuje synchronizację Mac → iPhone. Wyłącz i włącz Handoff w Ustawieniach systemowych (lub uruchom ponownie Maca)."
+    },
+    "installLocation.alert.title": {
+        "fr": "Déplacer Paste It dans Applications ?",
+        "de": "Paste It in „Programme“ bewegen?",
+        "es": "¿Mover Paste It a Aplicaciones?",
+        "pl": "Przenieść Paste It do Aplikacji?"
+    },
+    "installLocation.alert.message": {
+        "fr": "Paste It s’exécute depuis une image disque ou un dossier temporaire. Déplacez-le maintenant dans Applications pour activer les mises à jour automatiques et l’ouverture à la connexion.",
+        "de": "Paste It wird von einem Disk-Image oder einem temporären Ordner ausgeführt. Bewege es jetzt in den Ordner „Programme“, damit automatische Updates und „Beim Anmelden öffnen“ zuverlässig funktionieren.",
+        "es": "Paste It se está ejecutando desde una imagen de disco o una carpeta temporal. Muévelo ahora a Aplicaciones para que las actualizaciones automáticas y Abrir al iniciar sesión funcionen correctamente.",
+        "pl": "Paste It działa z obrazu dysku lub folderu tymczasowego. Przenieś aplikację teraz do folderu Aplikacje, aby automatyczne aktualizacje i uruchamianie przy logowaniu działały niezawodnie."
+    },
+    "installLocation.updateBlocked.title": {
+        "fr": "Déplacez Paste It dans Applications pour mettre à jour",
+        "de": "Zum Aktualisieren Paste It in „Programme“ bewegen",
+        "es": "Mueve Paste It a Aplicaciones para actualizar",
+        "pl": "Przenieś Paste It do Aplikacji, aby zaktualizować"
+    },
+    "installLocation.updateBlocked.message": {
+        "fr": "Les mises à jour ne peuvent pas être installées depuis une image disque ou un dossier temporaire. Déplacez Paste It dans Applications maintenant pour le rouvrir et activer les mises à jour.",
+        "de": "Updates können nicht installiert werden, solange Paste It von einem Disk-Image oder temporären Ordner läuft. Bewege Paste It jetzt in „Programme“, um es neu zu öffnen und Updates zu aktivieren.",
+        "es": "No es posible instalar actualizaciones desde una imagen de disco o carpeta temporal. Mueve Paste It a Aplicaciones ahora para reabrirlo y habilitar las actualizaciones.",
+        "pl": "Nie można zainstalować aktualizacji podczas działania z obrazu dysku lub folderu tymczasowego. Przenieś Paste It do Aplikacji teraz, aby uruchomić ponownie i włączyć aktualizacje."
+    },
+    "installLocation.alert.moveToApplications": {
+        "fr": "Déplacer dans Applications",
+        "de": "In „Programme“ bewegen",
+        "es": "Mover a Aplicaciones",
+        "pl": "Przenieś do Aplikacji"
+    },
+    "installLocation.alert.continueAnyway": {
+        "fr": "Continuer quand même",
+        "de": "Trotzdem fortfahren",
+        "es": "Continuar de todos modos",
+        "pl": "Kontynuuj mimo to"
+    },
+    "settings.launchAtLoginMoveHint": {
+        "fr": "Déplacez Paste It dans le dossier Applications pour activer l’ouverture à la connexion et les mises à jour automatiques.",
+        "de": "Bewege Paste It in den Ordner „Programme“, um „Beim Anmelden öffnen“ und automatische Updates zu aktivieren.",
+        "es": "Mueve Paste It a la carpeta Aplicaciones para activar Abrir al iniciar sesión y las actualizaciones automáticas.",
+        "pl": "Przenieś Paste It do folderu Aplikacje, aby włączyć uruchamianie przy logowaniu i automatyczne aktualizacje."
     }
 })
 

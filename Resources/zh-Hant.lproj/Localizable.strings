@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "重新命名";
 "folders.renameHelp" = "重新命名檔案夾";
 "folders.renameTitle" = "重新命名檔案夾";
+"installLocation.alert.continueAnyway" = "暫時繼續使用";
+"installLocation.alert.message" = "Paste It 目前從磁碟映像檔或暫存目錄執行。立即將它移至「應用程式」檔案夾並重新打開，以便自動更新與登入時打開正常運作。";
+"installLocation.alert.moveToApplications" = "移到「應用程式」檔案夾";
+"installLocation.alert.title" = "要將 Paste It 移到「應用程式」檔案夾嗎？";
+"installLocation.updateBlocked.message" = "從磁碟映像檔或暫存目錄執行時無法安裝更新。立即將 Paste It 移至「應用程式」檔案夾即可重新打開並啟用更新。";
+"installLocation.updateBlocked.title" = "請先移至「應用程式」檔案夾再更新";
 "keepHistory.forever" = "永久";
 "keepHistory.oneDay" = "1 天";
 "keepHistory.oneMonth" = "1 個月";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "進階技巧實驗室";
 "settings.keepHistory" = "保留歷史記錄";
 "settings.launchAtLogin" = "登入時打開";
+"settings.launchAtLoginMoveHint" = "將 Paste It 移至「應用程式」檔案夾後即可啟用登入時打開與自動更新。";
 "settings.maxBinaryStorage" = "二進位資料上限：%lld MB";
 "settings.maxHistoryItems" = "歷史記錄上限";
 "settings.newMaxItemsNotice" = "新的筆數上限：%@";

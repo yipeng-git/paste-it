@@ -28,6 +28,11 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
 
     /// Manual check from menu or Settings → About. Sparkle presents its own UI.
     func checkForUpdates(source: String = "menu") {
+        if BundleInstallLocation.current.requiresMoveToApplicationsForUpdates {
+            guard source != "auto" else { return }
+            InstallLocationGuidancePresenter.presentMoveToApplicationsAlert(reason: .manualUpdateCheck)
+            return
+        }
         guard canCheckForUpdates else { return }
         // Bringing an existing alert forward doesn't start a cycle or invoke
         // mayPerform. Don't leave its source pending for an unrelated check.
@@ -38,7 +43,8 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     }
 
     var canCheckForUpdates: Bool {
-        updaterController.updater.canCheckForUpdates
+        BundleInstallLocation.current.requiresMoveToApplicationsForUpdates
+            || updaterController.updater.canCheckForUpdates
     }
 
     var automaticallyChecksForUpdates: Bool {
@@ -113,6 +119,15 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     // MARK: - SPUUpdaterDelegate
 
     func updater(_ updater: SPUUpdater, mayPerform updateCheck: SPUUpdateCheck) throws {
+        if updateCheck == .updatesInBackground,
+           BundleInstallLocation.current.requiresMoveToApplicationsForUpdates {
+            // Skip background update downloads when running from a read-only DMG or
+            // AppTranslocation path without persisting SUEnableAutomaticChecks=false.
+            throw NSError(
+                domain: SparkleUpdateAbortDisposition.pasteItUpdaterGateDomain,
+                code: SparkleUpdateAbortDisposition.backgroundCheckSkippedForInstallLocationCode
+            )
+        }
         switch updateCheck {
         case .updatesInBackground:
             cycleSource = "auto"

@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "Umbenennen";
 "folders.renameHelp" = "Ordner umbenennen";
 "folders.renameTitle" = "Ordner umbenennen";
+"installLocation.alert.continueAnyway" = "Trotzdem fortfahren";
+"installLocation.alert.message" = "Paste It wird von einem Disk-Image oder einem temporären Ordner ausgeführt. Bewege es jetzt in den Ordner „Programme“, damit automatische Updates und „Beim Anmelden öffnen“ zuverlässig funktionieren.";
+"installLocation.alert.moveToApplications" = "In „Programme“ bewegen";
+"installLocation.alert.title" = "Paste It in „Programme“ bewegen?";
+"installLocation.updateBlocked.message" = "Updates können nicht installiert werden, solange Paste It von einem Disk-Image oder temporären Ordner läuft. Bewege Paste It jetzt in „Programme“, um es neu zu öffnen und Updates zu aktivieren.";
+"installLocation.updateBlocked.title" = "Zum Aktualisieren Paste It in „Programme“ bewegen";
 "keepHistory.forever" = "Für immer";
 "keepHistory.oneDay" = "1 Tag";
 "keepHistory.oneMonth" = "1 Monat";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "Profi-Funktionen-Labor";
 "settings.keepHistory" = "Verlauf behalten";
 "settings.launchAtLogin" = "Beim Anmelden öffnen";
+"settings.launchAtLoginMoveHint" = "Bewege Paste It in den Ordner „Programme“, um „Beim Anmelden öffnen“ und automatische Updates zu aktivieren.";
 "settings.maxBinaryStorage" = "Max. Binärspeicher: %lld MB";
 "settings.maxHistoryItems" = "Max. Verlaufseinträge";
 "settings.newMaxItemsNotice" = "Neues Eintragslimit: %@";

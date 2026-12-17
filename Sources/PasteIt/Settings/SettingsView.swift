@@ -270,6 +270,16 @@ struct SettingsView: View {
                 ) { _ in
                     launchAtLoginEnabled = LaunchAtLoginManager.isEnabled
                 }
+                if BundleInstallLocation.current.requiresMoveToApplicationsForUpdates {
+                    Text(
+                        L10n.tr(
+                            "settings.launchAtLoginMoveHint",
+                            default: "Move Paste It to your Applications folder to enable Launch at Login and automatic updates."
+                        )
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
             }
 
             Section {
@@ -667,19 +677,28 @@ struct SettingsView: View {
                     }
                 }
 
+                let updatesBlockedByInstallLocation = BundleInstallLocation.current.requiresMoveToApplicationsForUpdates
                 Toggle(
                     L10n.tr("settings.automaticallyCheckUpdates", default: "Automatically check for updates"),
                     isOn: $updateChecker.automaticallyChecksForUpdates
                 )
+                .disabled(updatesBlockedByInstallLocation)
                 Toggle(
                     L10n.tr("settings.automaticallyDownloadUpdates", default: "Automatically download updates"),
                     isOn: $updateChecker.automaticallyDownloadsUpdates
                 )
-                .disabled(!updateChecker.automaticallyChecksForUpdates)
-                Text(L10n.tr(
-                    "settings.automaticUpdatesHelp",
-                    default: "Updates download in the background. When an update is ready, you’ll be asked to restart Paste It. You can also install when you quit."
-                ))
+                .disabled(updatesBlockedByInstallLocation || !updateChecker.automaticallyChecksForUpdates)
+                Text(
+                    updatesBlockedByInstallLocation
+                        ? L10n.tr(
+                            "settings.launchAtLoginMoveHint",
+                            default: "Move Paste It to your Applications folder to enable Launch at Login and automatic updates."
+                        )
+                        : L10n.tr(
+                            "settings.automaticUpdatesHelp",
+                            default: "Updates download in the background. When an update is ready, you’ll be asked to restart Paste It. You can also install when you quit."
+                        )
+                )
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }

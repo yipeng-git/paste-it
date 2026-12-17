@@ -1,4 +1,5 @@
 import Foundation
+import PasteItCore
 import ServiceManagement
 
 enum LaunchAtLoginManager {
@@ -8,17 +9,11 @@ enum LaunchAtLoginManager {
         return SMAppService.mainApp.status == .enabled
     }
 
-    /// Login-item registration is only safe for a real `.app` bundle that is
-    /// not a local SPM/dev build. Bare `.build/.../PasteIt` executables get a
-    /// new ad-hoc CDHash on every rebuild; `SMAppService.mainApp.register()`
-    /// then accumulates duplicate login items, and macOS launches each one in
-    /// Terminal at login.
+    /// Login-item registration is only safe for an installed `.app` bundle that
+    /// is not a local SPM/dev build, mounted `.dmg` volume, or Gatekeeper
+    /// App Translocation path.
     static var supportsLaunchAtLogin: Bool {
-        let bundleURL = Bundle.main.bundleURL
-        guard bundleURL.pathExtension.lowercased() == "app" else { return false }
-        let path = bundleURL.standardizedFileURL.path
-        if path.contains("/.build/") { return false }
-        return true
+        BundleInstallLocation.current.supportsLaunchAtLogin
     }
 
     static func setEnabled(_ enabled: Bool) {

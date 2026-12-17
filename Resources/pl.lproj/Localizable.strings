@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "Zmień nazwę";
 "folders.renameHelp" = "Zmień nazwę folderu";
 "folders.renameTitle" = "Zmień nazwę folderu";
+"installLocation.alert.continueAnyway" = "Kontynuuj mimo to";
+"installLocation.alert.message" = "Paste It działa z obrazu dysku lub folderu tymczasowego. Przenieś aplikację teraz do folderu Aplikacje, aby automatyczne aktualizacje i uruchamianie przy logowaniu działały niezawodnie.";
+"installLocation.alert.moveToApplications" = "Przenieś do Aplikacji";
+"installLocation.alert.title" = "Przenieść Paste It do Aplikacji?";
+"installLocation.updateBlocked.message" = "Nie można zainstalować aktualizacji podczas działania z obrazu dysku lub folderu tymczasowego. Przenieś Paste It do Aplikacji teraz, aby uruchomić ponownie i włączyć aktualizacje.";
+"installLocation.updateBlocked.title" = "Przenieś Paste It do Aplikacji, aby zaktualizować";
 "keepHistory.forever" = "Na zawsze";
 "keepHistory.oneDay" = "1 dzień";
 "keepHistory.oneMonth" = "1 miesiąc";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "Laboratorium funkcji";
 "settings.keepHistory" = "Zachowaj historię";
 "settings.launchAtLogin" = "Uruchamiaj przy logowaniu";
+"settings.launchAtLoginMoveHint" = "Przenieś Paste It do folderu Aplikacje, aby włączyć uruchamianie przy logowaniu i automatyczne aktualizacje.";
 "settings.maxBinaryStorage" = "Maks. pamięć binarna: %lld MB";
 "settings.maxHistoryItems" = "Maks. liczba elementów historii";
 "settings.newMaxItemsNotice" = "Nowy limit elementów: %@";

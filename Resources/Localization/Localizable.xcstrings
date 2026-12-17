@@ -25984,6 +25984,412 @@
           }
         }
       }
+    },
+    "installLocation.alert.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Paste It to Applications?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 Paste It 移到“应用程序”文件夹？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It を「アプリケーション」に移動しますか？"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer Paste It dans Applications ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It in „Programme“ bewegen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Mover Paste It a Aplicaciones?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieść Paste It do Aplikacji?"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要將 Paste It 移到「應用程式」檔案夾嗎？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It을 ‘응용 프로그램’으로 이동할까요?"
+          }
+        }
+      }
+    },
+    "installLocation.alert.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It is running from a disk image or temporary folder. Move it to your Applications folder now so automatic updates and Launch at Login work reliably."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It 当前从磁盘映像或临时目录运行。现在将它移入“应用程序”文件夹并重新打开，以便自动更新与开机自启稳定工作。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It は現在ディスクイメージまたは一時フォルダから実行されています。自動アップデートとログイン時に開く機能を正常に動作させるため、今すぐ「アプリケーション」フォルダに移動して開き直します。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It s’exécute depuis une image disque ou un dossier temporaire. Déplacez-le maintenant dans Applications pour activer les mises à jour automatiques et l’ouverture à la connexion."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It wird von einem Disk-Image oder einem temporären Ordner ausgeführt. Bewege es jetzt in den Ordner „Programme“, damit automatische Updates und „Beim Anmelden öffnen“ zuverlässig funktionieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It se está ejecutando desde una imagen de disco o una carpeta temporal. Muévelo ahora a Aplicaciones para que las actualizaciones automáticas y Abrir al iniciar sesión funcionen correctamente."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It działa z obrazu dysku lub folderu tymczasowego. Przenieś aplikację teraz do folderu Aplikacje, aby automatyczne aktualizacje i uruchamianie przy logowaniu działały niezawodnie."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It 目前從磁碟映像檔或暫存目錄執行。立即將它移至「應用程式」檔案夾並重新打開，以便自動更新與登入時打開正常運作。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It이 디스크 이미지 또는 임시 폴더에서 실행 중입니다. 자동 업데이트와 로그인 시 실행이 안정적으로 작동하도록 지금 ‘응용 프로그램’ 폴더로 이동하고 다시 엽니다."
+          }
+        }
+      }
+    },
+    "installLocation.updateBlocked.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Paste It to Applications to Update"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先移到“应用程序”文件夹再更新"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートするには「アプリケーション」に移動してください"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacez Paste It dans Applications pour mettre à jour"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Aktualisieren Paste It in „Programme“ bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve Paste It a Aplicaciones para actualizar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś Paste It do Aplikacji, aby zaktualizować"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請先移至「應用程式」檔案夾再更新"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트하려면 ‘응용 프로그램’으로 이동하세요"
+          }
+        }
+      }
+    },
+    "installLocation.updateBlocked.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates can’t be installed while Paste It is running from a disk image or temporary folder. Move Paste It to Applications now to reopen it and enable updates."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从磁盘映像或临时目录运行时无法安装更新。现在将 Paste It 移入“应用程序”文件夹即可重新打开并启用更新。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ディスクイメージまたは一時フォルダから実行中はアップデートをインストールできません。今すぐ Paste It を「アプリケーション」に移動して開き直すとアップデートが有効になります。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour ne peuvent pas être installées depuis une image disque ou un dossier temporaire. Déplacez Paste It dans Applications maintenant pour le rouvrir et activer les mises à jour."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates können nicht installiert werden, solange Paste It von einem Disk-Image oder temporären Ordner läuft. Bewege Paste It jetzt in „Programme“, um es neu zu öffnen und Updates zu aktivieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No es posible instalar actualizaciones desde una imagen de disco o carpeta temporal. Mueve Paste It a Aplicaciones ahora para reabrirlo y habilitar las actualizaciones."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można zainstalować aktualizacji podczas działania z obrazu dysku lub folderu tymczasowego. Przenieś Paste It do Aplikacji teraz, aby uruchomić ponownie i włączyć aktualizacje."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從磁碟映像檔或暫存目錄執行時無法安裝更新。立即將 Paste It 移至「應用程式」檔案夾即可重新打開並啟用更新。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "디스크 이미지 또는 임시 폴더에서 실행 중일 때는 업데이트를 설치할 수 없습니다. 지금 Paste It을 ‘응용 프로그램’으로 이동하면 다시 열어 업데이트를 활성화합니다."
+          }
+        }
+      }
+    },
+    "installLocation.alert.moveToApplications": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Applications"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到“应用程序”文件夹"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「アプリケーション」に移動"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer dans Applications"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In „Programme“ bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a Aplicaciones"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś do Aplikacji"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到「應用程式」檔案夾"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘응용 프로그램’으로 이동"
+          }
+        }
+      }
+    },
+    "installLocation.alert.continueAnyway": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue Anyway"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时继续使用"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このまま続ける"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer quand même"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trotzdem fortfahren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar de todos modos"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj mimo to"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暫時繼續使用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그냥 계속하기"
+          }
+        }
+      }
+    },
+    "settings.launchAtLoginMoveHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Paste It to your Applications folder to enable Launch at Login and automatic updates."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 Paste It 移入“应用程序”文件夹后即可启用开机自启与自动更新。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログイン時に開く機能と自動アップデートを有効にするには、Paste It を「アプリケーション」フォルダに移動してください。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacez Paste It dans le dossier Applications pour activer l’ouverture à la connexion et les mises à jour automatiques."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewege Paste It in den Ordner „Programme“, um „Beim Anmelden öffnen“ und automatische Updates zu aktivieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve Paste It a la carpeta Aplicaciones para activar Abrir al iniciar sesión y las actualizaciones automáticas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś Paste It do folderu Aplikacje, aby włączyć uruchamianie przy logowaniu i automatyczne aktualizacje."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將 Paste It 移至「應用程式」檔案夾後即可啟用登入時打開與自動更新。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 시 실행과 자동 업데이트를 사용하려면 Paste It을 ‘응용 프로그램’ 폴더로 이동하세요."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "이름 변경";
 "folders.renameHelp" = "폴더 이름 변경";
 "folders.renameTitle" = "폴더 이름 변경";
+"installLocation.alert.continueAnyway" = "그냥 계속하기";
+"installLocation.alert.message" = "Paste It이 디스크 이미지 또는 임시 폴더에서 실행 중입니다. 자동 업데이트와 로그인 시 실행이 안정적으로 작동하도록 지금 ‘응용 프로그램’ 폴더로 이동하고 다시 엽니다.";
+"installLocation.alert.moveToApplications" = "‘응용 프로그램’으로 이동";
+"installLocation.alert.title" = "Paste It을 ‘응용 프로그램’으로 이동할까요?";
+"installLocation.updateBlocked.message" = "디스크 이미지 또는 임시 폴더에서 실행 중일 때는 업데이트를 설치할 수 없습니다. 지금 Paste It을 ‘응용 프로그램’으로 이동하면 다시 열어 업데이트를 활성화합니다.";
+"installLocation.updateBlocked.title" = "업데이트하려면 ‘응용 프로그램’으로 이동하세요";
 "keepHistory.forever" = "영구";
 "keepHistory.oneDay" = "1일";
 "keepHistory.oneMonth" = "1개월";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "고급 기능 실습실";
 "settings.keepHistory" = "기록 보관";
 "settings.launchAtLogin" = "로그인 시 실행";
+"settings.launchAtLoginMoveHint" = "로그인 시 실행과 자동 업데이트를 사용하려면 Paste It을 ‘응용 프로그램’ 폴더로 이동하세요.";
 "settings.maxBinaryStorage" = "최대 바이너리 저장 용량: %lldMB";
 "settings.maxHistoryItems" = "최대 기록 항목 수";
 "settings.newMaxItemsNotice" = "새 항목 수 한도: %@";

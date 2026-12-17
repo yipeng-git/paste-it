@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "Renombrar";
 "folders.renameHelp" = "Renombrar carpeta";
 "folders.renameTitle" = "Renombrar carpeta";
+"installLocation.alert.continueAnyway" = "Continuar de todos modos";
+"installLocation.alert.message" = "Paste It se está ejecutando desde una imagen de disco o una carpeta temporal. Muévelo ahora a Aplicaciones para que las actualizaciones automáticas y Abrir al iniciar sesión funcionen correctamente.";
+"installLocation.alert.moveToApplications" = "Mover a Aplicaciones";
+"installLocation.alert.title" = "¿Mover Paste It a Aplicaciones?";
+"installLocation.updateBlocked.message" = "No es posible instalar actualizaciones desde una imagen de disco o carpeta temporal. Mueve Paste It a Aplicaciones ahora para reabrirlo y habilitar las actualizaciones.";
+"installLocation.updateBlocked.title" = "Mueve Paste It a Aplicaciones para actualizar";
 "keepHistory.forever" = "Para siempre";
 "keepHistory.oneDay" = "1 día";
 "keepHistory.oneMonth" = "1 mes";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "Laboratorio avanzado";
 "settings.keepHistory" = "Conservar historial";
 "settings.launchAtLogin" = "Abrir al iniciar sesión";
+"settings.launchAtLoginMoveHint" = "Mueve Paste It a la carpeta Aplicaciones para activar Abrir al iniciar sesión y las actualizaciones automáticas.";
 "settings.maxBinaryStorage" = "Almacenamiento binario máx.: %lld MB";
 "settings.maxHistoryItems" = "Máx. elementos del historial";
 "settings.newMaxItemsNotice" = "Nuevo límite de elementos: %@";

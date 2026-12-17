@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "名前を変更";
 "folders.renameHelp" = "フォルダ名を変更";
 "folders.renameTitle" = "フォルダ名を変更";
+"installLocation.alert.continueAnyway" = "このまま続ける";
+"installLocation.alert.message" = "Paste It は現在ディスクイメージまたは一時フォルダから実行されています。自動アップデートとログイン時に開く機能を正常に動作させるため、今すぐ「アプリケーション」フォルダに移動して開き直します。";
+"installLocation.alert.moveToApplications" = "「アプリケーション」に移動";
+"installLocation.alert.title" = "Paste It を「アプリケーション」に移動しますか？";
+"installLocation.updateBlocked.message" = "ディスクイメージまたは一時フォルダから実行中はアップデートをインストールできません。今すぐ Paste It を「アプリケーション」に移動して開き直すとアップデートが有効になります。";
+"installLocation.updateBlocked.title" = "アップデートするには「アプリケーション」に移動してください";
 "keepHistory.forever" = "無期限";
 "keepHistory.oneDay" = "1 日";
 "keepHistory.oneMonth" = "1 か月";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "応用機能ラボ";
 "settings.keepHistory" = "履歴の保持";
 "settings.launchAtLogin" = "ログイン時に起動";
+"settings.launchAtLoginMoveHint" = "ログイン時に開く機能と自動アップデートを有効にするには、Paste It を「アプリケーション」フォルダに移動してください。";
 "settings.maxBinaryStorage" = "最大バイナリ容量：%lld MB";
 "settings.maxHistoryItems" = "履歴の最大件数";
 "settings.newMaxItemsNotice" = "新しい件数上限：%@";

@@ -1398,6 +1398,34 @@ BATCH_CJK.update({
     "privacy.handoffDesyncDetail": {
         "zh-Hant": "macOS 曾在背景重啟剪貼簿服務，會導致 Mac 複製到 iPhone 暫停同步。請在系統設定中將「接力」關閉再重新開啟（或重新啟動 Mac）即可恢復。",
         "ko": "macOS 클립보드 서비스가 백그라운드에서 재시작되어 Mac → iPhone 동기화가 일시 중지되었습니다. 시스템 설정에서 Handoff를 껐다가 다시 켜거나 Mac을 재시동하면 복구됩니다."
+    },
+    "installLocation.alert.title": {
+        "zh-Hant": "要將 Paste It 移到「應用程式」檔案夾嗎？",
+        "ko": "Paste It을 ‘응용 프로그램’으로 이동할까요?"
+    },
+    "installLocation.alert.message": {
+        "zh-Hant": "Paste It 目前從磁碟映像檔或暫存目錄執行。立即將它移至「應用程式」檔案夾並重新打開，以便自動更新與登入時打開正常運作。",
+        "ko": "Paste It이 디스크 이미지 또는 임시 폴더에서 실행 중입니다. 자동 업데이트와 로그인 시 실행이 안정적으로 작동하도록 지금 ‘응용 프로그램’ 폴더로 이동하고 다시 엽니다."
+    },
+    "installLocation.updateBlocked.title": {
+        "zh-Hant": "請先移至「應用程式」檔案夾再更新",
+        "ko": "업데이트하려면 ‘응용 프로그램’으로 이동하세요"
+    },
+    "installLocation.updateBlocked.message": {
+        "zh-Hant": "從磁碟映像檔或暫存目錄執行時無法安裝更新。立即將 Paste It 移至「應用程式」檔案夾即可重新打開並啟用更新。",
+        "ko": "디스크 이미지 또는 임시 폴더에서 실행 중일 때는 업데이트를 설치할 수 없습니다. 지금 Paste It을 ‘응용 프로그램’으로 이동하면 다시 열어 업데이트를 활성화합니다."
+    },
+    "installLocation.alert.moveToApplications": {
+        "zh-Hant": "移到「應用程式」檔案夾",
+        "ko": "‘응용 프로그램’으로 이동"
+    },
+    "installLocation.alert.continueAnyway": {
+        "zh-Hant": "暫時繼續使用",
+        "ko": "그냥 계속하기"
+    },
+    "settings.launchAtLoginMoveHint": {
+        "zh-Hant": "將 Paste It 移至「應用程式」檔案夾後即可啟用登入時打開與自動更新。",
+        "ko": "로그인 시 실행과 자동 업데이트를 사용하려면 Paste It을 ‘응용 프로그램’ 폴더로 이동하세요."
     }
 })
 

@@ -140,24 +140,28 @@ final class AppRuntime: NSObject {
             panelController.prewarm()
         }
 
-        if !settings.hasCompletedOnboarding {
+        let requiresApplicationsMove = BundleInstallLocation.current.requiresMoveToApplicationsForUpdates
+        if requiresApplicationsMove || !settings.hasCompletedOnboarding || settings.seenWhatsNewContentVersion < AppSettings.currentWhatsNewContentVersion {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [settings] in
-                guard !settings.hasCompletedOnboarding else { return }
-                OnboardingWindowController.shared.show(
-                    settings: settings,
-                    flow: .install,
-                    source: "first_launch"
-                )
-            }
-        } else if settings.seenWhatsNewContentVersion < AppSettings.currentWhatsNewContentVersion {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [settings] in
-                guard settings.hasCompletedOnboarding else { return }
-                guard settings.seenWhatsNewContentVersion < AppSettings.currentWhatsNewContentVersion else { return }
-                OnboardingWindowController.shared.show(
-                    settings: settings,
-                    flow: .update,
-                    source: "update"
-                )
+                if requiresApplicationsMove {
+                    let action = InstallLocationGuidancePresenter.presentMoveToApplicationsAlert(reason: .startup)
+                    if action == .terminatingForMove {
+                        return
+                    }
+                }
+                if !settings.hasCompletedOnboarding {
+                    OnboardingWindowController.shared.show(
+                        settings: settings,
+                        flow: .install,
+                        source: "first_launch"
+                    )
+                } else if settings.seenWhatsNewContentVersion < AppSettings.currentWhatsNewContentVersion {
+                    OnboardingWindowController.shared.show(
+                        settings: settings,
+                        flow: .update,
+                        source: "update"
+                    )
+                }
             }
         }
 

@@ -10,6 +10,15 @@ struct SparkleUpdateAbortDispositionTests {
         #expect(SparkleUpdateAbortDisposition.classify(domain: sparkleDomain, code: 1001) == .ignore)
     }
 
+    @Test func backgroundInstallLocationGateAbortIsIgnoredSilently() {
+        #expect(
+            SparkleUpdateAbortDisposition.classify(
+                domain: SparkleUpdateAbortDisposition.pasteItUpdaterGateDomain,
+                code: SparkleUpdateAbortDisposition.backgroundCheckSkippedForInstallLocationCode
+            ) == .ignore
+        )
+    }
+
     @Test func userAuthorizationCancellationAndDeferralMapToDismiss() {
         #expect(
             SparkleUpdateAbortDisposition.classify(domain: sparkleDomain, code: 4007)

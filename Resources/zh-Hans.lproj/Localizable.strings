@@ -55,6 +55,12 @@
 "folders.renameConfirm" = "重命名";
 "folders.renameHelp" = "重命名文件夹";
 "folders.renameTitle" = "重命名文件夹";
+"installLocation.alert.continueAnyway" = "暂时继续使用";
+"installLocation.alert.message" = "Paste It 当前从磁盘映像或临时目录运行。现在将它移入“应用程序”文件夹并重新打开，以便自动更新与开机自启稳定工作。";
+"installLocation.alert.moveToApplications" = "移到“应用程序”文件夹";
+"installLocation.alert.title" = "将 Paste It 移到“应用程序”文件夹？";
+"installLocation.updateBlocked.message" = "从磁盘映像或临时目录运行时无法安装更新。现在将 Paste It 移入“应用程序”文件夹即可重新打开并启用更新。";
+"installLocation.updateBlocked.title" = "请先移到“应用程序”文件夹再更新";
 "keepHistory.forever" = "永久";
 "keepHistory.oneDay" = "1 天";
 "keepHistory.oneMonth" = "1 个月";
@@ -342,6 +348,7 @@
 "settings.guideTourTitle" = "进阶技巧实验室";
 "settings.keepHistory" = "保留历史";
 "settings.launchAtLogin" = "登录时启动";
+"settings.launchAtLoginMoveHint" = "将 Paste It 移入“应用程序”文件夹后即可启用开机自启与自动更新。";
 "settings.maxBinaryStorage" = "最大二进制存储：%lld MB";
 "settings.maxHistoryItems" = "最大历史条数";
 "settings.newMaxItemsNotice" = "新的条数上限：%@";

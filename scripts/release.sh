@@ -206,6 +206,9 @@ def enclosure_name(chunk: str) -> str:
         sys.exit("item without enclosure url")
     return m.group(1).rsplit("/", 1)[-1].replace("%20", ".").replace(" ", ".")
 
+def is_arm64_only(chunk: str) -> bool:
+    return bool(re.search(r"<sparkle:hardwareRequirements>\s*arm64\s*</sparkle:hardwareRequirements>", chunk))
+
 arm_xml = open(arm_path, encoding="utf-8").read()
 uni_xml = open(uni_path, encoding="utf-8").read()
 prefix, arm_items = split_items(arm_xml)
@@ -218,7 +221,12 @@ for chunk in arm_items + uni_items:
     if key not in best or build_ver(chunk) >= build_ver(best[key]):
         best[key] = chunk
 
-ordered = sorted(best.values(), key=lambda c: (build_ver(c), enclosure_name(c)), reverse=True)
+# Sparkle selects the first matching item among equal highest versions, so place
+# arm64-restricted items ahead of the unrestricted universal fallback.
+ordered = sorted(
+    best.values(),
+    key=lambda c: (-build_ver(c), 0 if is_arm64_only(c) else 1, enclosure_name(c)),
+)
 
 out = [prefix]
 for chunk in ordered:

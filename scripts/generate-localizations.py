@@ -1777,6 +1777,42 @@ STRINGS.update({
         "en": "macOS restarted its clipboard service in the background, which pauses Mac → iPhone sync. Toggle Handoff off and back on in System Settings (or restart your Mac) to recover.",
         "zh-Hans": "macOS 曾重启底层剪贴板服务，会导致 Mac 复制到 iPhone 暂停同步。点击右侧打开系统设置，将“接力”关闭再重新开启（或重启 Mac）即可恢复。",
         "ja": "macOS のクリップボードサービスが再起動されたため、Mac → iPhone の同期が一時停止しています。システム設定で Handoff を一度オフにして再度オンにするか、Mac を再起動してください。"
+    },
+    # Install location guidance (DMG / AppTranslocation)
+    "installLocation.alert.title": {
+        "en": "Move Paste It to Applications?",
+        "zh-Hans": "将 Paste It 移到“应用程序”文件夹？",
+        "ja": "Paste It を「アプリケーション」に移動しますか？"
+    },
+    "installLocation.alert.message": {
+        "en": "Paste It is running from a disk image or temporary folder. Move it to your Applications folder now so automatic updates and Launch at Login work reliably.",
+        "zh-Hans": "Paste It 当前从磁盘映像或临时目录运行。现在将它移入“应用程序”文件夹并重新打开，以便自动更新与开机自启稳定工作。",
+        "ja": "Paste It は現在ディスクイメージまたは一時フォルダから実行されています。自動アップデートとログイン時に開く機能を正常に動作させるため、今すぐ「アプリケーション」フォルダに移動して開き直します。"
+    },
+    "installLocation.updateBlocked.title": {
+        "en": "Move Paste It to Applications to Update",
+        "zh-Hans": "请先移到“应用程序”文件夹再更新",
+        "ja": "アップデートするには「アプリケーション」に移動してください"
+    },
+    "installLocation.updateBlocked.message": {
+        "en": "Updates can’t be installed while Paste It is running from a disk image or temporary folder. Move Paste It to Applications now to reopen it and enable updates.",
+        "zh-Hans": "从磁盘映像或临时目录运行时无法安装更新。现在将 Paste It 移入“应用程序”文件夹即可重新打开并启用更新。",
+        "ja": "ディスクイメージまたは一時フォルダから実行中はアップデートをインストールできません。今すぐ Paste It を「アプリケーション」に移動して開き直すとアップデートが有効になります。"
+    },
+    "installLocation.alert.moveToApplications": {
+        "en": "Move to Applications",
+        "zh-Hans": "移到“应用程序”文件夹",
+        "ja": "「アプリケーション」に移動"
+    },
+    "installLocation.alert.continueAnyway": {
+        "en": "Continue Anyway",
+        "zh-Hans": "暂时继续使用",
+        "ja": "このまま続ける"
+    },
+    "settings.launchAtLoginMoveHint": {
+        "en": "Move Paste It to your Applications folder to enable Launch at Login and automatic updates.",
+        "zh-Hans": "将 Paste It 移入“应用程序”文件夹后即可启用开机自启与自动更新。",
+        "ja": "ログイン時に開く機能と自動アップデートを有効にするには、Paste It を「アプリケーション」フォルダに移動してください。"
     }
 })
 
