@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "Wybierz aplikację do ignorowania";
 "privacy.eventsBlurb" = "Zdarzenia pomagają ulepszać Paste It (aktywacja, panel, aktualizacje). Dane są anonimowe i wysyłane do PostHog po włączeniu.";
 "privacy.fullDisclosure" = "Pełne ujawnienie na GitHub";
+"privacy.handoffDesyncDetail" = "macOS uruchomił ponownie usługę schowka w tle, co wstrzymuje synchronizację Mac → iPhone. Wyłącz i włącz Handoff w Ustawieniach systemowych (lub uruchom ponownie Maca).";
+"privacy.handoffDesyncTitle" = "Handoff w macOS wymaga odświeżenia";
 "privacy.ignoredApps" = "Ignorowane aplikacje";
 "privacy.ignoredAppsFooter" = "Kopie w tych aplikacjach nie są zapisywane. Dla menedżerów haseł i wrażliwych aplikacji.";
 "privacy.loadingApps" = "Ładowanie aplikacji…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "Lokalny serwer MCP";
 "privacy.neverCollected" = "Nigdy nie zbierane";
 "privacy.noIgnoredApps" = "Brak ignorowanych aplikacji";
+"privacy.openHandoffSettings" = "AirDrop i Handoff…";
+"privacy.openPasteboardPrivacy" = "Zezwól…";
+"privacy.pasteboardAccessAsk" = "Odczyt schowka wymaga potwierdzenia";
+"privacy.pasteboardAccessAskDetail" = "Wybierz Zawsze pozwalaj w Prywatność i ochrona → Wklejanie z innych aplikacji, aby uniknąć powtarzających się pytań.";
+"privacy.pasteboardAccessDenied" = "Odczyt schowka jest zablokowany przez macOS";
+"privacy.pasteboardAccessDeniedDetail" = "Zezwól Paste It w Prywatność i ochrona → Wklejanie z innych aplikacji, aby przechwytywać kopie lokalne i Handoff.";
+"privacy.pasteboardAccessReady" = "Odczyt schowka jest dozwolony";
+"privacy.pasteboardAccessReadyDetail" = "Paste It może przechwytywać w tle lokalne kopie oraz elementy Uniwersalnego schowka.";
 "privacy.productEvents" = "Zdarzenia produktu";
 "privacy.protectedBlurb" = "Wrażliwe znaczniki schowka — pola haseł, tymczasowe klipy — są automatycznie ignorowane.";
 "privacy.protectedContent" = "Chroniona zawartość";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "Usuń aplikację";
 "privacy.search" = "Szukaj";
 "privacy.shareAnalytics" = "Udostępniaj anonimową analitykę użycia";
+"privacy.universalClipboardFooter" = "macOS odbiera kopie z pobliskiego iPhone’a i iPada przez ciągłość. Po wyłączeniu Paste It pomija zdalne elementy, nie wpływając na ⌘V w innych aplikacjach.";
+"privacy.universalClipboardHint" = "Wymaga tego samego konta Apple, Wi-Fi, Bluetooth oraz Handoff na obu urządzeniach.";
+"privacy.universalClipboardSection" = "Uniwersalny schowek (Handoff)";
+"privacy.universalClipboardToggle" = "Przechwytuj Uniwersalny schowek z iPhone’a i iPada";
 "privacy.whatWeCollect" = "Co zbieramy";
 "removal.clearKeepSaved" = "Wyczyść historię, zachowaj przypięte i foldery…";
 "removal.confirmCount" = "Liczba elementów do trwałego usunięcia: %lld. Nie można tego cofnąć; kończy to też możliwość cofnięcia wcześniejszych usunięć.";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "Wersja";
 "settings.whatsNew" = "Co nowego…";
 "settings.windowTitle" = "Ustawienia Paste It";
+"source.otherDevice" = "Z innego urządzenia";
 "stack.accessibilityHint" = "Zezwól na dostępność, aby ⌘V przechodziło do następnego";
 "stack.close" = "Zamknij stos wklejania";
 "stack.closeHelp" = "Zamknij stos wklejania (⇧⌘C)";

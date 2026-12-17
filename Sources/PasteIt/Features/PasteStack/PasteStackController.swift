@@ -49,6 +49,7 @@ final class PasteStackController: ObservableObject {
 
     private let pasteController: PasteController
     private let settings: AppSettings
+    private let pasteboard: NSPasteboard
 
     nonisolated(unsafe) private var eventTap: CFMachPort?
     nonisolated(unsafe) private var runLoopSource: CFRunLoopSource?
@@ -60,10 +61,20 @@ final class PasteStackController: ObservableObject {
     private var pasteInterceptSuspendCount = 0
     private var pendingDeliveries = 0
     private var isDrainingDeliveries = false
+    /// Tracks fresh Universal Clipboard (`com.apple.is-remote-clipboard`) arrivals so the first ⌘V
+    /// pastes the incoming Handoff clip directly instead of overwriting it with an older stack item.
+    private var lastNotedRemoteChangeCount: Int?
+    private var lastYieldedRemoteChangeCount: Int?
+    private var isPassingRemoteCommandV = false
 
-    init(pasteController: PasteController, settings: AppSettings) {
+    init(
+        pasteController: PasteController,
+        settings: AppSettings,
+        pasteboard: NSPasteboard = .general
+    ) {
         self.pasteController = pasteController
         self.settings = settings
+        self.pasteboard = pasteboard
         self.direction = settings.pasteStackDefaultDirection
     }
 
@@ -103,10 +114,68 @@ final class PasteStackController: ObservableObject {
         isCollecting = false
         items = []
         pendingDeliveries = 0
+        isPassingRemoteCommandV = false
         tearDownEventTap()
         notifyChange()
         onPanelSync?(false)
         NSLog("PasteIt: Paste Stack closed")
+    }
+
+    /// Records that a Universal Clipboard item arrived at `changeCount` so an active Paste Stack
+    /// yields the next ⌘V to the system pasteboard without discarding queued stack items.
+    func noteRemoteClipboardArrival(changeCount: Int) {
+        lastNotedRemoteChangeCount = changeCount
+    }
+
+    /// Metadata-only check (never fetches remote payload bytes): returns true once per remote `changeCount`
+    /// so the user's immediate ⌘V pastes their iPhone/iPad Handoff clip while keeping the Stack intact.
+    func shouldYieldCommandVToRemoteClipboard() -> Bool {
+        let current = pasteboard.changeCount
+        guard current != lastYieldedRemoteChangeCount else {
+            return false
+        }
+        let hasRemoteMarker = (current == lastNotedRemoteChangeCount)
+            || (pasteboard.types?.contains(
+                NSPasteboard.PasteboardType(UniversalClipboardSupport.remoteClipboardPasteboardType)
+            ) == true)
+        guard hasRemoteMarker else {
+            return false
+        }
+        lastYieldedRemoteChangeCount = current
+        return true
+    }
+
+    /// Evaluates remote-clipboard passthrough state for a V key event.
+    /// When `hasCommandOnly` is false on `isKeyUp == true` (user released ⌘ before V), clears any
+    /// active remote passthrough flag so it never leaks to the next normal Paste Stack ⌘V.
+    func evaluateRemotePassthroughForVKeyEvent(isKeyUp: Bool, hasCommandOnly: Bool) -> Bool {
+        if isKeyUp {
+            if isPassingRemoteCommandV {
+                isPassingRemoteCommandV = false
+                return true
+            }
+            return false
+        }
+        guard hasCommandOnly else {
+            return false
+        }
+        return evaluateRemotePassthroughForCommandVKeyEvent(isKeyUp: false)
+    }
+
+    private func evaluateRemotePassthroughForCommandVKeyEvent(isKeyUp: Bool) -> Bool {
+        if isKeyUp {
+            if isPassingRemoteCommandV {
+                isPassingRemoteCommandV = false
+                return true
+            }
+            return false
+        }
+        if shouldYieldCommandVToRemoteClipboard() {
+            isPassingRemoteCommandV = true
+            return true
+        }
+        isPassingRemoteCommandV = false
+        return false
     }
 
     /// Compatibility alias used by menus / settings toggle.
@@ -317,6 +386,23 @@ final class PasteStackController: ObservableObject {
 
         let flags = event.flags
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+
+        // If the user released ⌘ slightly before releasing V after a remote-clipboard passthrough,
+        // the trailing V keyUp arrives without `.maskCommand`. Clear `isPassingRemoteCommandV` here
+        // so it cannot leak into the next normal ⌘V intercepted by Paste Stack.
+        if type == .keyUp, keyCode == CGKeyCode(kVK_ANSI_V), !isPassingSyntheticCommandV {
+            let consumedTrailingRemoteKeyUp = MainActor.assumeIsolated { () -> Bool in
+                if self.isPassingRemoteCommandV {
+                    self.isPassingRemoteCommandV = false
+                    return true
+                }
+                return false
+            }
+            if consumedTrailingRemoteKeyUp {
+                return Unmanaged.passUnretained(event)
+            }
+        }
+
         guard flags.contains(.maskCommand),
               !flags.contains(.maskShift),
               !flags.contains(.maskAlternate),
@@ -327,6 +413,16 @@ final class PasteStackController: ObservableObject {
 
         // Synthetic ⌘V we posted must reach the frontmost app.
         if isPassingSyntheticCommandV {
+            return Unmanaged.passUnretained(event)
+        }
+
+        // The event tap is attached to `CFRunLoopGetMain()`. If a fresh Universal Clipboard item
+        // is currently on the pasteboard, pass both keyDown and its matching keyUp straight through
+        // so macOS delivers the Handoff paste without losing queued stack items.
+        let shouldPassRemote = MainActor.assumeIsolated { () -> Bool in
+            return self.evaluateRemotePassthroughForCommandVKeyEvent(isKeyUp: type == .keyUp)
+        }
+        if shouldPassRemote {
             return Unmanaged.passUnretained(event)
         }
 

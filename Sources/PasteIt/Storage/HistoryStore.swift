@@ -390,11 +390,13 @@ final class HistoryStore: ObservableObject {
 
     func add(_ capturedClip: CapturedClip) {
         if clips.first?.duplicateContentKey == capturedClip.duplicateContentKey {
+            removeUnreferencedAttachmentFiles(candidates: capturedClip.makeModel().attachmentPaths)
             return
         }
 
         if let existingID = contentHashIndex[capturedClip.contentHash],
            let existing = clips.first(where: { $0.id == existingID }) {
+            removeUnreferencedAttachmentFiles(candidates: capturedClip.makeModel().attachmentPaths)
             existing.touchDuplicate()
             // Move to front without a full refetch.
             clips.removeAll { $0.id == existing.id }
@@ -407,6 +409,7 @@ final class HistoryStore: ObservableObject {
         let item = capturedClip.makeModel()
         context.insert(item)
         if !saveQuietly() {
+            removeUnreferencedAttachmentFiles(candidates: item.attachmentPaths)
             return
         }
         clips.insert(item, at: 0)

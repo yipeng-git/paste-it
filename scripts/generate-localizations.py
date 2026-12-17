@@ -1701,6 +1701,82 @@ STRINGS.update({
         "en": "Try Power Features Lab →",
         "zh-Hans": "体验 4 项进阶技巧 →",
         "ja": "応用機能ラボを試す →"
+    },
+    # Universal Clipboard (Handoff) & Pasteboard Access
+    "source.otherDevice": {
+        "en": "From Another Device",
+        "zh-Hans": "来自其他设备",
+        "ja": "ほかのデバイスから"
+    },
+    "privacy.universalClipboardSection": {
+        "en": "Universal Clipboard (Handoff)",
+        "zh-Hans": "通用剪贴板（接力）",
+        "ja": "ユニバーサルクリップボード（Handoff）"
+    },
+    "privacy.universalClipboardToggle": {
+        "en": "Capture Universal Clipboard from iPhone & iPad",
+        "zh-Hans": "记录来自 iPhone 与 iPad 的通用剪贴板",
+        "ja": "iPhone・iPad からのユニバーサルクリップボードを記録"
+    },
+    "privacy.universalClipboardHint": {
+        "en": "Requires same Apple Account, Wi-Fi, Bluetooth, and Handoff on both devices.",
+        "zh-Hans": "需两台设备登录同一 Apple 账户，并开启 Wi-Fi、蓝牙与“接力”。",
+        "ja": "両方のデバイスで同じ Apple アカウント、Wi-Fi、Bluetooth、Handoff が必要です。"
+    },
+    "privacy.openHandoffSettings": {
+        "en": "AirDrop & Handoff…",
+        "zh-Hans": "隔空投送与接力…",
+        "ja": "AirDrop と Handoff…"
+    },
+    "privacy.universalClipboardFooter": {
+        "en": "macOS delivers nearby iPhone and iPad copies via Continuity. When off, Paste It skips remote clipboard items without affecting native ⌘V in other apps.",
+        "zh-Hans": "macOS 通过连续互通接收附近 iPhone 与 iPad 的复制内容。关闭后 Paste It 不再收录远端剪贴项，不影响其他应用的原生 ⌘V 粘贴。",
+        "ja": "macOS は連係機能で近くの iPhone・iPad のコピーを受信します。オフにすると遠隔項目を履歴から除外しますが、他アプリでの ⌘V ペーストには影響しません。"
+    },
+    "privacy.pasteboardAccessReady": {
+        "en": "Clipboard reading is allowed",
+        "zh-Hans": "剪贴板读取已允许",
+        "ja": "クリップボードの読み取りは許可されています"
+    },
+    "privacy.pasteboardAccessReadyDetail": {
+        "en": "Paste It can capture local copies and incoming Universal Clipboard items in the background.",
+        "zh-Hans": "Paste It 可在后台正常捕获本机复制与通用剪贴板传入的内容。",
+        "ja": "バックグラウンドでローカルのコピーとユニバーサルクリップボードの項目を記録できます。"
+    },
+    "privacy.pasteboardAccessAsk": {
+        "en": "Clipboard reading asks for confirmation",
+        "zh-Hans": "读取剪贴板时每次均需确认",
+        "ja": "クリップボードの読み取りに毎回確認が必要です"
+    },
+    "privacy.pasteboardAccessAskDetail": {
+        "en": "Choose Always Allow for Paste It in Privacy & Security → Paste from Other Apps to avoid repeated prompts.",
+        "zh-Hans": "请在「隐私与安全性 → 从其他 App 粘贴」中将 Paste It 设为“始终允许”，避免后台采集重复弹窗。",
+        "ja": "繰り返しの確認を防ぐには、「プライバシーとセキュリティ → ほかのアプリからペースト」で「常に許可」を選択してください。"
+    },
+    "privacy.pasteboardAccessDenied": {
+        "en": "Clipboard reading is blocked by macOS",
+        "zh-Hans": "macOS 已阻止读取剪贴板",
+        "ja": "macOS によりクリップボードの読み取りがブロックされています"
+    },
+    "privacy.pasteboardAccessDeniedDetail": {
+        "en": "Allow Paste It in Privacy & Security → Paste from Other Apps so local and iPhone Handoff copies can be captured.",
+        "zh-Hans": "请在「隐私与安全性 → 从其他 App 粘贴」中允许 Paste It，否则无法采集本机及 iPhone 接力复制内容。",
+        "ja": "ローカルおよび iPhone の Handoff コピーを記録するには、「プライバシーとセキュリティ → ほかのアプリからペースト」で許可してください。"
+    },
+    "privacy.openPasteboardPrivacy": {
+        "en": "Allow Access…",
+        "zh-Hans": "前往允许…",
+        "ja": "アクセスを許可…"
+    },
+    "privacy.handoffDesyncTitle": {
+        "en": "macOS Handoff needs a refresh",
+        "zh-Hans": "macOS“接力”服务需要刷新",
+        "ja": "macOS の Handoff の再読み込みが必要です"
+    },
+    "privacy.handoffDesyncDetail": {
+        "en": "macOS restarted its clipboard service in the background, which pauses Mac → iPhone sync. Toggle Handoff off and back on in System Settings (or restart your Mac) to recover.",
+        "zh-Hans": "macOS 曾重启底层剪贴板服务，会导致 Mac 复制到 iPhone 暂停同步。点击右侧打开系统设置，将“接力”关闭再重新开启（或重启 Mac）即可恢复。",
+        "ja": "macOS のクリップボードサービスが再起動されたため、Mac → iPhone の同期が一時停止しています。システム設定で Handoff を一度オフにして再度オンにするか、Mac を再起動してください。"
     }
 })
 

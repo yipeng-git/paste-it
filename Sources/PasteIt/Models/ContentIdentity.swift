@@ -8,6 +8,10 @@ enum ContentIdentity {
         ocrText: String?,
         contentHash: String
     ) -> String {
+        if primaryType == .file, hasManagedStagedBlobFileURL(fileURLString) {
+            return "stagedFile:\(contentHash)"
+        }
+
         if let normalizedText = normalize(plainText) {
             return "text:\(normalizedText)"
         }
@@ -25,6 +29,20 @@ enum ContentIdentity {
         }
 
         return "hash:\(contentHash)"
+    }
+
+    private static func hasManagedStagedBlobFileURL(_ raw: String?) -> Bool {
+        guard let raw else { return false }
+        for line in raw.split(whereSeparator: \.isNewline) {
+            guard let url = URL(string: String(line)), url.isFileURL else { continue }
+            let components = url.standardizedFileURL.pathComponents
+            if let blobsIndex = components.lastIndex(of: "Blobs"),
+               blobsIndex + 2 == components.count - 1,
+               UUID(uuidString: components[blobsIndex + 1]) != nil {
+                return true
+            }
+        }
+        return false
     }
 
     private static func normalize(_ value: String?) -> String? {

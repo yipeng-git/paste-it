@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "無視するアプリを選択";
 "privacy.eventsBlurb" = "イベントは Paste It の改善に役立ちます（有効化、パネル利用、アップデートなど）。有効時は匿名で PostHog に送信されます。";
 "privacy.fullDisclosure" = "GitHub で完全な開示";
+"privacy.handoffDesyncDetail" = "macOS のクリップボードサービスが再起動されたため、Mac → iPhone の同期が一時停止しています。システム設定で Handoff を一度オフにして再度オンにするか、Mac を再起動してください。";
+"privacy.handoffDesyncTitle" = "macOS の Handoff の再読み込みが必要です";
 "privacy.ignoredApps" = "無視するアプリ";
 "privacy.ignoredAppsFooter" = "これらのアプリでのコピーは履歴に保存されません。パスワードマネージャーなどに使用してください。";
 "privacy.loadingApps" = "アプリを読み込み中…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "ローカル MCP サーバー";
 "privacy.neverCollected" = "収集しないもの";
 "privacy.noIgnoredApps" = "無視するアプリはありません";
+"privacy.openHandoffSettings" = "AirDrop と Handoff…";
+"privacy.openPasteboardPrivacy" = "アクセスを許可…";
+"privacy.pasteboardAccessAsk" = "クリップボードの読み取りに毎回確認が必要です";
+"privacy.pasteboardAccessAskDetail" = "繰り返しの確認を防ぐには、「プライバシーとセキュリティ → ほかのアプリからペースト」で「常に許可」を選択してください。";
+"privacy.pasteboardAccessDenied" = "macOS によりクリップボードの読み取りがブロックされています";
+"privacy.pasteboardAccessDeniedDetail" = "ローカルおよび iPhone の Handoff コピーを記録するには、「プライバシーとセキュリティ → ほかのアプリからペースト」で許可してください。";
+"privacy.pasteboardAccessReady" = "クリップボードの読み取りは許可されています";
+"privacy.pasteboardAccessReadyDetail" = "バックグラウンドでローカルのコピーとユニバーサルクリップボードの項目を記録できます。";
 "privacy.productEvents" = "プロダクトイベント";
 "privacy.protectedBlurb" = "パスワード欄や一時クリップなど、アプリの機密クリップボードマーカーは自動的に無視されます。";
 "privacy.protectedContent" = "保護されたコンテンツ";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "アプリを削除";
 "privacy.search" = "検索";
 "privacy.shareAnalytics" = "匿名の利用状況分析を共有";
+"privacy.universalClipboardFooter" = "macOS は連係機能で近くの iPhone・iPad のコピーを受信します。オフにすると遠隔項目を履歴から除外しますが、他アプリでの ⌘V ペーストには影響しません。";
+"privacy.universalClipboardHint" = "両方のデバイスで同じ Apple アカウント、Wi-Fi、Bluetooth、Handoff が必要です。";
+"privacy.universalClipboardSection" = "ユニバーサルクリップボード（Handoff）";
+"privacy.universalClipboardToggle" = "iPhone・iPad からのユニバーサルクリップボードを記録";
 "privacy.whatWeCollect" = "収集するデータ";
 "removal.clearKeepSaved" = "履歴を消去し、ピン留めとフォルダを保持…";
 "removal.confirmCount" = "%lld 件を完全に削除します。この操作と以前の項目の削除を取り消せなくなります。";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "バージョン";
 "settings.whatsNew" = "新機能…";
 "settings.windowTitle" = "Paste It 設定";
+"source.otherDevice" = "ほかのデバイスから";
 "stack.accessibilityHint" = "⌘V でスタックを進めるにはアクセシビリティを許可してください";
 "stack.close" = "ペーストスタックを閉じる";
 "stack.closeHelp" = "ペーストスタックを閉じる (⇧⌘C)";

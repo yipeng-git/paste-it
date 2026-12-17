@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "무시할 App 선택";
 "privacy.eventsBlurb" = "이벤트는 Paste It 개선(활성화, 패널 사용, 업데이트 등)에 도움이 됩니다. 켜면 익명으로 PostHog에 전송됩니다.";
 "privacy.fullDisclosure" = "GitHub에서 전체 공개 내용 보기";
+"privacy.handoffDesyncDetail" = "macOS 클립보드 서비스가 백그라운드에서 재시작되어 Mac → iPhone 동기화가 일시 중지되었습니다. 시스템 설정에서 Handoff를 껐다가 다시 켜거나 Mac을 재시동하면 복구됩니다.";
+"privacy.handoffDesyncTitle" = "macOS Handoff 새로고침 필요";
 "privacy.ignoredApps" = "무시하는 App";
 "privacy.ignoredAppsFooter" = "이 App에서 복사한 내용은 기록에 저장되지 않습니다. 비밀번호 관리자 등 민감한 App에 사용하세요.";
 "privacy.loadingApps" = "App 불러오는 중…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "로컬 MCP 서버";
 "privacy.neverCollected" = "수집하지 않는 항목";
 "privacy.noIgnoredApps" = "무시하는 App 없음";
+"privacy.openHandoffSettings" = "AirDrop 및 Handoff…";
+"privacy.openPasteboardPrivacy" = "접근 허용…";
+"privacy.pasteboardAccessAsk" = "클립보드 읽기 시 확인 요청됨";
+"privacy.pasteboardAccessAskDetail" = "반복 알림을 방지하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 ‘항상 허용’으로 설정하세요.";
+"privacy.pasteboardAccessDenied" = "macOS에서 클립보드 읽기가 차단됨";
+"privacy.pasteboardAccessDeniedDetail" = "로컬 및 iPhone Handoff 복사본을 기록하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 허용하세요.";
+"privacy.pasteboardAccessReady" = "클립보드 읽기가 허용됨";
+"privacy.pasteboardAccessReadyDetail" = "백그라운드에서 로컬 복사 항목과 공통 클립보드 항목을 정상적으로 기록할 수 있습니다.";
 "privacy.productEvents" = "제품 이벤트";
 "privacy.protectedBlurb" = "비밀번호 필드나 임시 클립처럼 App이 표시한 민감한 클립보드 데이터는 자동으로 무시됩니다.";
 "privacy.protectedContent" = "보호된 콘텐츠";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "App 제거";
 "privacy.search" = "검색";
 "privacy.shareAnalytics" = "익명 사용 분석 공유";
+"privacy.universalClipboardFooter" = "macOS는 연속성 기능으로 근처 iPhone·iPad에서 복사한 항목을 전달합니다. 끄면 원격 항목을 기록하지 않으며 다른 앱의 기본 ⌘V 붙여넣기에는 영향을 주지 않습니다.";
+"privacy.universalClipboardHint" = "두 기기에서 동일한 Apple 계정, Wi-Fi, Bluetooth 및 Handoff가 켜져 있어야 합니다.";
+"privacy.universalClipboardSection" = "공통 클립보드(Handoff)";
+"privacy.universalClipboardToggle" = "iPhone 및 iPad의 공통 클립보드 기록";
 "privacy.whatWeCollect" = "수집하는 데이터";
 "removal.clearKeepSaved" = "기록 지우기, 고정 및 폴더 유지…";
 "removal.confirmCount" = "%lld개 항목을 영구 삭제합니다. 이 작업은 실행 취소할 수 없으며 이전 제거의 실행 취소도 종료됩니다.";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "버전";
 "settings.whatsNew" = "새로운 기능…";
 "settings.windowTitle" = "Paste It 설정";
+"source.otherDevice" = "다른 기기에서 복사됨";
 "stack.accessibilityHint" = "⌘V로 스택을 진행하려면 손쉬운 사용을 허용하세요";
 "stack.close" = "붙여넣기 스택 닫기";
 "stack.closeHelp" = "붙여넣기 스택 닫기(⇧⌘C)";

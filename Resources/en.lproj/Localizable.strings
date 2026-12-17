@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "Choose an app to ignore";
 "privacy.eventsBlurb" = "Events help improve Paste It (activation, panel use, updates). Data is anonymous and sent to PostHog when enabled.";
 "privacy.fullDisclosure" = "Full disclosure on GitHub";
+"privacy.handoffDesyncDetail" = "macOS restarted its clipboard service in the background, which pauses Mac → iPhone sync. Toggle Handoff off and back on in System Settings (or restart your Mac) to recover.";
+"privacy.handoffDesyncTitle" = "macOS Handoff needs a refresh";
 "privacy.ignoredApps" = "Ignored Apps";
 "privacy.ignoredAppsFooter" = "Copies made in these apps are never saved to history. Use this for password managers and other sensitive apps.";
 "privacy.loadingApps" = "Loading apps…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "Local MCP Server";
 "privacy.neverCollected" = "Never collected";
 "privacy.noIgnoredApps" = "No ignored apps";
+"privacy.openHandoffSettings" = "AirDrop & Handoff…";
+"privacy.openPasteboardPrivacy" = "Allow Access…";
+"privacy.pasteboardAccessAsk" = "Clipboard reading asks for confirmation";
+"privacy.pasteboardAccessAskDetail" = "Choose Always Allow for Paste It in Privacy & Security → Paste from Other Apps to avoid repeated prompts.";
+"privacy.pasteboardAccessDenied" = "Clipboard reading is blocked by macOS";
+"privacy.pasteboardAccessDeniedDetail" = "Allow Paste It in Privacy & Security → Paste from Other Apps so local and iPhone Handoff copies can be captured.";
+"privacy.pasteboardAccessReady" = "Clipboard reading is allowed";
+"privacy.pasteboardAccessReadyDetail" = "Paste It can capture local copies and incoming Universal Clipboard items in the background.";
 "privacy.productEvents" = "Product events";
 "privacy.protectedBlurb" = "Sensitive clipboard markers from apps — such as password fields and temporary clips — are ignored automatically.";
 "privacy.protectedContent" = "Protected Content";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "Remove App";
 "privacy.search" = "Search";
 "privacy.shareAnalytics" = "Share anonymous usage analytics";
+"privacy.universalClipboardFooter" = "macOS delivers nearby iPhone and iPad copies via Continuity. When off, Paste It skips remote clipboard items without affecting native ⌘V in other apps.";
+"privacy.universalClipboardHint" = "Requires same Apple Account, Wi-Fi, Bluetooth, and Handoff on both devices.";
+"privacy.universalClipboardSection" = "Universal Clipboard (Handoff)";
+"privacy.universalClipboardToggle" = "Capture Universal Clipboard from iPhone & iPad";
 "privacy.whatWeCollect" = "What we collect";
 "removal.clearKeepSaved" = "Clear History, Keep Pinned & Folders…";
 "removal.confirmCount" = "%lld clips will be permanently deleted. This cannot be undone and ends removal undo.";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "Version";
 "settings.whatsNew" = "What's New…";
 "settings.windowTitle" = "Paste It Settings";
+"source.otherDevice" = "From Another Device";
 "stack.accessibilityHint" = "Grant Accessibility so ⌘V can advance the stack";
 "stack.close" = "Close Paste Stack";
 "stack.closeHelp" = "Close Paste Stack (⇧⌘C)";

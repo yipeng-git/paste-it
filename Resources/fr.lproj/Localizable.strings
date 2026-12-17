@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "Choisir une app à ignorer";
 "privacy.eventsBlurb" = "Les événements aident à améliorer Paste It (activation, panneau, mises à jour). Les données sont anonymes et envoyées à PostHog si activé.";
 "privacy.fullDisclosure" = "Divulgation complète sur GitHub";
+"privacy.handoffDesyncDetail" = "macOS a redémarré son service de presse-papiers en arrière-plan, ce qui interrompt la synchro Mac → iPhone. Désactivez puis réactivez Handoff dans Réglages Système (ou redémarrez le Mac).";
+"privacy.handoffDesyncTitle" = "Handoff macOS doit être actualisé";
 "privacy.ignoredApps" = "Apps ignorées";
 "privacy.ignoredAppsFooter" = "Les copies dans ces apps ne sont jamais enregistrées. Utile pour les gestionnaires de mots de passe et apps sensibles.";
 "privacy.loadingApps" = "Chargement des apps…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "Serveur MCP local";
 "privacy.neverCollected" = "Jamais collecté";
 "privacy.noIgnoredApps" = "Aucune app ignorée";
+"privacy.openHandoffSettings" = "AirDrop et Handoff…";
+"privacy.openPasteboardPrivacy" = "Autoriser…";
+"privacy.pasteboardAccessAsk" = "La lecture du presse-papiers demande confirmation";
+"privacy.pasteboardAccessAskDetail" = "Choisissez Toujours autoriser dans Confidentialité et sécurité → Coller depuis d’autres apps pour éviter les alertes répétées.";
+"privacy.pasteboardAccessDenied" = "Lecture du presse-papiers bloquée par macOS";
+"privacy.pasteboardAccessDeniedDetail" = "Autorisez Paste It dans Confidentialité et sécurité → Coller depuis d’autres apps pour capturer les copies locales et Handoff.";
+"privacy.pasteboardAccessReady" = "Lecture du presse-papiers autorisée";
+"privacy.pasteboardAccessReadyDetail" = "Paste It peut capturer les copies locales et le presse-papiers universel en arrière-plan.";
 "privacy.productEvents" = "Événements produit";
 "privacy.protectedBlurb" = "Les marqueurs sensibles du presse-papiers — champs de mot de passe, clips temporaires — sont ignorés automatiquement.";
 "privacy.protectedContent" = "Contenu protégé";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "Retirer l'app";
 "privacy.search" = "Rechercher";
 "privacy.shareAnalytics" = "Partager des statistiques d'utilisation anonymes";
+"privacy.universalClipboardFooter" = "macOS transmet les copies d’iPhone et d’iPad à proximité via Continuité. Désactivé, Paste It ignore ces éléments sans affecter ⌘V dans les autres apps.";
+"privacy.universalClipboardHint" = "Nécessite le même compte Apple, le Wi-Fi, le Bluetooth et Handoff sur les deux appareils.";
+"privacy.universalClipboardSection" = "Presse-papiers universel (Handoff)";
+"privacy.universalClipboardToggle" = "Capturer le presse-papiers universel d’iPhone et iPad";
 "privacy.whatWeCollect" = "Ce que nous collectons";
 "removal.clearKeepSaved" = "Effacer l’historique, garder les épinglés et dossiers…";
 "removal.confirmCount" = "%lld éléments seront supprimés définitivement. Cette action est irréversible et met fin à l’annulation des retraits précédents.";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "Version";
 "settings.whatsNew" = "Nouveautés…";
 "settings.windowTitle" = "Réglages de Paste It";
+"source.otherDevice" = "Depuis un autre appareil";
 "stack.accessibilityHint" = "Autorisez l'accessibilité pour que ⌘V fasse avancer la pile";
 "stack.close" = "Fermer la pile de collage";
 "stack.closeHelp" = "Fermer la pile de collage (⇧⌘C)";

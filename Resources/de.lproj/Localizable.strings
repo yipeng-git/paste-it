@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "App zum Ignorieren auswählen";
 "privacy.eventsBlurb" = "Ereignisse helfen, Paste It zu verbessern (Aktivierung, Panel, Updates). Daten sind anonym und werden bei Aktivierung an PostHog gesendet.";
 "privacy.fullDisclosure" = "Vollständige Offenlegung auf GitHub";
+"privacy.handoffDesyncDetail" = "macOS hat den Zwischenablagedienst im Hintergrund neu gestartet, wodurch Mac → iPhone pausiert. Schalte Handoff in den Systemeinstellungen kurz aus und wieder ein (oder starte den Mac neu).";
+"privacy.handoffDesyncTitle" = "macOS-Handoff muss aktualisiert werden";
 "privacy.ignoredApps" = "Ignorierte Apps";
 "privacy.ignoredAppsFooter" = "Kopien in diesen Apps werden nie gespeichert. Für Passwort-Manager und sensible Apps.";
 "privacy.loadingApps" = "Apps werden geladen…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "Lokaler MCP-Server";
 "privacy.neverCollected" = "Nie erfasst";
 "privacy.noIgnoredApps" = "Keine ignorierten Apps";
+"privacy.openHandoffSettings" = "AirDrop & Handoff…";
+"privacy.openPasteboardPrivacy" = "Erlauben…";
+"privacy.pasteboardAccessAsk" = "Zugriff auf Zwischenablage fragt nach Bestätigung";
+"privacy.pasteboardAccessAskDetail" = "Wähle unter Datenschutz & Sicherheit → Aus anderen Apps einsetzen „Immer erlauben“, um wiederholte Nachfragen zu vermeiden.";
+"privacy.pasteboardAccessDenied" = "Zugriff auf Zwischenablage von macOS blockiert";
+"privacy.pasteboardAccessDeniedDetail" = "Erlaube Paste It unter Datenschutz & Sicherheit → Aus anderen Apps einsetzen, damit lokale und iPhone-Handoff-Kopien erfasst werden.";
+"privacy.pasteboardAccessReady" = "Zugriff auf Zwischenablage erlaubt";
+"privacy.pasteboardAccessReadyDetail" = "Paste It kann lokale Kopien und die Allgemeine Zwischenablage im Hintergrund erfassen.";
 "privacy.productEvents" = "Produkt-Ereignisse";
 "privacy.protectedBlurb" = "Sensible Zwischenablage-Markierungen — Passwortfelder, temporäre Clips — werden automatisch ignoriert.";
 "privacy.protectedContent" = "Geschützter Inhalt";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "App entfernen";
 "privacy.search" = "Suchen";
 "privacy.shareAnalytics" = "Anonyme Nutzungsstatistiken teilen";
+"privacy.universalClipboardFooter" = "macOS überträgt Kopien von nahen iPhones und iPads per Integration. Wenn deaktiviert, überspringt Paste It entfernte Einträge, ohne ⌘V in anderen Apps zu beeinflussen.";
+"privacy.universalClipboardHint" = "Erfordert denselben Apple Account sowie WLAN, Bluetooth und Handoff auf beiden Geräten.";
+"privacy.universalClipboardSection" = "Allgemeine Zwischenablage (Handoff)";
+"privacy.universalClipboardToggle" = "Allgemeine Zwischenablage von iPhone & iPad erfassen";
 "privacy.whatWeCollect" = "Was wir erfassen";
 "removal.clearKeepSaved" = "Verlauf löschen, Angeheftetes und Ordner behalten…";
 "removal.confirmCount" = "%lld Einträge werden endgültig gelöscht. Dies ist nicht rückgängig zu machen und beendet das Rückgängigmachen vorheriger Entfernungen.";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "Version";
 "settings.whatsNew" = "Neuigkeiten…";
 "settings.windowTitle" = "Paste It Einstellungen";
+"source.otherDevice" = "Von anderem Gerät";
 "stack.accessibilityHint" = "Bedienungshilfen erlauben, damit ⌘V den Stapel voranbringt";
 "stack.close" = "Einfügestapel schließen";
 "stack.closeHelp" = "Einfügestapel schließen (⇧⌘C)";

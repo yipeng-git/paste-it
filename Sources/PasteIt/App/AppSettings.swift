@@ -122,6 +122,24 @@ final class AppSettings: ObservableObject {
         set { ignoredPasteboardTypesRaw = newValue }
     }
 
+    /// Controls whether Continuity / Universal Clipboard (`com.apple.is-remote-clipboard`) items
+    /// from nearby iPhone, iPad, or Mac devices are captured into history. Enabled by default.
+    var captureUniversalClipboard: Bool {
+        get {
+            !ignoredPasteboardTypes.contains(UniversalClipboardSupport.remoteClipboardPasteboardType)
+        }
+        set {
+            objectWillChange.send()
+            var next = ignoredPasteboardTypes
+            if newValue {
+                next.remove(UniversalClipboardSupport.remoteClipboardPasteboardType)
+            } else {
+                next.insert(UniversalClipboardSupport.remoteClipboardPasteboardType)
+            }
+            ignoredPasteboardTypes = next
+        }
+    }
+
     func isIgnored(bundleIdentifier: String?) -> Bool {
         guard let bundleIdentifier else { return false }
         return ignoredBundleIdentifiers.contains(bundleIdentifier)

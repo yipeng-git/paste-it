@@ -1,32 +1,165 @@
 import AppKit
 import Foundation
+import ImageIO
 import PasteItCore
+import UniformTypeIdentifiers
+
+@MainActor
+protocol PasteboardItemReading {
+    var types: [String] { get }
+    func string(forType rawType: String) -> String?
+    func data(forType rawType: String) -> Data?
+}
+
+@MainActor
+protocol PasteboardReading {
+    var changeCount: Int { get }
+    var topLevelTypes: [String] { get }
+    func readItems() -> [any PasteboardItemReading]
+    func readFileURLObjects() -> [URL]
+    func readLegacyFilenames() -> [String]
+}
+
+@MainActor
+struct SystemPasteboardItemReader: PasteboardItemReading {
+    private let item: NSPasteboardItem
+
+    init(item: NSPasteboardItem) {
+        self.item = item
+    }
+
+    var types: [String] {
+        item.types.map(\.rawValue)
+    }
+
+    func string(forType rawType: String) -> String? {
+        item.string(forType: NSPasteboard.PasteboardType(rawType))
+    }
+
+    func data(forType rawType: String) -> Data? {
+        item.data(forType: NSPasteboard.PasteboardType(rawType))
+    }
+}
+
+@MainActor
+struct SystemPasteboardReader: PasteboardReading {
+    private let pasteboard: NSPasteboard
+
+    init(pasteboard: NSPasteboard) {
+        self.pasteboard = pasteboard
+    }
+
+    var changeCount: Int {
+        pasteboard.changeCount
+    }
+
+    var topLevelTypes: [String] {
+        pasteboard.types?.map(\.rawValue) ?? []
+    }
+
+    func readItems() -> [any PasteboardItemReading] {
+        (pasteboard.pasteboardItems ?? []).map(SystemPasteboardItemReader.init(item:))
+    }
+
+    func readFileURLObjects() -> [URL] {
+        let objects = pasteboard.readObjects(
+            forClasses: [NSURL.self],
+            options: [.urlReadingFileURLsOnly: true]
+        ) as? [URL]
+        return (objects ?? []).filter(\.isFileURL)
+    }
+
+    func readLegacyFilenames() -> [String] {
+        let paths = pasteboard.propertyList(
+            forType: NSPasteboard.PasteboardType("NSFilenamesPboardType")
+        ) as? [String]
+        return paths ?? []
+    }
+}
 
 @MainActor
 final class PasteboardMonitor: NSObject {
-    private let pasteboard = NSPasteboard.general
+    struct FrontmostAppInfo: Sendable {
+        let localizedName: String?
+        let bundleIdentifier: String?
+    }
+
+    private enum ReadOutcome {
+        case ready(PasteboardSnapshot)
+        case ignored
+        case unsupported
+        case transientlyUnavailable
+        case tornRead
+    }
+
+    private struct RetryState {
+        let changeCount: Int
+        var attempt: Int
+        var task: Task<Void, Never>?
+    }
+
+    private static let defaultRetryDelaysNanoseconds: [UInt64] = [
+        120_000_000,
+        250_000_000,
+        500_000_000,
+        900_000_000,
+        1_500_000_000
+    ]
+
+    private let reader: any PasteboardReading
     private let settings: AppSettings
     private let blobStore: BlobStore
     private let historyStore: HistoryStore
     private let pasteStackController: PasteStackController
+    private let frontmostAppProvider: @MainActor () -> FrontmostAppInfo
+    private let retryDelaysNanoseconds: [UInt64]
 
     private var timer: Timer?
     private var lastChangeCount: Int
     private var suppressedChangeCounts = Set<Int>()
     private var isCapturing = false
+    private var retryState: RetryState?
     var onClipCaptured: (() -> Void)?
 
-    init(
+    convenience init(
         settings: AppSettings,
         blobStore: BlobStore,
         historyStore: HistoryStore,
-        pasteStackController: PasteStackController
+        pasteStackController: PasteStackController,
+        pasteboard: NSPasteboard = .general
     ) {
+        self.init(
+            reader: SystemPasteboardReader(pasteboard: pasteboard),
+            settings: settings,
+            blobStore: blobStore,
+            historyStore: historyStore,
+            pasteStackController: pasteStackController
+        )
+    }
+
+    init(
+        reader: any PasteboardReading,
+        settings: AppSettings,
+        blobStore: BlobStore,
+        historyStore: HistoryStore,
+        pasteStackController: PasteStackController,
+        frontmostAppProvider: @escaping @MainActor () -> FrontmostAppInfo = {
+            let app = NSWorkspace.shared.frontmostApplication
+            return FrontmostAppInfo(
+                localizedName: app?.localizedName,
+                bundleIdentifier: app?.bundleIdentifier
+            )
+        },
+        retryDelaysNanoseconds: [UInt64]? = nil
+    ) {
+        self.reader = reader
         self.settings = settings
         self.blobStore = blobStore
         self.historyStore = historyStore
         self.pasteStackController = pasteStackController
-        self.lastChangeCount = pasteboard.changeCount
+        self.frontmostAppProvider = frontmostAppProvider
+        self.retryDelaysNanoseconds = retryDelaysNanoseconds ?? Self.defaultRetryDelaysNanoseconds
+        self.lastChangeCount = reader.changeCount
     }
 
     func start() {
@@ -36,7 +169,7 @@ final class PasteboardMonitor: NSObject {
         // (EXC_BAD_ACCESS in swift_task_isCurrentExecutor / objc_opt_class).
         let t = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                await self?.captureIfNeeded()
+                await self?.captureIfNeeded(trigger: .poll)
             }
         }
         t.tolerance = 0.1
@@ -47,127 +180,386 @@ final class PasteboardMonitor: NSObject {
     func stop() {
         timer?.invalidate()
         timer = nil
+        cancelRetry()
     }
 
     func suppress(changeCount: Int) {
         suppressedChangeCounts.insert(changeCount)
+        if retryState?.changeCount == changeCount {
+            cancelRetry()
+        }
         lastChangeCount = changeCount
     }
 
-    /// Await any in-flight capture, then ingest a newer pasteboard change if present.
-    /// Called before ⇧⌘V so a copy-then-open doesn't wait for the poll timer.
+    /// Await any in-flight capture, then ingest a newer pasteboard change (or advance a pending retry)
+    /// immediately. Called before ⇧⌘V so a copy-then-open doesn't wait for the poll or backoff timer.
     func flushPendingCapture() async {
         while isCapturing {
             try? await Task.sleep(nanoseconds: 8_000_000)
         }
-        await captureIfNeeded()
+        await captureIfNeeded(trigger: .flush)
     }
 
-    private func captureIfNeeded() async {
+    private enum Trigger {
+        case poll
+        case retry(Int)
+        case flush
+    }
+
+    private func cancelRetry() {
+        retryState?.task?.cancel()
+        retryState = nil
+    }
+
+    private func captureIfNeeded(trigger: Trigger) async {
         // Do not consume a newer changeCount while another snapshot is being normalized.
         guard !isCapturing else { return }
-        let current = pasteboard.changeCount
-        guard current != lastChangeCount else { return }
-        lastChangeCount = current
 
-        if suppressedChangeCounts.remove(current) != nil {
-            return
-        }
-        guard !settings.capturePaused, !isCapturing else { return }
+        var tornIterations = 0
+        while tornIterations < 3 {
+            let current = reader.changeCount
 
-        // Snapshot pasteboard on the main thread (NSPasteboard is main-thread affinity),
-        // then finish heavy work off-main.
-        guard let snapshot = snapshotPasteboard() else { return }
+            if let activeRetry = retryState, activeRetry.changeCount != current {
+                cancelRetry()
+            }
 
-        isCapturing = true
-        let captured = await Self.normalize(
-            snapshot: snapshot,
-            blobStore: blobStore
-        )
-        if let captured {
-            historyStore.add(captured)
-            onClipCaptured?()
-            if pasteStackController.isCollecting {
-                pasteStackController.append(captured)
+            if case .retry(let expectedCount) = trigger, expectedCount != current {
+                // Newer copy superseded this retry; fall through and evaluate `current` now.
+            }
+
+            guard current != lastChangeCount else { return }
+
+            if suppressedChangeCounts.remove(current) != nil {
+                cancelRetry()
+                lastChangeCount = current
+                return
+            }
+
+            if settings.capturePaused {
+                cancelRetry()
+                lastChangeCount = current
+                return
+            }
+
+            // Let the scheduled backoff timer drive retry spacing unless explicitly flushed (e.g. ⇧⌘V).
+            if case .poll = trigger,
+               let activeRetry = retryState,
+               activeRetry.changeCount == current,
+               activeRetry.task != nil {
+                return
+            }
+
+            if case .flush = trigger, retryState?.changeCount == current {
+                retryState?.task?.cancel()
+                retryState?.task = nil
+            }
+
+            switch snapshotPasteboard(expectedChangeCount: current) {
+            case .ignored, .unsupported:
+                cancelRetry()
+                lastChangeCount = current
+                return
+
+            case .tornRead:
+                tornIterations += 1
+                continue
+
+            case .transientlyUnavailable:
+                scheduleRetryOrFinish(for: current)
+                return
+
+            case .ready(let snapshot):
+                isCapturing = true
+                let captured = await Self.normalize(
+                    snapshot: snapshot,
+                    blobStore: blobStore
+                )
+                isCapturing = false
+
+                // Recheck suppression & pause state after async normalization off-main.
+                if suppressedChangeCounts.remove(current) != nil || settings.capturePaused {
+                    if let captured {
+                        Self.cleanupDiscardedClipBlobs(captured, blobStore: blobStore)
+                    }
+                    if retryState?.changeCount == current {
+                        cancelRetry()
+                    }
+                    if reader.changeCount == current || lastChangeCount < current {
+                        lastChangeCount = max(lastChangeCount, current)
+                    }
+                    return
+                }
+
+                guard let captured else {
+                    // Declared capturable types produced empty payload (e.g. deferred remote promise).
+                    if reader.changeCount == current {
+                        scheduleRetryOrFinish(for: current)
+                    } else {
+                        cancelRetry()
+                    }
+                    return
+                }
+
+                cancelRetry()
+                if lastChangeCount < current || reader.changeCount == current {
+                    lastChangeCount = current
+                }
+                historyStore.add(captured)
+                onClipCaptured?()
+                if captured.isRemoteClipboard {
+                    pasteStackController.noteRemoteClipboardArrival(changeCount: current)
+                } else if pasteStackController.isCollecting {
+                    pasteStackController.append(captured)
+                }
+
+                // If another copy landed while normalization ran off-main, ingest it right away.
+                if reader.changeCount != lastChangeCount {
+                    tornIterations += 1
+                    continue
+                }
+                return
             }
         }
-        isCapturing = false
     }
 
-    /// Lightweight pasteboard read — stays on the main actor.
-    private func snapshotPasteboard() -> PasteboardSnapshot? {
-        guard let pasteboardItems = pasteboard.pasteboardItems, !pasteboardItems.isEmpty else {
-            return nil
+    private func scheduleRetryOrFinish(for changeCount: Int) {
+        let nextAttempt: Int
+        if let existing = retryState, existing.changeCount == changeCount {
+            existing.task?.cancel()
+            nextAttempt = existing.attempt + 1
+        } else {
+            cancelRetry()
+            nextAttempt = 0
         }
 
-        let sourceApp = NSWorkspace.shared.frontmostApplication
-        guard !settings.isIgnored(bundleIdentifier: sourceApp?.bundleIdentifier) else {
-            return nil
+        guard nextAttempt < retryDelaysNanoseconds.count else {
+            cancelRetry()
+            lastChangeCount = changeCount
+            return
         }
 
-        let rawTypes = pasteboardItems.flatMap { item in item.types.map(\.rawValue) }
-        guard !rawTypes.contains(where: settings.ignoresPasteboardType) else {
-            return nil
+        let delay = retryDelaysNanoseconds[nextAttempt]
+        var state = RetryState(changeCount: changeCount, attempt: nextAttempt, task: nil)
+        state.task = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: delay)
+            guard !Task.isCancelled else { return }
+            await self?.captureIfNeeded(trigger: .retry(changeCount))
+        }
+        retryState = state
+    }
+
+    /// Lightweight pasteboard read — stays on the main actor and only queries declared types.
+    private func snapshotPasteboard(expectedChangeCount: Int) -> ReadOutcome {
+        let sourceApp = frontmostAppProvider()
+        // Never bypass ignored frontmost apps based on untrusted pasteboard markers.
+        guard !settings.isIgnored(bundleIdentifier: sourceApp.bundleIdentifier) else {
+            return .ignored
         }
 
-        let first = pasteboardItems[0]
-        let types = Array(Set(pasteboardItems.flatMap { $0.types.map(\.rawValue) })).sorted()
-        let fileURLs = Self.collectFileURLs(from: pasteboard, items: pasteboardItems)
-        let url = first.string(forType: NSPasteboard.PasteboardType("public.url"))
-            .flatMap(URL.init(string:))
-            .flatMap { ClipTypeResolver.isWebURL($0) ? $0 : nil }
-        let plainText = first.string(forType: .string)
-            ?? fileURLs.first?.path
-            ?? url?.absoluteString
-            ?? ""
-        let html = first.string(forType: .html)
-        let rtf = first.data(forType: .rtf)
-        // Only treat bitmap as image content when this is not a Finder file copy.
-        let pngData = fileURLs.isEmpty ? first.data(forType: .png) : nil
-        let tiffData = fileURLs.isEmpty && pngData == nil ? first.data(forType: .tiff) : nil
-        let imageData = pngData ?? tiffData
-        let imageExtension = pngData != nil ? "png" : "tiff"
+        let topTypes = reader.topLevelTypes
+        if topTypes.contains(where: settings.ignoresPasteboardType) {
+            return .ignored
+        }
 
-        return PasteboardSnapshot(
-            itemCount: pasteboardItems.count,
-            types: types,
-            fileURLs: fileURLs,
-            url: url,
-            plainText: plainText,
-            html: html,
-            rtf: rtf,
-            imageData: imageData,
-            imageExtension: imageExtension,
-            sourceAppName: sourceApp?.localizedName,
-            sourceBundleIdentifier: sourceApp?.bundleIdentifier
+        let pasteboardItems = reader.readItems()
+        guard reader.changeCount == expectedChangeCount else {
+            return .tornRead
+        }
+        guard !pasteboardItems.isEmpty else {
+            return .transientlyUnavailable
+        }
+
+        let itemTypes = pasteboardItems.flatMap(\.types)
+        let allTypesSet = Set(topTypes).union(itemTypes)
+        guard !allTypesSet.contains(where: settings.ignoresPasteboardType) else {
+            return .ignored
+        }
+
+        let types = Array(allTypesSet).sorted()
+        guard UniversalClipboardSupport.declaresPotentiallyCapturableType(types) else {
+            return .unsupported
+        }
+
+        let isRemote = UniversalClipboardSupport.isRemoteClipboard(types: types)
+        if isRemote {
+            pasteStackController.noteRemoteClipboardArrival(changeCount: expectedChangeCount)
+        }
+
+        let declaresFileURL = allTypesSet.contains("public.file-url")
+            || allTypesSet.contains("NSFilenamesPboardType")
+            || allTypesSet.contains(where: { UTType($0)?.conforms(to: .fileURL) == true })
+        let fileURLs = declaresFileURL
+            ? Self.collectFileURLs(from: reader, items: pasteboardItems)
+            : []
+
+        let declaresWebURL = allTypesSet.contains("public.url")
+            || allTypesSet.contains("Apple URL pasteboard type")
+        let url: URL? = declaresWebURL
+            ? Self.firstString(in: pasteboardItems, forTypes: ["public.url", "Apple URL pasteboard type"])
+                .flatMap(URL.init(string:))
+                .flatMap { ClipTypeResolver.isWebURL($0) ? $0 : nil }
+            : nil
+
+        let declaresString = allTypesSet.contains(NSPasteboard.PasteboardType.string.rawValue)
+            || allTypesSet.contains("public.plain-text")
+            || allTypesSet.contains("NSStringPboardType")
+        let explicitPlainText = declaresString
+            ? Self.firstString(
+                in: pasteboardItems,
+                forTypes: [
+                    NSPasteboard.PasteboardType.string.rawValue,
+                    "public.plain-text",
+                    "NSStringPboardType"
+                ]
+            )
+            : nil
+
+        let declaresHTML = allTypesSet.contains(NSPasteboard.PasteboardType.html.rawValue)
+            || allTypesSet.contains("Apple HTML pasteboard type")
+        let html = declaresHTML
+            ? Self.firstString(
+                in: pasteboardItems,
+                forTypes: [NSPasteboard.PasteboardType.html.rawValue, "Apple HTML pasteboard type"]
+            )
+            : nil
+
+        let declaresRTF = allTypesSet.contains(NSPasteboard.PasteboardType.rtf.rawValue)
+            || allTypesSet.contains("NeXT Rich Text Format v1.0 pasteboard type")
+        let rtf = declaresRTF
+            ? Self.firstData(
+                in: pasteboardItems,
+                forTypes: [
+                    NSPasteboard.PasteboardType.rtf.rawValue,
+                    "NeXT Rich Text Format v1.0 pasteboard type"
+                ]
+            )
+            : nil
+
+        let declaresRTFD = allTypesSet.contains(NSPasteboard.PasteboardType.rtfd.rawValue)
+            || allTypesSet.contains("com.apple.flat-rtfd")
+            || allTypesSet.contains("NeXT RTFD pasteboard type")
+        let rtfd = (rtf == nil && declaresRTFD)
+            ? Self.firstData(
+                in: pasteboardItems,
+                forTypes: [
+                    NSPasteboard.PasteboardType.rtfd.rawValue,
+                    "com.apple.flat-rtfd",
+                    "NeXT RTFD pasteboard type"
+                ]
+            )
+            : nil
+
+        // For local Finder file copies, skip inline TIFF/PNG file-icon previews (`fileURLs.isEmpty`).
+        // For Universal Clipboard / `shared-pasteboard` transfers, read inline image formats
+        // (`public.png`, `public.jpeg`, `public.heic`, etc.), skipping TIFF-only icon previews on non-image documents.
+        let hasTransientRemoteFiles = !fileURLs.isEmpty
+            && (isRemote || fileURLs.allSatisfy(UniversalClipboardSupport.isTransientSharedPasteboardFileURL))
+        let shouldInspectInlineImage = fileURLs.isEmpty || hasTransientRemoteFiles
+
+        var imageData: Data?
+        var imageExtension = "png"
+        if shouldInspectInlineImage {
+            let candidates = UniversalClipboardSupport.candidateImageTypes(from: types)
+            let nonImageStagedDocument = hasTransientRemoteFiles && fileURLs.contains { url in
+                let ext = url.pathExtension.lowercased()
+                guard !ext.isEmpty, let ut = UTType(filenameExtension: ext) else { return false }
+                return !ut.conforms(to: .image)
+            }
+            for candidate in candidates {
+                if nonImageStagedDocument && candidate.type == NSPasteboard.PasteboardType.tiff.rawValue {
+                    continue
+                }
+                if let data = Self.firstData(in: pasteboardItems, forTypes: [candidate.type]),
+                   !data.isEmpty {
+                    imageData = data
+                    imageExtension = candidate.fileExtension
+                    break
+                }
+            }
+        }
+
+        // Recheck changeCount after reading data to prevent torn snapshots across two consecutive copies.
+        guard reader.changeCount == expectedChangeCount else {
+            return .tornRead
+        }
+
+        let resolvedSourceName: String?
+        let resolvedSourceBundleID: String?
+        if isRemote {
+            resolvedSourceName = L10n.tr("source.otherDevice", default: "From Another Device")
+            resolvedSourceBundleID = UniversalClipboardSupport.remoteSourceIdentifier
+        } else {
+            resolvedSourceName = sourceApp.localizedName
+            resolvedSourceBundleID = sourceApp.bundleIdentifier
+        }
+
+        return .ready(
+            PasteboardSnapshot(
+                itemCount: pasteboardItems.count,
+                types: types,
+                isRemoteClipboard: isRemote,
+                fileURLs: fileURLs,
+                url: url,
+                explicitPlainText: explicitPlainText,
+                html: html,
+                rtf: rtf,
+                rtfd: rtfd,
+                imageData: imageData,
+                imageExtension: imageExtension,
+                sourceAppName: resolvedSourceName,
+                sourceBundleIdentifier: resolvedSourceBundleID
+            )
         )
+    }
+
+    private static func firstString(
+        in items: [any PasteboardItemReading],
+        forTypes rawTypes: [String]
+    ) -> String? {
+        for item in items {
+            let itemTypes = Set(item.types)
+            for rawType in rawTypes where itemTypes.contains(rawType) {
+                if let value = item.string(forType: rawType), !value.isEmpty {
+                    return value
+                }
+            }
+        }
+        return nil
+    }
+
+    private static func firstData(
+        in items: [any PasteboardItemReading],
+        forTypes rawTypes: [String]
+    ) -> Data? {
+        for item in items {
+            let itemTypes = Set(item.types)
+            for rawType in rawTypes where itemTypes.contains(rawType) {
+                if let data = item.data(forType: rawType), !data.isEmpty {
+                    return data
+                }
+            }
+        }
+        return nil
     }
 
     private static func collectFileURLs(
-        from pasteboard: NSPasteboard,
-        items: [NSPasteboardItem]
+        from reader: any PasteboardReading,
+        items: [any PasteboardItemReading]
     ) -> [URL] {
         var urls: [URL] = []
 
-        if let objects = pasteboard.readObjects(
-            forClasses: [NSURL.self],
-            options: [.urlReadingFileURLsOnly: true]
-        ) as? [URL] {
-            urls.append(contentsOf: objects.filter(\.isFileURL))
-        }
+        urls.append(contentsOf: reader.readFileURLObjects())
 
-        for item in items {
-            if let string = item.string(forType: .fileURL),
+        for item in items where item.types.contains(NSPasteboard.PasteboardType.fileURL.rawValue) {
+            if let string = item.string(forType: NSPasteboard.PasteboardType.fileURL.rawValue),
                let url = URL(string: string),
                url.isFileURL {
                 urls.append(url)
             }
         }
 
-        if let paths = pasteboard.propertyList(
-            forType: NSPasteboard.PasteboardType("NSFilenamesPboardType")
-        ) as? [String] {
-            urls.append(contentsOf: paths.map { URL(fileURLWithPath: $0) })
+        if reader.topLevelTypes.contains("NSFilenamesPboardType") {
+            urls.append(contentsOf: reader.readLegacyFilenames().map { URL(fileURLWithPath: $0) })
         }
 
         var seen = Set<String>()
@@ -179,21 +571,169 @@ final class PasteboardMonitor: NSObject {
         snapshot: PasteboardSnapshot,
         blobStore: BlobStore
     ) async -> CapturedClip? {
-        let fileURLs = snapshot.fileURLs
+        var fileURLs = snapshot.fileURLs
         let url = snapshot.url
-        var plainText = snapshot.plainText
+        var explicitPlainText = snapshot.explicitPlainText
         let html = snapshot.html
-        let rtf = snapshot.rtf
-        let imageData = snapshot.imageData
+        var rtf = snapshot.rtf
+        var imageData = snapshot.imageData
+        var imageExtension = snapshot.imageExtension
+
+        // Unpack flat-RTFD (`com.apple.flat-rtfd`) commonly sent by iOS Notes / Safari / Mail via Handoff.
+        if rtf == nil, let rtfdData = snapshot.rtfd, !rtfdData.isEmpty {
+            let extracted = await MainActor.run {
+                RichPlainText.extractFromRTFD(rtfdData)
+            }
+            if let extracted {
+                if let convertedRTF = extracted.rtfData, !convertedRTF.isEmpty {
+                    rtf = convertedRTF
+                }
+                if (explicitPlainText?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true),
+                   !extracted.plainText.isEmpty {
+                    explicitPlainText = extracted.plainText
+                }
+            }
+        }
+
+        // 1. Strip transient Universal Clipboard file-URL wrappers when inline content is already present.
+        let unwrapped = UniversalClipboardSupport.unwrapRemoteWrapperFiles(
+            fileURLs: fileURLs,
+            isRemoteClipboard: snapshot.isRemoteClipboard,
+            explicitPlainText: explicitPlainText,
+            hasWebURL: url != nil,
+            hasHTML: html?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
+            hasRTF: rtf?.isEmpty == false,
+            hasInlineImage: imageData != nil
+        )
+        fileURLs = unwrapped.effectiveFileURLs
+        if !unwrapped.strippedWrapperFileURLs.isEmpty && unwrapped.plainTextWasWrapperPath {
+            explicitPlainText = nil
+        }
+
+        // 2. Inspect remaining Universal Clipboard / `shared-pasteboard` staged files:
+        //    - unwrap `.rtfd` / `.rtf` text bundles (iTerm2 #10579),
+        //    - unwrap staged image files (`IMG_xxxx.jpeg`, `.heic`, extensionless image blobs),
+        //    - persist genuine iOS Files.app documents into `BlobStore` before `useractivityd` deletes them.
+        var stagedDocumentBlobPath: String?
+        var stagedFileFingerprints: [String] = []
+        let hasRemoteOrTransientFiles = !fileURLs.isEmpty
+            && (snapshot.isRemoteClipboard || fileURLs.allSatisfy(UniversalClipboardSupport.isTransientSharedPasteboardFileURL))
+
+        if hasRemoteOrTransientFiles {
+            if fileURLs.count == 1 {
+                let stagedURL = fileURLs[0]
+                let ext = stagedURL.pathExtension.lowercased()
+                if (ext == "rtfd" || ext == "rtf"),
+                   UniversalClipboardSupport.isTransientSharedPasteboardFileURL(stagedURL) {
+                    let extracted = await MainActor.run {
+                        RichPlainText.extractFromRichTextURL(stagedURL)
+                    }
+                    if let extracted {
+                        fileURLs = []
+                        if !extracted.plainText.isEmpty {
+                            explicitPlainText = extracted.plainText
+                        }
+                        if rtf == nil, let extractedRTF = extracted.rtfData, !extractedRTF.isEmpty {
+                            rtf = extractedRTF
+                        }
+                    }
+                } else if imageData == nil,
+                          let loadedImage = extractStagedImageIfApplicable(from: stagedURL) {
+                    imageData = loadedImage.data
+                    imageExtension = loadedImage.fileExtension
+                    fileURLs = []
+                    if unwrapped.plainTextWasWrapperPath {
+                        explicitPlainText = nil
+                    }
+                }
+            }
+
+            // Genuine remote file(s): copy out of `shared-pasteboard` into `BlobStore` so later paste works.
+            if !fileURLs.isEmpty {
+                var persistedURLs: [URL] = []
+                var createdContainers: [URL] = []
+                var firstRelativePath: String?
+                var allSucceeded = true
+
+                for fileURL in fileURLs {
+                    if UniversalClipboardSupport.isTransientSharedPasteboardFileURL(fileURL) {
+                        let cleanName = UniversalClipboardSupport.sanitizeStagedFileName(
+                            fileURL.lastPathComponent,
+                            fallbackExtension: fileURL.pathExtension
+                        )
+                        switch blobStore.storeStagedFileOutcome(
+                            from: fileURL,
+                            sanitizedFileName: cleanName
+                        ) {
+                        case .copied(let relativePath, let storedURL, let containerURL, let contentSHA256):
+                            createdContainers.append(containerURL)
+                            persistedURLs.append(storedURL)
+                            stagedFileFingerprints.append("\(cleanName):\(contentSHA256)")
+                            if firstRelativePath == nil {
+                                firstRelativePath = relativePath
+                            }
+                        case .skippedNonRegularOrOversize:
+                            persistedURLs.append(fileURL)
+                            stagedFileFingerprints.append(fileURL.absoluteString)
+                        case .incompleteOrMissing:
+                            // Staged file not yet materialized or still 0 bytes on disk — allow bounded retry.
+                            allSucceeded = false
+                        }
+                        if !allSucceeded {
+                            break
+                        }
+                    } else {
+                        persistedURLs.append(fileURL)
+                        stagedFileFingerprints.append(fileURL.absoluteString)
+                    }
+                }
+
+                if !allSucceeded {
+                    for containerURL in createdContainers {
+                        try? FileManager.default.removeItem(at: containerURL)
+                    }
+                    return nil
+                }
+
+                fileURLs = persistedURLs
+                if persistedURLs.count == 1 {
+                    stagedDocumentBlobPath = firstRelativePath
+                }
+                if unwrapped.plainTextWasWrapperPath {
+                    explicitPlainText = persistedURLs.first?.lastPathComponent
+                }
+            }
+        }
+
+        var plainText = explicitPlainText
+            ?? (imageData == nil ? fileURLs.first?.path : nil)
+            ?? url?.absoluteString
+            ?? ""
 
         // Some apps put content only in HTML/RTF (empty or whitespace plain text).
         // Derive a real plain string so title / cards / search match Space preview & edit.
-        if plainText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if plainText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+           html != nil || rtf != nil {
+            let currentRTF = rtf
             let derived = await MainActor.run {
-                RichPlainText.extract(htmlText: html, rtfData: rtf)
+                RichPlainText.extract(htmlText: html, rtfData: currentRTF)
             }
             if !derived.isEmpty {
                 plainText = derived
+            }
+        }
+
+        // Validate inline image bytes with ImageIO so corrupt or zero-frame promises are retried cleanly.
+        if let candidateImage = imageData, fileURLs.isEmpty {
+            if let source = CGImageSourceCreateWithData(candidateImage as CFData, nil),
+               CGImageSourceGetCount(source) > 0 {
+                let uti = CGImageSourceGetType(source) as String?
+                imageExtension = UniversalClipboardSupport.imageFormat(
+                    utTypeIdentifier: uti,
+                    pathExtension: imageExtension
+                ).fileExtension
+            } else {
+                imageData = nil
             }
         }
 
@@ -220,7 +760,7 @@ final class PasteboardMonitor: NSObject {
             return nil
         }
 
-        var blobPath: String?
+        var blobPath: String? = stagedDocumentBlobPath
         var thumbnailPath: String?
         var imagePixelWidth: Int?
         var imagePixelHeight: Int?
@@ -231,7 +771,7 @@ final class PasteboardMonitor: NSObject {
             let imageID = UUID()
             blobPath = try? blobStore.store(
                 data: imageData,
-                preferredExtension: snapshot.imageExtension,
+                preferredExtension: imageExtension,
                 id: imageID
             )
             if let thumb = try? blobStore.storeThumbnail(fromImageData: imageData, id: imageID) {
@@ -256,9 +796,15 @@ final class PasteboardMonitor: NSObject {
         if let imageData, fileURLs.isEmpty {
             hashSeed = imageData
         } else if !fileURLs.isEmpty {
-            hashSeed = Data(
-                (["file"] + resolved.fileURLStrings).joined(separator: "\n").utf8
-            )
+            if !stagedFileFingerprints.isEmpty {
+                hashSeed = Data(
+                    (["staged-file"] + stagedFileFingerprints).joined(separator: "\n").utf8
+                )
+            } else {
+                hashSeed = Data(
+                    (["file"] + resolved.fileURLStrings).joined(separator: "\n").utf8
+                )
+            }
         } else if let rtf {
             hashSeed = rtf
         } else {
@@ -279,7 +825,7 @@ final class PasteboardMonitor: NSObject {
                 return resolved.fileURLStrings.joined(separator: "\n")
             }
             if primaryType == .url {
-                return url?.absoluteString
+                return url?.absoluteString ?? plainText.trimmingCharacters(in: .whitespacesAndNewlines)
             }
             return nil
         }()
@@ -303,8 +849,60 @@ final class PasteboardMonitor: NSObject {
             imagePixelWidth: imagePixelWidth,
             imagePixelHeight: imagePixelHeight,
             contentHash: DataHashing.sha256(hashSeed),
-            pendingOCRBlobRelativePath: pendingOCRBlobRelativePath
+            pendingOCRBlobRelativePath: pendingOCRBlobRelativePath,
+            isRemoteClipboard: snapshot.isRemoteClipboard
         )
+    }
+
+    private nonisolated static func extractStagedImageIfApplicable(
+        from fileURL: URL,
+        maxBytes: Int64 = 64 * 1024 * 1024
+    ) -> (data: Data, fileExtension: String)? {
+        guard fileURL.isFileURL else { return nil }
+        guard let values = try? fileURL.resourceValues(
+            forKeys: [.isRegularFileKey, .isDirectoryKey, .isSymbolicLinkKey, .fileSizeKey]
+        ),
+        values.isRegularFile == true,
+        values.isDirectory != true,
+        values.isSymbolicLink != true else {
+            return nil
+        }
+        let size = Int64(values.fileSize ?? 0)
+        guard size > 0, size <= maxBytes else { return nil }
+
+        // Exclude PDF documents so a copied PDF in iOS Files.app remains a `.file` document.
+        if fileURL.pathExtension.lowercased() == "pdf" {
+            return nil
+        }
+
+        guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
+              CGImageSourceGetCount(source) > 0,
+              let uti = CGImageSourceGetType(source) as String?,
+              let utType = UTType(uti),
+              utType.conforms(to: .image),
+              !utType.conforms(to: .pdf) else {
+            return nil
+        }
+
+        guard let data = try? Data(contentsOf: fileURL), !data.isEmpty else {
+            return nil
+        }
+        let format = UniversalClipboardSupport.imageFormat(
+            utTypeIdentifier: uti,
+            pathExtension: fileURL.pathExtension
+        )
+        return (data, format.fileExtension)
+    }
+
+    private nonisolated static func cleanupDiscardedClipBlobs(
+        _ clip: CapturedClip,
+        blobStore: BlobStore
+    ) {
+        let model = clip.makeModel()
+        let paths = model.attachmentPaths
+        if !paths.isEmpty {
+            blobStore.removeFiles(for: paths)
+        }
     }
 
     private nonisolated static func hasCapturableContent(
@@ -358,11 +956,13 @@ final class PasteboardMonitor: NSObject {
 private struct PasteboardSnapshot: Sendable {
     let itemCount: Int
     let types: [String]
+    let isRemoteClipboard: Bool
     let fileURLs: [URL]
     let url: URL?
-    let plainText: String
+    let explicitPlainText: String?
     let html: String?
     let rtf: Data?
+    let rtfd: Data?
     let imageData: Data?
     let imageExtension: String
     let sourceAppName: String?

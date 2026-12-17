@@ -10,11 +10,100 @@ struct PrivacySettingsView: View {
     @State private var isLoadingApps = false
     @State private var isShowingAddSheet = false
     @State private var didCopyMCPURL = false
+    @State private var hasHandoffDaemonDesync = false
 
     var body: some View {
         Form {
             Section(L10n.tr("settings.group.permissions", default: "System Permissions")) {
                 DirectPastePermissionView(showsReadyDetail: true)
+                PasteboardAccessPermissionRow()
+            }
+
+            Section {
+                Toggle(
+                    L10n.tr(
+                        "privacy.universalClipboardToggle",
+                        default: "Capture Universal Clipboard from iPhone & iPad"
+                    ),
+                    isOn: $settings.captureUniversalClipboard
+                )
+
+                if hasHandoffDaemonDesync {
+                    HStack(alignment: .center, spacing: 12) {
+                        Image(systemName: "exclamationmark.arrow.triangle.2.circlepath")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.orange)
+                            .frame(width: 30, height: 30)
+                            .background(
+                                Color.orange.opacity(0.14),
+                                in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            )
+                            .accessibilityHidden(true)
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(
+                                L10n.tr(
+                                    "privacy.handoffDesyncTitle",
+                                    default: "macOS Handoff needs a refresh"
+                                )
+                            )
+                            .font(.callout.weight(.medium))
+
+                            Text(
+                                L10n.tr(
+                                    "privacy.handoffDesyncDetail",
+                                    default: "macOS restarted its clipboard service in the background, which pauses Mac → iPhone sync. Toggle Handoff off and back on in System Settings (or restart your Mac) to recover."
+                                )
+                            )
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+
+                        Spacer(minLength: 8)
+
+                        Button(L10n.tr("privacy.openHandoffSettings", default: "AirDrop & Handoff…")) {
+                            Self.openHandoffSystemSettings()
+                        }
+                        .controlSize(.small)
+                    }
+                    .padding(.vertical, 2)
+                } else {
+                    HStack(spacing: 10) {
+                        Image(systemName: "laptopcomputer.and.iphone")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 22)
+                            .accessibilityHidden(true)
+
+                        Text(
+                            L10n.tr(
+                                "privacy.universalClipboardHint",
+                                default: "Requires same Apple Account, Wi-Fi, Bluetooth, and Handoff on both devices."
+                            )
+                        )
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                        Spacer(minLength: 8)
+
+                        Button(L10n.tr("privacy.openHandoffSettings", default: "AirDrop & Handoff…")) {
+                            Self.openHandoffSystemSettings()
+                        }
+                        .controlSize(.small)
+                    }
+                    .padding(.vertical, 2)
+                }
+            } header: {
+                Text(L10n.tr("privacy.universalClipboardSection", default: "Universal Clipboard (Handoff)"))
+            } footer: {
+                Text(
+                    L10n.tr(
+                        "privacy.universalClipboardFooter",
+                        default: "macOS delivers nearby iPhone and iPad copies via Continuity. When off, Paste It skips remote clipboard items without affecting native ⌘V in other apps."
+                    )
+                )
             }
 
             Section {
@@ -239,6 +328,19 @@ struct PrivacySettingsView: View {
         }
         .onAppear {
             loadAppsIfNeeded()
+            refreshHandoffDaemonDesync()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refreshHandoffDaemonDesync()
+        }
+    }
+
+    private func refreshHandoffDaemonDesync() {
+        Task.detached(priority: .utility) {
+            let desynced = UniversalClipboardSupport.detectCurrentUserOutboundDaemonDesync()
+            await MainActor.run {
+                hasHandoffDaemonDesync = desynced
+            }
         }
     }
 
@@ -307,6 +409,157 @@ struct PrivacySettingsView: View {
                 $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
             }
         }
+    }
+
+    static func openHandoffSystemSettings() {
+        let candidates = [
+            "x-apple.systempreferences:com.apple.AirDrop-Handoff-Settings.extension",
+            "x-apple.systempreferences:com.apple.preference.general"
+        ]
+        for raw in candidates {
+            if let url = URL(string: raw), NSWorkspace.shared.open(url) {
+                return
+            }
+        }
+        NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Applications/System Settings.app"))
+    }
+
+    static func openPasteboardPrivacySystemSettings() {
+        let candidates = [
+            "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Pasteboard",
+            "x-apple.systempreferences:com.apple.preference.security?Privacy_Pasteboard",
+            "x-apple.systempreferences:com.apple.preference.security"
+        ]
+        for raw in candidates {
+            if let url = URL(string: raw), NSWorkspace.shared.open(url) {
+                return
+            }
+        }
+        NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Applications/System Settings.app"))
+    }
+}
+
+private struct PasteboardAccessPermissionRow: View {
+    private enum Status {
+        case ready
+        case ask
+        case denied
+    }
+
+    @State private var status: Status = Self.currentStatus()
+
+    var body: some View {
+        if #available(macOS 15.4, *) {
+            rowContent
+                .onAppear { status = Self.currentStatus() }
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                    status = Self.currentStatus()
+                }
+        }
+    }
+
+    private var tintColor: Color {
+        switch status {
+        case .ready: return .green
+        case .ask: return .orange
+        case .denied: return .red
+        }
+    }
+
+    private var symbolName: String {
+        switch status {
+        case .ready: return "doc.on.clipboard.fill"
+        case .ask: return "questionmark.circle.fill"
+        case .denied: return "exclamationmark.triangle.fill"
+        }
+    }
+
+    private var titleText: String {
+        switch status {
+        case .ready:
+            return L10n.tr("privacy.pasteboardAccessReady", default: "Clipboard reading is allowed")
+        case .ask:
+            return L10n.tr("privacy.pasteboardAccessAsk", default: "Clipboard reading asks for confirmation")
+        case .denied:
+            return L10n.tr("privacy.pasteboardAccessDenied", default: "Clipboard reading is blocked by macOS")
+        }
+    }
+
+    private var detailText: String {
+        switch status {
+        case .ready:
+            return L10n.tr(
+                "privacy.pasteboardAccessReadyDetail",
+                default: "Paste It can capture local copies and incoming Universal Clipboard items in the background."
+            )
+        case .ask:
+            return L10n.tr(
+                "privacy.pasteboardAccessAskDetail",
+                default: "Choose Always Allow for Paste It in Privacy & Security → Paste from Other Apps to avoid repeated prompts."
+            )
+        case .denied:
+            return L10n.tr(
+                "privacy.pasteboardAccessDeniedDetail",
+                default: "Allow Paste It in Privacy & Security → Paste from Other Apps so local and iPhone Handoff copies can be captured."
+            )
+        }
+    }
+
+    private var rowContent: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: symbolName)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(tintColor)
+                .frame(width: 30, height: 30)
+                .background(
+                    tintColor.opacity(0.14),
+                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                )
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(titleText)
+                    .font(.callout.weight(.medium))
+
+                Text(detailText)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 8)
+
+            if status == .ready {
+                Text(L10n.tr("settings.statusReady", default: "Ready"))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.green)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.green.opacity(0.14), in: Capsule())
+            } else {
+                Button(L10n.tr("privacy.openPasteboardPrivacy", default: "Allow Access…")) {
+                    PrivacySettingsView.openPasteboardPrivacySystemSettings()
+                }
+                .controlSize(.small)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private static func currentStatus() -> Status {
+        if #available(macOS 15.4, *) {
+            switch NSPasteboard.general.accessBehavior {
+            case .default, .alwaysAllow:
+                return .ready
+            case .ask:
+                return .ask
+            case .alwaysDeny:
+                return .denied
+            @unknown default:
+                return .ready
+            }
+        }
+        return .ready
     }
 }
 

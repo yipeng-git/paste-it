@@ -25114,6 +25114,876 @@
           }
         }
       }
+    },
+    "source.otherDevice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Another Device"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来自其他设备"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのデバイスから"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis un autre appareil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von anderem Gerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desde otro dispositivo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z innego urządzenia"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "來自其他裝置"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 기기에서 복사됨"
+          }
+        }
+      }
+    },
+    "privacy.universalClipboardSection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universal Clipboard (Handoff)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用剪贴板（接力）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ユニバーサルクリップボード（Handoff）"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presse-papiers universel (Handoff)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemeine Zwischenablage (Handoff)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portapapeles universal (Handoff)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniwersalny schowek (Handoff)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用剪貼簿（接力）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공통 클립보드(Handoff)"
+          }
+        }
+      }
+    },
+    "privacy.universalClipboardToggle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture Universal Clipboard from iPhone & iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录来自 iPhone 与 iPad 的通用剪贴板"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone・iPad からのユニバーサルクリップボードを記録"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturer le presse-papiers universel d’iPhone et iPad"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemeine Zwischenablage von iPhone & iPad erfassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturar el portapapeles universal de iPhone y iPad"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechwytuj Uniwersalny schowek z iPhone’a i iPada"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記錄來自 iPhone 與 iPad 的通用剪貼簿"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 및 iPad의 공통 클립보드 기록"
+          }
+        }
+      }
+    },
+    "privacy.universalClipboardHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires same Apple Account, Wi-Fi, Bluetooth, and Handoff on both devices."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需两台设备登录同一 Apple 账户，并开启 Wi-Fi、蓝牙与“接力”。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方のデバイスで同じ Apple アカウント、Wi-Fi、Bluetooth、Handoff が必要です。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nécessite le même compte Apple, le Wi-Fi, le Bluetooth et Handoff sur les deux appareils."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erfordert denselben Apple Account sowie WLAN, Bluetooth und Handoff auf beiden Geräten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requiere la misma cuenta de Apple, Wi-Fi, Bluetooth y Handoff en ambos dispositivos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymaga tego samego konta Apple, Wi-Fi, Bluetooth oraz Handoff na obu urządzeniach."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兩部裝置須登入相同 Apple 帳號，並開啟 Wi-Fi、藍牙與「接力」。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 기기에서 동일한 Apple 계정, Wi-Fi, Bluetooth 및 Handoff가 켜져 있어야 합니다."
+          }
+        }
+      }
+    },
+    "privacy.openHandoffSettings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop & Handoff…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隔空投送与接力…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop と Handoff…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop et Handoff…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop & Handoff…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop y Handoff…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop i Handoff…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop 與接力…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop 및 Handoff…"
+          }
+        }
+      }
+    },
+    "privacy.universalClipboardFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS delivers nearby iPhone and iPad copies via Continuity. When off, Paste It skips remote clipboard items without affecting native ⌘V in other apps."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 通过连续互通接收附近 iPhone 与 iPad 的复制内容。关闭后 Paste It 不再收录远端剪贴项，不影响其他应用的原生 ⌘V 粘贴。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS は連係機能で近くの iPhone・iPad のコピーを受信します。オフにすると遠隔項目を履歴から除外しますが、他アプリでの ⌘V ペーストには影響しません。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS transmet les copies d’iPhone et d’iPad à proximité via Continuité. Désactivé, Paste It ignore ces éléments sans affecter ⌘V dans les autres apps."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS überträgt Kopien von nahen iPhones und iPads per Integration. Wenn deaktiviert, überspringt Paste It entfernte Einträge, ohne ⌘V in anderen Apps zu beeinflussen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS recibe copias cercanas de iPhone y iPad mediante Continuidad. Si se desactiva, Paste It omite los elementos remotos sin afectar ⌘V en otras apps."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS odbiera kopie z pobliskiego iPhone’a i iPada przez ciągłość. Po wyłączeniu Paste It pomija zdalne elementy, nie wpływając na ⌘V w innych aplikacjach."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 透過接續互通接收附近 iPhone 與 iPad 的複製內容。關閉後 Paste It 不再收錄遠端項目，不影響其他 App 的原生 ⌘V 貼上。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS는 연속성 기능으로 근처 iPhone·iPad에서 복사한 항목을 전달합니다. 끄면 원격 항목을 기록하지 않으며 다른 앱의 기본 ⌘V 붙여넣기에는 영향을 주지 않습니다."
+          }
+        }
+      }
+    },
+    "privacy.pasteboardAccessReady": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clipboard reading is allowed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板读取已允许"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボードの読み取りは許可されています"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du presse-papiers autorisée"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf Zwischenablage erlaubt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lectura del portapapeles permitida"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczyt schowka jest dozwolony"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已允許讀取剪貼簿"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클립보드 읽기가 허용됨"
+          }
+        }
+      }
+    },
+    "privacy.pasteboardAccessReadyDetail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It can capture local copies and incoming Universal Clipboard items in the background."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It 可在后台正常捕获本机复制与通用剪贴板传入的内容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンドでローカルのコピーとユニバーサルクリップボードの項目を記録できます。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It peut capturer les copies locales et le presse-papiers universel en arrière-plan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It kann lokale Kopien und die Allgemeine Zwischenablage im Hintergrund erfassen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It puede capturar copias locales y del portapapeles universal en segundo plano."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It może przechwytywać w tle lokalne kopie oraz elementy Uniwersalnego schowka."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It 可在背景正常擷取本機複製與通用剪貼簿傳入的內容。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드에서 로컬 복사 항목과 공통 클립보드 항목을 정상적으로 기록할 수 있습니다."
+          }
+        }
+      }
+    },
+    "privacy.pasteboardAccessAsk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clipboard reading asks for confirmation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取剪贴板时每次均需确认"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボードの読み取りに毎回確認が必要です"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lecture du presse-papiers demande confirmation"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf Zwischenablage fragt nach Bestätigung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lectura del portapapeles pide confirmación"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczyt schowka wymaga potwierdzenia"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取剪貼簿時每次皆須確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클립보드 읽기 시 확인 요청됨"
+          }
+        }
+      }
+    },
+    "privacy.pasteboardAccessAskDetail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Always Allow for Paste It in Privacy & Security → Paste from Other Apps to avoid repeated prompts."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在「隐私与安全性 → 从其他 App 粘贴」中将 Paste It 设为“始终允许”，避免后台采集重复弹窗。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繰り返しの確認を防ぐには、「プライバシーとセキュリティ → ほかのアプリからペースト」で「常に許可」を選択してください。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez Toujours autoriser dans Confidentialité et sécurité → Coller depuis d’autres apps pour éviter les alertes répétées."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle unter Datenschutz & Sicherheit → Aus anderen Apps einsetzen „Immer erlauben“, um wiederholte Nachfragen zu vermeiden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige Permitir siempre en Privacidad y seguridad → Pegar desde otras apps para evitar avisos repetidos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz Zawsze pozwalaj w Prywatność i ochrona → Wklejanie z innych aplikacji, aby uniknąć powtarzających się pytań."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「隱私權與安全性 → 從其他 App 貼上」中將 Paste It 設為「永遠允許」，避免重複提示。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반복 알림을 방지하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 ‘항상 허용’으로 설정하세요."
+          }
+        }
+      }
+    },
+    "privacy.pasteboardAccessDenied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clipboard reading is blocked by macOS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 已阻止读取剪贴板"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS によりクリップボードの読み取りがブロックされています"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du presse-papiers bloquée par macOS"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf Zwischenablage von macOS blockiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lectura del portapapeles bloqueada por macOS"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczyt schowka jest zablokowany przez macOS"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 已封鎖剪貼簿讀取"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS에서 클립보드 읽기가 차단됨"
+          }
+        }
+      }
+    },
+    "privacy.pasteboardAccessDeniedDetail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Paste It in Privacy & Security → Paste from Other Apps so local and iPhone Handoff copies can be captured."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在「隐私与安全性 → 从其他 App 粘贴」中允许 Paste It，否则无法采集本机及 iPhone 接力复制内容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルおよび iPhone の Handoff コピーを記録するには、「プライバシーとセキュリティ → ほかのアプリからペースト」で許可してください。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez Paste It dans Confidentialité et sécurité → Coller depuis d’autres apps pour capturer les copies locales et Handoff."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube Paste It unter Datenschutz & Sicherheit → Aus anderen Apps einsetzen, damit lokale und iPhone-Handoff-Kopien erfasst werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite Paste It en Privacidad y seguridad → Pegar desde otras apps para capturar copias locales y de Handoff."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól Paste It w Prywatność i ochrona → Wklejanie z innych aplikacji, aby przechwytywać kopie lokalne i Handoff."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「隱私權與安全性 → 從其他 App 貼上」中允許 Paste It，以擷取本機與 iPhone 接力複製內容。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 및 iPhone Handoff 복사본을 기록하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 허용하세요."
+          }
+        }
+      }
+    },
+    "privacy.openPasteboardPrivacy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Access…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往允许…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスを許可…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlauben…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許存取…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접근 허용…"
+          }
+        }
+      }
+    },
+    "privacy.handoffDesyncTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Handoff needs a refresh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS“接力”服务需要刷新"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS の Handoff の再読み込みが必要です"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handoff macOS doit être actualisé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS-Handoff muss aktualisiert werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handoff de macOS necesita actualizarse"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handoff w macOS wymaga odświeżenia"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS「接力」服務需要重新整理"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS Handoff 새로고침 필요"
+          }
+        }
+      }
+    },
+    "privacy.handoffDesyncDetail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS restarted its clipboard service in the background, which pauses Mac → iPhone sync. Toggle Handoff off and back on in System Settings (or restart your Mac) to recover."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 曾重启底层剪贴板服务，会导致 Mac 复制到 iPhone 暂停同步。点击右侧打开系统设置，将“接力”关闭再重新开启（或重启 Mac）即可恢复。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS のクリップボードサービスが再起動されたため、Mac → iPhone の同期が一時停止しています。システム設定で Handoff を一度オフにして再度オンにするか、Mac を再起動してください。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a redémarré son service de presse-papiers en arrière-plan, ce qui interrompt la synchro Mac → iPhone. Désactivez puis réactivez Handoff dans Réglages Système (ou redémarrez le Mac)."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS hat den Zwischenablagedienst im Hintergrund neu gestartet, wodurch Mac → iPhone pausiert. Schalte Handoff in den Systemeinstellungen kurz aus und wieder ein (oder starte den Mac neu)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS reinició el servicio del portapapeles en segundo plano, pausando la sincronización Mac → iPhone. Desactiva y vuelve a activar Handoff en Ajustes del Sistema (o reinicia el Mac)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS uruchomił ponownie usługę schowka w tle, co wstrzymuje synchronizację Mac → iPhone. Wyłącz i włącz Handoff w Ustawieniach systemowych (lub uruchom ponownie Maca)."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 曾在背景重啟剪貼簿服務，會導致 Mac 複製到 iPhone 暫停同步。請在系統設定中將「接力」關閉再重新開啟（或重新啟動 Mac）即可恢復。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 클립보드 서비스가 백그라운드에서 재시작되어 Mac → iPhone 동기화가 일시 중지되었습니다. 시스템 설정에서 Handoff를 껐다가 다시 켜거나 Mac을 재시동하면 복구됩니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

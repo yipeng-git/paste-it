@@ -424,15 +424,20 @@ final class AppRuntime: NSObject {
             return false
         }
 
+        let accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
         // Keep the original rich clipboard so a later ⌘V is unchanged.
         let snapshot = pasteController.snapshotGeneralPasteboard()
-        guard pasteController.writePlainTextToGeneralPasteboard(plain, markTransient: true) else {
+        guard pasteController.writePlainTextToGeneralPasteboard(
+            plain,
+            markTransient: true,
+            currentHostOnly: accessibilityTrusted
+        ) else {
             Analytics.plainPaste(success: false, failReason: "empty")
             appState.setStatus("Nothing to paste as plain text")
             return false
         }
+        let writtenChangeCount = pasteController.currentChangeCount
 
-        let accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
         pasteStackController.suspendPasteIntercept()
         Task { @MainActor in
             defer { pasteStackController.resumePasteIntercept() }
@@ -453,7 +458,11 @@ final class AppRuntime: NSObject {
                 // 80ms settle → ⌘V → 300ms for the target app to read plain text.
                 await SystemPasteSynthesizer.pasteWrittenItem()
                 if let snapshot {
-                    _ = pasteController.restoreGeneralPasteboard(snapshot)
+                    _ = pasteController.restoreGeneralPasteboard(
+                        snapshot,
+                        onlyIfChangeCountMatches: writtenChangeCount,
+                        currentHostOnly: true
+                    )
                 }
                 Analytics.plainPaste(success: true, failReason: nil)
                 appState.setStatus("Pasted as plain text")

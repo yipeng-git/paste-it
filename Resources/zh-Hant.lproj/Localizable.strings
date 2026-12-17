@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "選擇要忽略的 App";
 "privacy.eventsBlurb" = "事件資料有助於改進 Paste It（啟用、面板使用、更新等）。啟用後會以匿名方式傳送至 PostHog。";
 "privacy.fullDisclosure" = "GitHub 上的完整說明";
+"privacy.handoffDesyncDetail" = "macOS 曾在背景重啟剪貼簿服務，會導致 Mac 複製到 iPhone 暫停同步。請在系統設定中將「接力」關閉再重新開啟（或重新啟動 Mac）即可恢復。";
+"privacy.handoffDesyncTitle" = "macOS「接力」服務需要重新整理";
 "privacy.ignoredApps" = "忽略的 App";
 "privacy.ignoredAppsFooter" = "這些 App 中的複製內容不會存入歷史記錄。適用於密碼管理工具等敏感 App。";
 "privacy.loadingApps" = "正在載入 App…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "本機 MCP 伺服器";
 "privacy.neverCollected" = "絕不收集";
 "privacy.noIgnoredApps" = "沒有忽略的 App";
+"privacy.openHandoffSettings" = "AirDrop 與接力…";
+"privacy.openPasteboardPrivacy" = "允許存取…";
+"privacy.pasteboardAccessAsk" = "讀取剪貼簿時每次皆須確認";
+"privacy.pasteboardAccessAskDetail" = "請在「隱私權與安全性 → 從其他 App 貼上」中將 Paste It 設為「永遠允許」，避免重複提示。";
+"privacy.pasteboardAccessDenied" = "macOS 已封鎖剪貼簿讀取";
+"privacy.pasteboardAccessDeniedDetail" = "請在「隱私權與安全性 → 從其他 App 貼上」中允許 Paste It，以擷取本機與 iPhone 接力複製內容。";
+"privacy.pasteboardAccessReady" = "已允許讀取剪貼簿";
+"privacy.pasteboardAccessReadyDetail" = "Paste It 可在背景正常擷取本機複製與通用剪貼簿傳入的內容。";
 "privacy.productEvents" = "產品事件";
 "privacy.protectedBlurb" = "來自 App 的敏感剪貼簿標記（例如密碼欄位、暫時剪貼內容）會自動忽略。";
 "privacy.protectedContent" = "受保護內容";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "移除 App";
 "privacy.search" = "搜尋";
 "privacy.shareAnalytics" = "分享匿名使用分析資料";
+"privacy.universalClipboardFooter" = "macOS 透過接續互通接收附近 iPhone 與 iPad 的複製內容。關閉後 Paste It 不再收錄遠端項目，不影響其他 App 的原生 ⌘V 貼上。";
+"privacy.universalClipboardHint" = "兩部裝置須登入相同 Apple 帳號，並開啟 Wi-Fi、藍牙與「接力」。";
+"privacy.universalClipboardSection" = "通用剪貼簿（接力）";
+"privacy.universalClipboardToggle" = "記錄來自 iPhone 與 iPad 的通用剪貼簿";
 "privacy.whatWeCollect" = "我們收集的資料";
 "removal.clearKeepSaved" = "清除歷史，保留釘選和檔案夾…";
 "removal.confirmCount" = "將永久刪除 %lld 項。此操作無法還原，並會結束先前的移除還原。";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "版本";
 "settings.whatsNew" = "新功能…";
 "settings.windowTitle" = "Paste It 設定";
+"source.otherDevice" = "來自其他裝置";
 "stack.accessibilityHint" = "請允許「輔助使用」，⌘V 才能推進堆疊";
 "stack.close" = "關閉貼上堆疊";
 "stack.closeHelp" = "關閉貼上堆疊 (⇧⌘C)";

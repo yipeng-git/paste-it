@@ -1338,6 +1338,66 @@ BATCH_CJK.update({
     "whatsNew.v4.tryLabButton": {
         "zh-Hant": "體驗 4 項進階技巧 →",
         "ko": "4가지 고급 기능 체험하기 →"
+    },
+    "source.otherDevice": {
+        "zh-Hant": "來自其他裝置",
+        "ko": "다른 기기에서 복사됨"
+    },
+    "privacy.universalClipboardSection": {
+        "zh-Hant": "通用剪貼簿（接力）",
+        "ko": "공통 클립보드(Handoff)"
+    },
+    "privacy.universalClipboardToggle": {
+        "zh-Hant": "記錄來自 iPhone 與 iPad 的通用剪貼簿",
+        "ko": "iPhone 및 iPad의 공통 클립보드 기록"
+    },
+    "privacy.universalClipboardHint": {
+        "zh-Hant": "兩部裝置須登入相同 Apple 帳號，並開啟 Wi-Fi、藍牙與「接力」。",
+        "ko": "두 기기에서 동일한 Apple 계정, Wi-Fi, Bluetooth 및 Handoff가 켜져 있어야 합니다."
+    },
+    "privacy.openHandoffSettings": {
+        "zh-Hant": "AirDrop 與接力…",
+        "ko": "AirDrop 및 Handoff…"
+    },
+    "privacy.universalClipboardFooter": {
+        "zh-Hant": "macOS 透過接續互通接收附近 iPhone 與 iPad 的複製內容。關閉後 Paste It 不再收錄遠端項目，不影響其他 App 的原生 ⌘V 貼上。",
+        "ko": "macOS는 연속성 기능으로 근처 iPhone·iPad에서 복사한 항목을 전달합니다. 끄면 원격 항목을 기록하지 않으며 다른 앱의 기본 ⌘V 붙여넣기에는 영향을 주지 않습니다."
+    },
+    "privacy.pasteboardAccessReady": {
+        "zh-Hant": "已允許讀取剪貼簿",
+        "ko": "클립보드 읽기가 허용됨"
+    },
+    "privacy.pasteboardAccessReadyDetail": {
+        "zh-Hant": "Paste It 可在背景正常擷取本機複製與通用剪貼簿傳入的內容。",
+        "ko": "백그라운드에서 로컬 복사 항목과 공통 클립보드 항목을 정상적으로 기록할 수 있습니다."
+    },
+    "privacy.pasteboardAccessAsk": {
+        "zh-Hant": "讀取剪貼簿時每次皆須確認",
+        "ko": "클립보드 읽기 시 확인 요청됨"
+    },
+    "privacy.pasteboardAccessAskDetail": {
+        "zh-Hant": "請在「隱私權與安全性 → 從其他 App 貼上」中將 Paste It 設為「永遠允許」，避免重複提示。",
+        "ko": "반복 알림을 방지하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 ‘항상 허용’으로 설정하세요."
+    },
+    "privacy.pasteboardAccessDenied": {
+        "zh-Hant": "macOS 已封鎖剪貼簿讀取",
+        "ko": "macOS에서 클립보드 읽기가 차단됨"
+    },
+    "privacy.pasteboardAccessDeniedDetail": {
+        "zh-Hant": "請在「隱私權與安全性 → 從其他 App 貼上」中允許 Paste It，以擷取本機與 iPhone 接力複製內容。",
+        "ko": "로컬 및 iPhone Handoff 복사본을 기록하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 허용하세요."
+    },
+    "privacy.openPasteboardPrivacy": {
+        "zh-Hant": "允許存取…",
+        "ko": "접근 허용…"
+    },
+    "privacy.handoffDesyncTitle": {
+        "zh-Hant": "macOS「接力」服務需要重新整理",
+        "ko": "macOS Handoff 새로고침 필요"
+    },
+    "privacy.handoffDesyncDetail": {
+        "zh-Hant": "macOS 曾在背景重啟剪貼簿服務，會導致 Mac 複製到 iPhone 暫停同步。請在系統設定中將「接力」關閉再重新開啟（或重新啟動 Mac）即可恢復。",
+        "ko": "macOS 클립보드 서비스가 백그라운드에서 재시작되어 Mac → iPhone 동기화가 일시 중지되었습니다. 시스템 설정에서 Handoff를 껐다가 다시 켜거나 Mac을 재시동하면 복구됩니다."
     }
 })
 

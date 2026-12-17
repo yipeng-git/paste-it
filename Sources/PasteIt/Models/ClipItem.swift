@@ -108,7 +108,19 @@ final class ClipItem: Identifiable {
     }
 
     var attachmentPaths: Set<String> {
-        Set([blobRelativePath, thumbnailRelativePath, linkIconRelativePath, linkImageRelativePath].compactMap { $0 })
+        var paths = Set([blobRelativePath, thumbnailRelativePath, linkIconRelativePath, linkImageRelativePath].compactMap { $0 })
+        if primaryType == .file, let raw = fileURLString {
+            for line in raw.split(whereSeparator: \.isNewline) {
+                guard let url = URL(string: String(line)), url.isFileURL else { continue }
+                let components = url.standardizedFileURL.pathComponents
+                if let blobsIndex = components.lastIndex(of: "Blobs"),
+                   blobsIndex + 2 == components.count - 1,
+                   UUID(uuidString: components[blobsIndex + 1]) != nil {
+                    paths.insert("Blobs/\(components[blobsIndex + 1])/\(components[blobsIndex + 2])")
+                }
+            }
+        }
+        return paths
     }
 
     var primaryType: ClipType {

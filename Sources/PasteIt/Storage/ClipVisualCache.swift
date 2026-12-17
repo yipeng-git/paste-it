@@ -95,6 +95,11 @@ final class ClipVisualCache {
         if let cached = sourceIconByBundle.object(forKey: key) {
             return cached
         }
+        if bundleID == UniversalClipboardSupport.remoteSourceIdentifier {
+            let badge = Self.makeUniversalClipboardBadgeIcon()
+            sourceIconByBundle.setObject(badge, forKey: key, cost: 64 * 64 * 4)
+            return badge
+        }
         guard let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else {
             return nil
         }
@@ -102,6 +107,43 @@ final class ClipVisualCache {
         icon.size = NSSize(width: 64, height: 64)
         sourceIconByBundle.setObject(icon, forKey: key, cost: estimatedCost(for: icon))
         return icon
+    }
+
+    private static func makeUniversalClipboardBadgeIcon() -> NSImage {
+        let size = NSSize(width: 64, height: 64)
+        let image = NSImage(size: size, flipped: false) { rect in
+            let path = NSBezierPath(roundedRect: rect, xRadius: 14, yRadius: 14)
+            let gradient = NSGradient(
+                starting: NSColor(srgbRed: 0.16, green: 0.52, blue: 0.96, alpha: 1.0),
+                ending: NSColor(srgbRed: 0.24, green: 0.72, blue: 0.98, alpha: 1.0)
+            )
+            gradient?.draw(in: path, angle: -90)
+
+            let symbol = NSImage(
+                systemSymbolName: "laptopcomputer.and.iphone",
+                accessibilityDescription: nil
+            ) ?? NSImage(
+                systemSymbolName: "icloud.and.arrow.down",
+                accessibilityDescription: nil
+            )
+            if let symbol {
+                let config = NSImage.SymbolConfiguration(pointSize: 28, weight: .semibold)
+                    .applying(.init(hierarchicalColor: .white))
+                if let configured = symbol.withSymbolConfiguration(config) {
+                    let symSize = configured.size
+                    let drawRect = NSRect(
+                        x: (rect.width - symSize.width) / 2,
+                        y: (rect.height - symSize.height) / 2,
+                        width: symSize.width,
+                        height: symSize.height
+                    )
+                    configured.draw(in: drawRect)
+                }
+            }
+            return true
+        }
+        image.isTemplate = false
+        return image
     }
 
     /// Banner color is type-based (Link / Image / Text), not sampled from the app icon.

@@ -257,6 +257,8 @@
 "privacy.chooseAppPanel" = "选择要忽略的应用";
 "privacy.eventsBlurb" = "事件数据有助于改进 Paste It（激活、面板使用、更新等）。启用后匿名发送至 PostHog。";
 "privacy.fullDisclosure" = "GitHub 上的完整说明";
+"privacy.handoffDesyncDetail" = "macOS 曾重启底层剪贴板服务，会导致 Mac 复制到 iPhone 暂停同步。点击右侧打开系统设置，将“接力”关闭再重新开启（或重启 Mac）即可恢复。";
+"privacy.handoffDesyncTitle" = "macOS“接力”服务需要刷新";
 "privacy.ignoredApps" = "忽略的应用";
 "privacy.ignoredAppsFooter" = "这些应用中的复制内容不会保存到历史。适用于密码管理器等敏感应用。";
 "privacy.loadingApps" = "正在加载应用…";
@@ -267,6 +269,14 @@
 "privacy.mcpSection" = "本地 MCP 服务";
 "privacy.neverCollected" = "永不收集";
 "privacy.noIgnoredApps" = "没有忽略的应用";
+"privacy.openHandoffSettings" = "隔空投送与接力…";
+"privacy.openPasteboardPrivacy" = "前往允许…";
+"privacy.pasteboardAccessAsk" = "读取剪贴板时每次均需确认";
+"privacy.pasteboardAccessAskDetail" = "请在「隐私与安全性 → 从其他 App 粘贴」中将 Paste It 设为“始终允许”，避免后台采集重复弹窗。";
+"privacy.pasteboardAccessDenied" = "macOS 已阻止读取剪贴板";
+"privacy.pasteboardAccessDeniedDetail" = "请在「隐私与安全性 → 从其他 App 粘贴」中允许 Paste It，否则无法采集本机及 iPhone 接力复制内容。";
+"privacy.pasteboardAccessReady" = "剪贴板读取已允许";
+"privacy.pasteboardAccessReadyDetail" = "Paste It 可在后台正常捕获本机复制与通用剪贴板传入的内容。";
 "privacy.productEvents" = "产品事件";
 "privacy.protectedBlurb" = "来自应用的敏感剪贴板标记（如密码字段和临时剪贴）会自动忽略。";
 "privacy.protectedContent" = "受保护内容";
@@ -275,6 +285,10 @@
 "privacy.removeApp" = "移除应用";
 "privacy.search" = "搜索";
 "privacy.shareAnalytics" = "分享匿名使用分析";
+"privacy.universalClipboardFooter" = "macOS 通过连续互通接收附近 iPhone 与 iPad 的复制内容。关闭后 Paste It 不再收录远端剪贴项，不影响其他应用的原生 ⌘V 粘贴。";
+"privacy.universalClipboardHint" = "需两台设备登录同一 Apple 账户，并开启 Wi-Fi、蓝牙与“接力”。";
+"privacy.universalClipboardSection" = "通用剪贴板（接力）";
+"privacy.universalClipboardToggle" = "记录来自 iPhone 与 iPad 的通用剪贴板";
 "privacy.whatWeCollect" = "我们收集的内容";
 "removal.clearKeepSaved" = "清空历史，保留置顶和文件夹…";
 "removal.confirmCount" = "将永久删除 %lld 项。此操作无法撤销，并会结束之前的移除撤销。";
@@ -372,6 +386,7 @@
 "settings.versionLabel" = "版本";
 "settings.whatsNew" = "新功能…";
 "settings.windowTitle" = "Paste It 设置";
+"source.otherDevice" = "来自其他设备";
 "stack.accessibilityHint" = "请允许辅助功能权限，以便 ⌘V 可推进堆栈";
 "stack.close" = "关闭粘贴堆栈";
 "stack.closeHelp" = "关闭粘贴堆栈 (⇧⌘C)";

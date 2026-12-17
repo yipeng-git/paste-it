@@ -49,6 +49,7 @@ final class BlobStore: @unchecked Sendable {
             let canonical = fileURL.standardizedFileURL.resolvingSymlinksInPath().path
             guard !protected.contains(canonical) else { continue }
             try? fileManager.removeItem(at: fileURL)
+            removeEmptyBlobParentIfNeeded(of: fileURL)
         }
     }
 
@@ -76,6 +77,69 @@ final class BlobStore: @unchecked Sendable {
         let url = blobsURL.appendingPathComponent(fileName)
         try data.write(to: url, options: [.atomic])
         return relativePath(for: url)
+    }
+
+    enum StagedFileCopyOutcome {
+        case copied(relativePath: String, storedURL: URL, containerURL: URL, contentSHA256: String)
+        case incompleteOrMissing
+        case skippedNonRegularOrOversize
+    }
+
+    /// Copies an ephemeral regular file (such as a `useractivityd` Universal Clipboard staging file)
+    /// into `Blobs/<UUID>/<sanitizedFileName>` so history paste survives system temp cleanup.
+    func storeStagedFileOutcome(
+        from sourceURL: URL,
+        sanitizedFileName: String,
+        id: UUID = UUID(),
+        maxBytes: Int64 = 64 * 1024 * 1024
+    ) -> StagedFileCopyOutcome {
+        guard sourceURL.isFileURL else { return .skippedNonRegularOrOversize }
+        guard fileManager.fileExists(atPath: sourceURL.path) else {
+            return .incompleteOrMissing
+        }
+        guard let values = try? sourceURL.resourceValues(
+            forKeys: [.isRegularFileKey, .isDirectoryKey, .isSymbolicLinkKey, .fileSizeKey]
+        ) else {
+            return .incompleteOrMissing
+        }
+        if values.isSymbolicLink == true || values.isDirectory == true || values.isRegularFile != true {
+            return .skippedNonRegularOrOversize
+        }
+        let byteCount = Int64(values.fileSize ?? 0)
+        // A 0-byte file in `shared-pasteboard` typically means `useractivityd` created the target
+        // placeholder and is still writing AWDL bytes; retry rather than storing the ephemeral URL.
+        if byteCount <= 0 {
+            return .incompleteOrMissing
+        }
+        if byteCount > maxBytes {
+            return .skippedNonRegularOrOversize
+        }
+
+        createDirectories()
+        let containerURL = blobsURL.appendingPathComponent(id.uuidString, isDirectory: true)
+        do {
+            try fileManager.createDirectory(at: containerURL, withIntermediateDirectories: true)
+            let destinationURL = containerURL.appendingPathComponent(sanitizedFileName, isDirectory: false)
+            if fileManager.fileExists(atPath: destinationURL.path) {
+                try fileManager.removeItem(at: destinationURL)
+            }
+            try fileManager.copyItem(at: sourceURL, to: destinationURL)
+            let mapped = try Data(contentsOf: destinationURL, options: .mappedIfSafe)
+            guard !mapped.isEmpty else {
+                try? fileManager.removeItem(at: containerURL)
+                return .incompleteOrMissing
+            }
+            let digest = DataHashing.sha256(mapped)
+            return .copied(
+                relativePath: relativePath(for: destinationURL),
+                storedURL: destinationURL,
+                containerURL: containerURL,
+                contentSHA256: digest
+            )
+        } catch {
+            try? fileManager.removeItem(at: containerURL)
+            return .incompleteOrMissing
+        }
     }
 
     /// Stores a thumbnail via ImageIO and returns the relative path plus source pixel size.
@@ -159,16 +223,25 @@ final class BlobStore: @unchecked Sendable {
 
     func prune(maxMegabytes: Int) {
         let limitBytes = maxMegabytes * 1024 * 1024
-        let urls = ((try? fileManager.contentsOfDirectory(
+        guard let enumerator = fileManager.enumerator(
             at: blobsURL,
-            includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey]
-        )) ?? [])
-        let files = urls.compactMap { url -> (URL, Date, Int)? in
-            guard let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey]) else {
-                return nil
-            }
-            return (url, values.contentModificationDate ?? .distantPast, values.fileSize ?? 0)
+            includingPropertiesForKeys: [.isRegularFileKey, .contentModificationDateKey, .fileSizeKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return
         }
+
+        var files: [(URL, Date, Int)] = []
+        for case let url as URL in enumerator {
+            guard let values = try? url.resourceValues(
+                forKeys: [.isRegularFileKey, .contentModificationDateKey, .fileSizeKey]
+            ),
+            values.isRegularFile == true else {
+                continue
+            }
+            files.append((url, values.contentModificationDate ?? .distantPast, values.fileSize ?? 0))
+        }
+
         let total = files.reduce(0) { $0 + $1.2 }
         guard total > limitBytes else { return }
 
@@ -178,14 +251,33 @@ final class BlobStore: @unchecked Sendable {
             protectionLock.lock()
             let canonical = file.0.standardizedFileURL.resolvingSymlinksInPath().path
             let isProtected = undoProtectedPaths.contains(canonical) || savedProtectedPaths.contains(canonical)
+            var removed = false
             if !isProtected {
                 do {
                     try fileManager.removeItem(at: file.0)
                     runningTotal -= file.2
+                    removed = true
                 } catch { /* Retry cleanup later; do not count a failed removal. */ }
             }
             protectionLock.unlock()
+            if removed {
+                removeEmptyBlobParentIfNeeded(of: file.0)
+            }
             if runningTotal <= limitBytes { break }
+        }
+    }
+
+    private func removeEmptyBlobParentIfNeeded(of fileURL: URL) {
+        let parent = fileURL.deletingLastPathComponent()
+        let canonicalParent = parent.standardizedFileURL.resolvingSymlinksInPath().path
+        let canonicalBlobs = blobsURL.standardizedFileURL.resolvingSymlinksInPath().path
+        guard canonicalParent != canonicalBlobs,
+              canonicalParent.hasPrefix(canonicalBlobs + "/") else {
+            return
+        }
+        if let remaining = try? fileManager.contentsOfDirectory(atPath: parent.path),
+           remaining.isEmpty {
+            try? fileManager.removeItem(at: parent)
         }
     }
 

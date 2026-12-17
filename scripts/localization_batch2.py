@@ -1930,6 +1930,96 @@ BATCH2.update({
         "de": "Profi-Labor ausprobieren →",
         "es": "Probar laboratorio avanzado →",
         "pl": "Wypróbuj laboratorium →"
+    },
+    "source.otherDevice": {
+        "fr": "Depuis un autre appareil",
+        "de": "Von anderem Gerät",
+        "es": "Desde otro dispositivo",
+        "pl": "Z innego urządzenia"
+    },
+    "privacy.universalClipboardSection": {
+        "fr": "Presse-papiers universel (Handoff)",
+        "de": "Allgemeine Zwischenablage (Handoff)",
+        "es": "Portapapeles universal (Handoff)",
+        "pl": "Uniwersalny schowek (Handoff)"
+    },
+    "privacy.universalClipboardToggle": {
+        "fr": "Capturer le presse-papiers universel d’iPhone et iPad",
+        "de": "Allgemeine Zwischenablage von iPhone & iPad erfassen",
+        "es": "Capturar el portapapeles universal de iPhone y iPad",
+        "pl": "Przechwytuj Uniwersalny schowek z iPhone’a i iPada"
+    },
+    "privacy.universalClipboardHint": {
+        "fr": "Nécessite le même compte Apple, le Wi-Fi, le Bluetooth et Handoff sur les deux appareils.",
+        "de": "Erfordert denselben Apple Account sowie WLAN, Bluetooth und Handoff auf beiden Geräten.",
+        "es": "Requiere la misma cuenta de Apple, Wi-Fi, Bluetooth y Handoff en ambos dispositivos.",
+        "pl": "Wymaga tego samego konta Apple, Wi-Fi, Bluetooth oraz Handoff na obu urządzeniach."
+    },
+    "privacy.openHandoffSettings": {
+        "fr": "AirDrop et Handoff…",
+        "de": "AirDrop & Handoff…",
+        "es": "AirDrop y Handoff…",
+        "pl": "AirDrop i Handoff…"
+    },
+    "privacy.universalClipboardFooter": {
+        "fr": "macOS transmet les copies d’iPhone et d’iPad à proximité via Continuité. Désactivé, Paste It ignore ces éléments sans affecter ⌘V dans les autres apps.",
+        "de": "macOS überträgt Kopien von nahen iPhones und iPads per Integration. Wenn deaktiviert, überspringt Paste It entfernte Einträge, ohne ⌘V in anderen Apps zu beeinflussen.",
+        "es": "macOS recibe copias cercanas de iPhone y iPad mediante Continuidad. Si se desactiva, Paste It omite los elementos remotos sin afectar ⌘V en otras apps.",
+        "pl": "macOS odbiera kopie z pobliskiego iPhone’a i iPada przez ciągłość. Po wyłączeniu Paste It pomija zdalne elementy, nie wpływając na ⌘V w innych aplikacjach."
+    },
+    "privacy.pasteboardAccessReady": {
+        "fr": "Lecture du presse-papiers autorisée",
+        "de": "Zugriff auf Zwischenablage erlaubt",
+        "es": "Lectura del portapapeles permitida",
+        "pl": "Odczyt schowka jest dozwolony"
+    },
+    "privacy.pasteboardAccessReadyDetail": {
+        "fr": "Paste It peut capturer les copies locales et le presse-papiers universel en arrière-plan.",
+        "de": "Paste It kann lokale Kopien und die Allgemeine Zwischenablage im Hintergrund erfassen.",
+        "es": "Paste It puede capturar copias locales y del portapapeles universal en segundo plano.",
+        "pl": "Paste It może przechwytywać w tle lokalne kopie oraz elementy Uniwersalnego schowka."
+    },
+    "privacy.pasteboardAccessAsk": {
+        "fr": "La lecture du presse-papiers demande confirmation",
+        "de": "Zugriff auf Zwischenablage fragt nach Bestätigung",
+        "es": "La lectura del portapapeles pide confirmación",
+        "pl": "Odczyt schowka wymaga potwierdzenia"
+    },
+    "privacy.pasteboardAccessAskDetail": {
+        "fr": "Choisissez Toujours autoriser dans Confidentialité et sécurité → Coller depuis d’autres apps pour éviter les alertes répétées.",
+        "de": "Wähle unter Datenschutz & Sicherheit → Aus anderen Apps einsetzen „Immer erlauben“, um wiederholte Nachfragen zu vermeiden.",
+        "es": "Elige Permitir siempre en Privacidad y seguridad → Pegar desde otras apps para evitar avisos repetidos.",
+        "pl": "Wybierz Zawsze pozwalaj w Prywatność i ochrona → Wklejanie z innych aplikacji, aby uniknąć powtarzających się pytań."
+    },
+    "privacy.pasteboardAccessDenied": {
+        "fr": "Lecture du presse-papiers bloquée par macOS",
+        "de": "Zugriff auf Zwischenablage von macOS blockiert",
+        "es": "Lectura del portapapeles bloqueada por macOS",
+        "pl": "Odczyt schowka jest zablokowany przez macOS"
+    },
+    "privacy.pasteboardAccessDeniedDetail": {
+        "fr": "Autorisez Paste It dans Confidentialité et sécurité → Coller depuis d’autres apps pour capturer les copies locales et Handoff.",
+        "de": "Erlaube Paste It unter Datenschutz & Sicherheit → Aus anderen Apps einsetzen, damit lokale und iPhone-Handoff-Kopien erfasst werden.",
+        "es": "Permite Paste It en Privacidad y seguridad → Pegar desde otras apps para capturar copias locales y de Handoff.",
+        "pl": "Zezwól Paste It w Prywatność i ochrona → Wklejanie z innych aplikacji, aby przechwytywać kopie lokalne i Handoff."
+    },
+    "privacy.openPasteboardPrivacy": {
+        "fr": "Autoriser…",
+        "de": "Erlauben…",
+        "es": "Permitir…",
+        "pl": "Zezwól…"
+    },
+    "privacy.handoffDesyncTitle": {
+        "fr": "Handoff macOS doit être actualisé",
+        "de": "macOS-Handoff muss aktualisiert werden",
+        "es": "Handoff de macOS necesita actualizarse",
+        "pl": "Handoff w macOS wymaga odświeżenia"
+    },
+    "privacy.handoffDesyncDetail": {
+        "fr": "macOS a redémarré son service de presse-papiers en arrière-plan, ce qui interrompt la synchro Mac → iPhone. Désactivez puis réactivez Handoff dans Réglages Système (ou redémarrez le Mac).",
+        "de": "macOS hat den Zwischenablagedienst im Hintergrund neu gestartet, wodurch Mac → iPhone pausiert. Schalte Handoff in den Systemeinstellungen kurz aus und wieder ein (oder starte den Mac neu).",
+        "es": "macOS reinició el servicio del portapapeles en segundo plano, pausando la sincronización Mac → iPhone. Desactiva y vuelve a activar Handoff en Ajustes del Sistema (o reinicia el Mac).",
+        "pl": "macOS uruchomił ponownie usługę schowka w tle, co wstrzymuje synchronizację Mac → iPhone. Wyłącz i włącz Handoff w Ustawieniach systemowych (lub uruchom ponownie Maca)."
     }
 })
 
