@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "アクセシビリティ不要でクリップボードにコピーし、手動で ⌘V を押します。";
 "settings.defaultBadge" = "既定";
 "settings.featureGuide" = "機能ガイド…";
+"settings.githubSubtitle" = "MIT ライセンス · Star で応援や不具合の報告";
+"settings.githubTitle" = "GitHub でオープンソース公開";
 "settings.group.advanced" = "詳細設定";
 "settings.group.capture" = "キャプチャ";
 "settings.group.cleanup" = "履歴の削除";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "コピーした順番どおりにペーストします。フォーム入力に最適です。";
 "settings.stackFootnote" = "⇧⌘C でペーストスタックを開閉。スタックに項目がある間、任意のアプリで ⌘V が次をペーストします（アクセシビリティが必要）。実行時の操作はスタックパネルと ⋯ メニューにあります。";
 "settings.stackLifoCardSubtitle" = "直近にコピーした項目から逆順でペーストします。";
+"settings.starOnGitHub" = "GitHub で Star";
 "settings.statusReady" = "有効";
 "settings.storageAttachments" = "添付ファイル";
 "settings.storageDatabase" = "テキストと索引";

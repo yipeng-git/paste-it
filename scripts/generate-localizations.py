@@ -1813,6 +1813,21 @@ STRINGS.update({
         "en": "Move Paste It to your Applications folder to enable Launch at Login and automatic updates.",
         "zh-Hans": "将 Paste It 移入“应用程序”文件夹后即可启用开机自启与自动更新。",
         "ja": "ログイン時に開く機能と自動アップデートを有効にするには、Paste It を「アプリケーション」フォルダに移動してください。"
+    },
+    "settings.githubTitle": {
+        "en": "Open Source on GitHub",
+        "zh-Hans": "在 GitHub 上开源",
+        "ja": "GitHub でオープンソース公開"
+    },
+    "settings.githubSubtitle": {
+        "en": "MIT License · Star the repo or report an issue",
+        "zh-Hans": "MIT 许可证 · 欢迎点亮 Star 或反馈问题",
+        "ja": "MIT ライセンス · Star で応援や不具合の報告"
+    },
+    "settings.starOnGitHub": {
+        "en": "Star on GitHub",
+        "zh-Hans": "在 GitHub 点 Star",
+        "ja": "GitHub で Star"
     }
 })
 

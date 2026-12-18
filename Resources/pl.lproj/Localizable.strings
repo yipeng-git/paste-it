@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "Kopiuje do schowka bez Dostępności; naciśnij ⌘V samodzielnie.";
 "settings.defaultBadge" = "Domyślne";
 "settings.featureGuide" = "Przewodnik po funkcjach…";
+"settings.githubSubtitle" = "Licencja MIT · Dodaj gwiazdkę lub zgłoś problem";
+"settings.githubTitle" = "Open source na GitHubie";
 "settings.group.advanced" = "Zaawansowane";
 "settings.group.capture" = "Przechwytywanie";
 "settings.group.cleanup" = "Czyszczenie historii";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "Wkleja w kolejności kopiowania — idealne do formularzy.";
 "settings.stackFootnote" = "⇧⌘C otwiera lub zamyka stos wklejania. Gdy ma elementy, ⌘V w dowolnej aplikacji wkleja następny (wymagana dostępność). Sterowanie w panelu Stos i menu ⋯.";
 "settings.stackLifoCardSubtitle" = "Wkleja najpierw najnowszy element, cofając się po stosie.";
+"settings.starOnGitHub" = "Gwiazdka na GitHubie";
 "settings.statusReady" = "Gotowe";
 "settings.storageAttachments" = "Załączniki";
 "settings.storageDatabase" = "Tekst i indeks";

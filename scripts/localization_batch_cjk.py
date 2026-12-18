@@ -1426,6 +1426,18 @@ BATCH_CJK.update({
     "settings.launchAtLoginMoveHint": {
         "zh-Hant": "將 Paste It 移至「應用程式」檔案夾後即可啟用登入時打開與自動更新。",
         "ko": "로그인 시 실행과 자동 업데이트를 사용하려면 Paste It을 ‘응용 프로그램’ 폴더로 이동하세요."
+    },
+    "settings.githubTitle": {
+        "zh-Hant": "在 GitHub 上開源",
+        "ko": "GitHub 오픈소스 프로젝트"
+    },
+    "settings.githubSubtitle": {
+        "zh-Hant": "MIT 授權條款 · 歡迎點亮 Star 或回報問題",
+        "ko": "MIT 라이선스 · Star로 응원하거나 이슈 제보"
+    },
+    "settings.starOnGitHub": {
+        "zh-Hant": "在 GitHub 點 Star",
+        "ko": "GitHub에서 Star"
     }
 })
 

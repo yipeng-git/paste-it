@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "Copie dans le presse-papiers sans Accessibilité ; appuyez sur ⌘V.";
 "settings.defaultBadge" = "Par défaut";
 "settings.featureGuide" = "Guide des fonctionnalités…";
+"settings.githubSubtitle" = "Licence MIT · Ajoutez une étoile ou signalez un problème";
+"settings.githubTitle" = "Open source sur GitHub";
 "settings.group.advanced" = "Avancé";
 "settings.group.capture" = "Capture";
 "settings.group.cleanup" = "Nettoyage de l’historique";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "Colle dans l’ordre de copie — idéal pour remplir des formulaires.";
 "settings.stackFootnote" = "⇧⌘C ouvre ou ferme la pile de collage. Tant qu'elle contient des éléments, ⌘V dans une app colle le suivant (accessibilité requise). Les contrôles sont dans le panneau Pile et le menu ⋯.";
 "settings.stackLifoCardSubtitle" = "Colle d’abord la copie la plus récente puis remonte la pile.";
+"settings.starOnGitHub" = "Star sur GitHub";
 "settings.statusReady" = "Actif";
 "settings.storageAttachments" = "Pièces jointes";
 "settings.storageDatabase" = "Texte et index";

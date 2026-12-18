@@ -713,3 +713,46 @@ struct SidebarStatusFooterView: View {
         .padding(.top, 6)
     }
 }
+
+// MARK: - GitHub Mark Shape
+
+struct GitHubMarkShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let scale = min(rect.width, rect.height) / 16.0
+        let ox = rect.minX + (rect.width - 16.0 * scale) * 0.5
+        let oy = rect.minY + (rect.height - 16.0 * scale) * 0.5
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: ox + x * scale, y: oy + y * scale)
+        }
+
+        var p = Path()
+        p.move(to: pt(8.00, 0.00))
+        p.addCurve(to: pt(0.00, 8.00), control1: pt(3.58, 0.00), control2: pt(0.00, 3.58))
+        p.addCurve(to: pt(5.47, 15.59), control1: pt(0.00, 11.54), control2: pt(2.29, 14.53))
+        p.addCurve(to: pt(6.02, 15.21), control1: pt(5.87, 15.66), control2: pt(6.02, 15.42))
+        p.addCurve(to: pt(6.01, 13.72), control1: pt(6.02, 15.02), control2: pt(6.01, 14.39))
+        p.addCurve(to: pt(3.32, 12.78), control1: pt(4.00, 14.09), control2: pt(3.48, 13.23))
+        p.addCurve(to: pt(2.50, 11.65), control1: pt(3.23, 12.55), control2: pt(2.84, 11.84))
+        p.addCurve(to: pt(2.49, 11.12), control1: pt(2.22, 11.50), control2: pt(1.82, 11.13))
+        p.addCurve(to: pt(3.72, 11.94), control1: pt(3.12, 11.11), control2: pt(3.57, 11.70))
+        p.addCurve(to: pt(6.05, 12.60), control1: pt(4.44, 13.15), control2: pt(5.59, 12.81))
+        p.addCurve(to: pt(6.56, 11.53), control1: pt(6.12, 12.08), control2: pt(6.33, 11.73))
+        p.addCurve(to: pt(2.92, 7.58), control1: pt(4.78, 11.33), control2: pt(2.92, 10.64))
+        p.addCurve(to: pt(3.74, 5.43), control1: pt(2.92, 6.71), control2: pt(3.23, 5.99))
+        p.addCurve(to: pt(3.82, 3.31), control1: pt(3.66, 5.23), control2: pt(3.38, 4.41))
+        p.addCurve(to: pt(6.02, 4.13), control1: pt(3.82, 3.31), control2: pt(4.49, 3.10))
+        p.addCurve(to: pt(8.02, 3.86), control1: pt(6.66, 3.95), control2: pt(7.34, 3.86))
+        p.addCurve(to: pt(10.02, 4.13), control1: pt(8.70, 3.86), control2: pt(9.38, 3.95))
+        p.addCurve(to: pt(12.22, 3.31), control1: pt(11.55, 3.09), control2: pt(12.22, 3.31))
+        p.addCurve(to: pt(12.30, 5.43), control1: pt(12.66, 4.41), control2: pt(12.38, 5.23))
+        p.addCurve(to: pt(13.12, 7.58), control1: pt(12.81, 5.99), control2: pt(13.12, 6.70))
+        p.addCurve(to: pt(9.47, 11.53), control1: pt(13.12, 10.65), control2: pt(11.25, 11.33))
+        p.addCurve(to: pt(10.01, 13.01), control1: pt(9.76, 11.78), control2: pt(10.01, 12.26))
+        p.addCurve(to: pt(10.00, 15.21), control1: pt(10.01, 14.08), control2: pt(10.00, 14.94))
+        p.addCurve(to: pt(10.55, 15.59), control1: pt(10.00, 15.42), control2: pt(10.15, 15.67))
+        p.addCurve(to: pt(16.00, 8.00), control1: pt(13.71, 14.53), control2: pt(16.00, 11.54))
+        p.addCurve(to: pt(8.00, 0.00), control1: pt(16.00, 3.58), control2: pt(12.42, 0.00))
+        p.closeSubpath()
+        return p
+    }
+}

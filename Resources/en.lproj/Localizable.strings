@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "Writes to the clipboard without Accessibility; press ⌘V yourself.";
 "settings.defaultBadge" = "Default";
 "settings.featureGuide" = "Feature Guide…";
+"settings.githubSubtitle" = "MIT License · Star the repo or report an issue";
+"settings.githubTitle" = "Open Source on GitHub";
 "settings.group.advanced" = "Advanced";
 "settings.group.capture" = "Capture";
 "settings.group.cleanup" = "History Cleanup";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "Pastes in the order you copied — ideal for filling multi-field forms.";
 "settings.stackFootnote" = "⇧⌘C opens or closes Paste Stack. While the stack has items, ⌘V in any app pastes the next one (Accessibility required). Runtime controls live in the Stack panel and the ⋯ menu.";
 "settings.stackLifoCardSubtitle" = "Pastes your most recent copy first, stepping backward through the stack.";
+"settings.starOnGitHub" = "Star on GitHub";
 "settings.statusReady" = "Ready";
 "settings.storageAttachments" = "Attachments";
 "settings.storageDatabase" = "Text & Index";

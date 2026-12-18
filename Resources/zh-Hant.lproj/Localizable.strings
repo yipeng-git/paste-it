@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "無須輔助使用權限，僅寫入剪貼簿後由你手動按 ⌘V。";
 "settings.defaultBadge" = "預設";
 "settings.featureGuide" = "功能指南…";
+"settings.githubSubtitle" = "MIT 授權條款 · 歡迎點亮 Star 或回報問題";
+"settings.githubTitle" = "在 GitHub 上開源";
 "settings.group.advanced" = "進階設定";
 "settings.group.capture" = "剪貼簿擷取";
 "settings.group.cleanup" = "清理記錄";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "依複製的先後順序逐一貼上，最適合連續填寫表單。";
 "settings.stackFootnote" = "⇧⌘C 可打開或關閉貼上堆疊。堆疊中有內容時，在任意 App 中按 ⌘V 會貼上下一項（需要「輔助使用」）。執行時控制項位於堆疊面板與 ⋯ 選單。";
 "settings.stackLifoCardSubtitle" = "優先貼上最新複製的項目，從堆疊頂端往後依序回退。";
+"settings.starOnGitHub" = "在 GitHub 點 Star";
 "settings.statusReady" = "已就緒";
 "settings.storageAttachments" = "原圖與檔案";
 "settings.storageDatabase" = "文字與索引";

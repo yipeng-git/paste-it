@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "Kopiert ohne Bedienungshilfen in die Zwischenablage; selbst ⌘V drücken.";
 "settings.defaultBadge" = "Standard";
 "settings.featureGuide" = "Funktionsübersicht…";
+"settings.githubSubtitle" = "MIT-Lizenz · Gib dem Repo einen Stern oder melde ein Problem";
+"settings.githubTitle" = "Open Source auf GitHub";
 "settings.group.advanced" = "Erweitert";
 "settings.group.capture" = "Erfassung";
 "settings.group.cleanup" = "Verlauf bereinigen";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "Fügt in Kopierreihenfolge ein — ideal zum Ausfüllen von Formularen.";
 "settings.stackFootnote" = "⇧⌘C öffnet oder schließt den Einfügestapel. Solange Einträge vorhanden sind, fügt ⌘V in einer App den nächsten ein (Bedienungshilfen erforderlich). Steuerung im Stapel-Panel und im ⋯-Menü.";
 "settings.stackLifoCardSubtitle" = "Fügt den neuesten Eintrag zuerst ein und geht rückwärts durch den Stapel.";
+"settings.starOnGitHub" = "Star auf GitHub";
 "settings.statusReady" = "Bereit";
 "settings.storageAttachments" = "Anhänge";
 "settings.storageDatabase" = "Text & Index";

@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "Copia al portapapeles sin Accesibilidad; pulsa ⌘V manualmente.";
 "settings.defaultBadge" = "Predeterminado";
 "settings.featureGuide" = "Guía de funciones…";
+"settings.githubSubtitle" = "Licencia MIT · Dale una estrella o informa de un problema";
+"settings.githubTitle" = "Código abierto en GitHub";
 "settings.group.advanced" = "Avanzado";
 "settings.group.capture" = "Captura";
 "settings.group.cleanup" = "Limpieza del historial";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "Pega en el orden en que copiaste — ideal para rellenar formularios.";
 "settings.stackFootnote" = "⇧⌘C abre o cierra la pila de pegado. Mientras tenga elementos, ⌘V en cualquier app pega el siguiente (se requiere accesibilidad). Los controles están en el panel Pila y el menú ⋯.";
 "settings.stackLifoCardSubtitle" = "Pega primero la copia más reciente y retrocede por la pila.";
+"settings.starOnGitHub" = "Star en GitHub";
 "settings.statusReady" = "Listo";
 "settings.storageAttachments" = "Adjuntos";
 "settings.storageDatabase" = "Texto e índice";

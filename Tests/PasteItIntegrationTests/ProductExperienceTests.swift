@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import SwiftData
+import SwiftUI
 import Testing
 import PasteItCore
 @testable import PasteIt
@@ -323,5 +324,41 @@ struct ProductExperienceTests {
         #expect(f.store.blobStore.data(for: pinnedBlob) != nil)
         #expect(f.store.blobStore.data(for: newerBlob) != nil)
         #expect(f.store.blobStore.data(for: olderBlob) == nil)
+    }
+
+    @Test func aboutSettingsGitHubRowRendersCleanlyInLightAndDarkAppearances() throws {
+        let f = Fixture()
+        defer { f.close() }
+
+        #expect(SettingsView.githubRepositoryURL?.absoluteString == "https://github.com/yipeng-git/paste-it")
+        #expect(!L10n.tr("settings.githubTitle", default: "").isEmpty)
+        #expect(!L10n.tr("settings.githubSubtitle", default: "").isEmpty)
+        #expect(!L10n.tr("settings.starOnGitHub", default: "").isEmpty)
+
+        let state = AppState(settings: f.settings, historyStore: f.store, searchService: SearchService())
+        let scratchDir = ProcessInfo.processInfo.environment["PASTEIT_ABOUT_SCREENSHOT_DIR"]
+            .map { URL(fileURLWithPath: $0, isDirectory: true) }
+        if let scratchDir {
+            try? FileManager.default.createDirectory(at: scratchDir, withIntermediateDirectories: true)
+        }
+
+        for (label, appearanceName) in [("light", NSAppearance.Name.aqua), ("dark", NSAppearance.Name.darkAqua)] {
+            let appearance = try #require(NSAppearance(named: appearanceName))
+            let host = NSHostingView(
+                rootView: SettingsView(appState: state, initialPage: .about)
+                    .frame(width: 760, height: 540)
+            )
+            host.appearance = appearance
+            host.frame = NSRect(x: 0, y: 0, width: 760, height: 540)
+            host.layoutSubtreeIfNeeded()
+            let rep = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: rep)
+            #expect(rep.pixelsWide >= 760)
+            #expect(rep.pixelsHigh >= 540)
+
+            if let scratchDir, let png = rep.representation(using: .png, properties: [:]) {
+                try png.write(to: scratchDir.appendingPathComponent("about-settings-\(label).png"))
+            }
+        }
     }
 }

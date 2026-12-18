@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "无需辅助功能权限，仅写入剪贴板后由你手动按 ⌘V。";
 "settings.defaultBadge" = "默认";
 "settings.featureGuide" = "功能指南…";
+"settings.githubSubtitle" = "MIT 许可证 · 欢迎点亮 Star 或反馈问题";
+"settings.githubTitle" = "在 GitHub 上开源";
 "settings.group.advanced" = "高级设置";
 "settings.group.capture" = "剪贴板采集";
 "settings.group.cleanup" = "清理历史";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "按你复制的先后顺序依次粘贴，适合连续填表。";
 "settings.stackFootnote" = "⇧⌘C 可打开或关闭粘贴堆栈。堆栈中有内容时，在任意应用中按 ⌘V 可粘贴下一项（需辅助功能权限）。运行时控制位于堆栈面板和 ⋯ 菜单。";
 "settings.stackLifoCardSubtitle" = "优先粘贴最新复制的一项，从栈顶向后依次回退。";
+"settings.starOnGitHub" = "在 GitHub 点 Star";
 "settings.statusReady" = "已就绪";
 "settings.storageAttachments" = "原图与文件";
 "settings.storageDatabase" = "文本与索引";

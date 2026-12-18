@@ -330,6 +330,8 @@
 "settings.copyCardSubtitle" = "손쉬운 사용 권한 없이 클립보드에 복사하며 직접 ⌘V를 누릅니다.";
 "settings.defaultBadge" = "기본";
 "settings.featureGuide" = "기능 가이드…";
+"settings.githubSubtitle" = "MIT 라이선스 · Star로 응원하거나 이슈 제보";
+"settings.githubTitle" = "GitHub 오픈소스 프로젝트";
 "settings.group.advanced" = "고급 설정";
 "settings.group.capture" = "캡처";
 "settings.group.cleanup" = "기록 정리";
@@ -372,6 +374,7 @@
 "settings.stackFifoCardSubtitle" = "복사한 순서대로 차례로 붙여넣어 여러 입력란 작성에 적합합니다.";
 "settings.stackFootnote" = "⇧⌘C로 붙여넣기 스택을 열고 닫을 수 있습니다. 스택에 항목이 있는 동안 다른 App에서 ⌘V를 누르면 다음 항목이 붙여넣어집니다(손쉬운 사용 필요). 실행 중 제어는 스택 패널과 ⋯ 메뉴에 있습니다.";
 "settings.stackLifoCardSubtitle" = "가장 최근에 복사한 항목부터 역순으로 붙여넣습니다.";
+"settings.starOnGitHub" = "GitHub에서 Star";
 "settings.statusReady" = "준비됨";
 "settings.storageAttachments" = "첨부 파일";
 "settings.storageDatabase" = "텍스트 및 색인";

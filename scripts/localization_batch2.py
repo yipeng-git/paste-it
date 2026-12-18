@@ -2062,6 +2062,24 @@ BATCH2.update({
         "de": "Bewege Paste It in den Ordner „Programme“, um „Beim Anmelden öffnen“ und automatische Updates zu aktivieren.",
         "es": "Mueve Paste It a la carpeta Aplicaciones para activar Abrir al iniciar sesión y las actualizaciones automáticas.",
         "pl": "Przenieś Paste It do folderu Aplikacje, aby włączyć uruchamianie przy logowaniu i automatyczne aktualizacje."
+    },
+    "settings.githubTitle": {
+        "fr": "Open source sur GitHub",
+        "de": "Open Source auf GitHub",
+        "es": "Código abierto en GitHub",
+        "pl": "Open source na GitHubie"
+    },
+    "settings.githubSubtitle": {
+        "fr": "Licence MIT · Ajoutez une étoile ou signalez un problème",
+        "de": "MIT-Lizenz · Gib dem Repo einen Stern oder melde ein Problem",
+        "es": "Licencia MIT · Dale una estrella o informa de un problema",
+        "pl": "Licencja MIT · Dodaj gwiazdkę lub zgłoś problem"
+    },
+    "settings.starOnGitHub": {
+        "fr": "Star sur GitHub",
+        "de": "Star auf GitHub",
+        "es": "Star en GitHub",
+        "pl": "Gwiazdka na GitHubie"
     }
 })
 

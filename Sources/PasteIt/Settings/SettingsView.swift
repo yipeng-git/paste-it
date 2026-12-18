@@ -6,7 +6,7 @@ struct SettingsView: View {
     // Accommodates Liquid Glass capsule insets on macOS 26 without wrapping or truncating sidebar labels.
     static let sidebarWidth: CGFloat = 236
 
-    private enum Page: Hashable {
+    enum Page: Hashable {
         case general, history, organization, privacy, about
 
         var title: String {
@@ -80,10 +80,11 @@ struct SettingsView: View {
         var maxItems: Int? = nil
     }
 
-    init(appState: AppState) {
+    init(appState: AppState, initialPage: Page = .general) {
         self.appState = appState
         _settings = ObservedObject(wrappedValue: appState.settings)
         _historyStore = ObservedObject(wrappedValue: appState.historyStore)
+        _selectedPage = State(initialValue: initialPage)
     }
 
     var body: some View {
@@ -592,6 +593,8 @@ struct SettingsView: View {
 
     // MARK: - About
 
+    static let githubRepositoryURL = URL(string: "https://github.com/yipeng-git/paste-it")
+
     private var shortVersionString: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     }
@@ -626,6 +629,45 @@ struct SettingsView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.vertical, 6)
+
+                HStack(alignment: .center, spacing: 12) {
+                    GitHubMarkShape()
+                        .fill(Color.primary.opacity(0.85))
+                        .frame(width: 15, height: 15)
+                        .frame(width: 28, height: 28)
+                        .background(
+                            Color.primary.opacity(0.06),
+                            in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        )
+                        .accessibilityHidden(true)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.tr("settings.githubTitle", default: "Open Source on GitHub"))
+                            .font(.callout.weight(.medium))
+
+                        Text(L10n.tr("settings.githubSubtitle", default: "MIT License · Star the repo or report an issue"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    if let githubURL = Self.githubRepositoryURL {
+                        Button {
+                            NSWorkspace.shared.open(githubURL)
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "star.fill")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(.orange)
+                                Text(L10n.tr("settings.starOnGitHub", default: "Star on GitHub"))
+                            }
+                        }
+                        .help(githubURL.absoluteString)
+                    }
+                }
+                .padding(.vertical, 2)
             }
 
             Section(L10n.tr("settings.group.help", default: "Help")) {
