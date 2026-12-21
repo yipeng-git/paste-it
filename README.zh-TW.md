@@ -1,6 +1,6 @@
 # Paste It
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **繁體中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Polski](README.pl.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | **繁體中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Polski](README.pl.md) | [Русский](README.ru.md)
 
 專為 macOS 打造的本機剪貼簿管理工具 — 視覺化時間軸、可搜尋的歷史記錄（連截圖裡的文字也搜得到），原生順手，不打擾工作流。
 

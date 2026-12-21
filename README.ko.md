@@ -1,6 +1,6 @@
 # Paste It
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | **한국어** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Polski](README.pl.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | **한국어** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Polski](README.pl.md) | [Русский](README.ru.md)
 
 macOS용 로컬 클립보드 매니저 — 시각적 타임라인, 검색 가능한 기록(스크린샷 속 글자 포함), 방해하지 않는 네이티브 사용감.
 

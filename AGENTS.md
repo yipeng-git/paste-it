@@ -45,7 +45,7 @@
 ## 本地化与资源
 
 - 用户可见文案使用现有 `L10n.tr` 模式与稳定 key，保留英文默认值；格式参数（如 `%@`、`%lld`）在各语言中必须匹配。
-- 翻译源在 `scripts/generate-localizations.py`、`scripts/localization_batch2.py`、`scripts/localization_batch_cjk.py`。修改对应源表后，从仓库根目录运行：
+- 翻译源在 `scripts/generate-localizations.py`、`scripts/localization_batch2.py`、`scripts/localization_batch_cjk.py`、`scripts/localization_batch_ru.py`。修改对应源表后，从仓库根目录运行：
 
   ```sh
   python3 scripts/generate-localizations.py

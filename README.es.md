@@ -1,6 +1,6 @@
 # Paste It
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Español** | [Polski](README.pl.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Español** | [Polski](README.pl.md) | [Русский](README.ru.md)
 
 Un gestor de portapapeles local para macOS: historial visual, búsqueda instantánea (incluso en el texto dentro de tus capturas de pantalla) y un tacto nativo que no estorba.
 

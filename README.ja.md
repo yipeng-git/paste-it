@@ -1,6 +1,6 @@
 # Paste It
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | **日本語** | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Polski](README.pl.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | **日本語** | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Polski](README.pl.md) | [Русский](README.ru.md)
 
 macOS 向けのローカル完結クリップボードマネージャー — 視覚的なタイムライン、検索できる履歴（スクリーンショット内の文字も含む）、邪魔にならないネイティブな操作感。
 

@@ -1,6 +1,6 @@
 # Paste It
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | **Polski**
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | **Polski** | [Русский](README.ru.md)
 
 Lokalny menedżer schowka dla macOS — wizualna oś czasu, przeszukiwalna historia (w tym tekst ze zrzutów ekranu) i natywny charakter, który nie przeszkadza w pracy.
 

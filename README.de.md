@@ -1,6 +1,6 @@
 # Paste It
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | **Deutsch** | [Español](README.es.md) | [Polski](README.pl.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | **Deutsch** | [Español](README.es.md) | [Polski](README.pl.md) | [Русский](README.ru.md)
 
 Ein lokaler Zwischenablage-Manager für macOS — visueller Verlauf, durchsuchbare Historie (inklusive Text in Bildschirmfotos) und natives Bediengefühl, das sich dezent im Hintergrund hält.
 

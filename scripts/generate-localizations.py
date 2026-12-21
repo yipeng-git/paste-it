@@ -12,11 +12,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from localization_batch2 import BATCH2_LANGS, merge_batch2
 from localization_batch_cjk import merge_batch_cjk
+from localization_batch_ru import BATCH_RU_LANGS, merge_batch_ru
 
 OUT = ROOT / "Resources" / "Localization" / "Localizable.xcstrings"
 LPROJ_ROOT = ROOT / "Resources"
 
-SUPPORTED_LANGS = ("en", "zh-Hans", "zh-Hant", "ja", "ko", *BATCH2_LANGS)
+SUPPORTED_LANGS = ("en", "zh-Hans", "zh-Hant", "ja", "ko", *BATCH2_LANGS, *BATCH_RU_LANGS)
 
 # key -> { en, zh-Hans, ja, ... }
 STRINGS: dict[str, dict[str, str]] = {
@@ -1990,7 +1991,7 @@ STRINGS.update({
 
 
 def main() -> None:
-    strings = merge_batch_cjk(merge_batch2(STRINGS))
+    strings = merge_batch_ru(merge_batch_cjk(merge_batch2(STRINGS)))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(build_catalog(strings), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_strings_files(strings, LPROJ_ROOT)

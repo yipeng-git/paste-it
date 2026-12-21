@@ -56,6 +56,12 @@
             "state": "translated",
             "value": "모든 유형"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все типы"
+          }
         }
       }
     },
@@ -113,6 +119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "텍스트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст"
           }
         }
       }
@@ -172,6 +184,12 @@
             "state": "translated",
             "value": "숫자"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Числа"
+          }
         }
       }
     },
@@ -229,6 +247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "링크"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ссылки"
           }
         }
       }
@@ -288,6 +312,12 @@
             "state": "translated",
             "value": "이미지"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изображения"
+          }
         }
       }
     },
@@ -345,6 +375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы"
           }
         }
       }
@@ -404,6 +440,12 @@
             "state": "translated",
             "value": "유형별 필터"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фильтр по типу"
+          }
         }
       }
     },
@@ -461,6 +503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "유형 필터 지우기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить фильтр по типу"
           }
         }
       }
@@ -520,6 +568,12 @@
             "state": "translated",
             "value": "기본"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основные"
+          }
         }
       }
     },
@@ -577,6 +631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закреплённые"
           }
         }
       }
@@ -636,6 +696,12 @@
             "state": "translated",
             "value": "폴더"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка"
+          }
         }
       }
     },
@@ -693,6 +759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "텍스트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст"
           }
         }
       }
@@ -752,6 +824,12 @@
             "state": "translated",
             "value": "서식 있는 텍스트"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Форматированный текст"
+          }
         }
       }
     },
@@ -806,6 +884,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTML"
+          }
+        },
+        "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "HTML"
@@ -868,6 +952,12 @@
             "state": "translated",
             "value": "이미지"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изображение"
+          }
         }
       }
     },
@@ -925,6 +1015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "파일"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл"
           }
         }
       }
@@ -984,6 +1080,12 @@
             "state": "translated",
             "value": "링크"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ссылка"
+          }
         }
       }
     },
@@ -1041,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "혼합"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смешанный"
           }
         }
       }
@@ -1100,6 +1208,12 @@
             "state": "translated",
             "value": "폴더"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка"
+          }
         }
       }
     },
@@ -1157,6 +1271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비어 있음"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пусто"
           }
         }
       }
@@ -1216,6 +1336,12 @@
             "state": "translated",
             "value": "글자 1개"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 символ"
+          }
         }
       }
     },
@@ -1273,6 +1399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "글자 %lld개"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Символов: %lld"
           }
         }
       }
@@ -1332,6 +1464,12 @@
             "state": "translated",
             "value": "1일"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 день"
+          }
         }
       }
     },
@@ -1389,6 +1527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1주"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 неделя"
           }
         }
       }
@@ -1448,6 +1592,12 @@
             "state": "translated",
             "value": "1개월"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 месяц"
+          }
         }
       }
     },
@@ -1505,6 +1655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "영구"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бессрочно"
           }
         }
       }
@@ -1564,6 +1720,12 @@
             "state": "translated",
             "value": "선입선출"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Первый вошёл, первый вышел"
+          }
         }
       }
     },
@@ -1621,6 +1783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "후입선출"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний вошёл, первый вышел"
           }
         }
       }
@@ -1680,6 +1848,12 @@
             "state": "translated",
             "value": "복사한 순서입니다. 클릭하여 순서를 바꿉니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В порядке копирования. Нажмите, чтобы изменить."
+          }
         }
       }
     },
@@ -1737,6 +1911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "최신 항목이 먼저입니다. 클릭하여 복사 순서로 바꿉니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала новые. Нажмите для порядка копирования."
           }
         }
       }
@@ -1796,6 +1976,12 @@
             "state": "translated",
             "value": "붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить"
+          }
         }
       }
     },
@@ -1853,6 +2039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 스택 열기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть стек вставки"
           }
         }
       }
@@ -1912,6 +2104,12 @@
             "state": "translated",
             "value": "붙여넣기 스택 닫기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть стек вставки"
+          }
         }
       }
     },
@@ -1969,6 +2167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "스택"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек"
           }
         }
       }
@@ -2028,6 +2232,12 @@
             "state": "translated",
             "value": "스택 · %lld"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек · %lld"
+          }
         }
       }
     },
@@ -2085,6 +2295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수집 중"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбор"
           }
         }
       }
@@ -2144,6 +2360,12 @@
             "state": "translated",
             "value": "붙여넣기 스택 닫기(⇧⌘C)"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть стек вставки (⇧⌘C)"
+          }
         }
       }
     },
@@ -2201,6 +2423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘V로 다음 항목 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘V — вставить следующее"
           }
         }
       }
@@ -2260,6 +2488,12 @@
             "state": "translated",
             "value": "복사하여 스택을 채우세요"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копируйте, чтобы заполнить стек"
+          }
         }
       }
     },
@@ -2317,6 +2551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이후 원하는 App에서 ⌘V"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затем нажимайте ⌘V в любом приложении"
           }
         }
       }
@@ -2376,6 +2616,12 @@
             "state": "translated",
             "value": "⌘V로 스택을 진행하려면 손쉬운 사용을 허용하세요"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите Универсальный доступ, чтобы ⌘V продвигала стек"
+          }
         }
       }
     },
@@ -2433,6 +2679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "드래그하여 높이 조절"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потяните, чтобы изменить высоту"
           }
         }
       }
@@ -2492,6 +2744,12 @@
             "state": "translated",
             "value": "다음으로 이동"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить следующим"
+          }
         }
       }
     },
@@ -2549,6 +2807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить"
           }
         }
       }
@@ -2608,6 +2872,12 @@
             "state": "translated",
             "value": "클립보드 열기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть историю"
+          }
         }
       }
     },
@@ -2665,6 +2935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 스택 비우기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить стек вставки"
           }
         }
       }
@@ -2724,6 +3000,12 @@
             "state": "translated",
             "value": "서식 없이 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить без форматирования"
+          }
         }
       }
     },
@@ -2781,6 +3063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "캡처 일시 정지"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приостановить захват"
           }
         }
       }
@@ -2840,6 +3128,12 @@
             "state": "translated",
             "value": "캡처 재개"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возобновить захват"
+          }
         }
       }
     },
@@ -2894,6 +3188,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP"
+          }
+        },
+        "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "MCP"
@@ -2956,6 +3256,12 @@
             "state": "translated",
             "value": "MCP URL 복사"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать URL MCP"
+          }
         }
       }
     },
@@ -3013,6 +3319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "환경설정…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки…"
           }
         }
       }
@@ -3072,6 +3384,12 @@
             "state": "translated",
             "value": "업데이트 확인…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить обновления…"
+          }
         }
       }
     },
@@ -3129,6 +3447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paste It 종료"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершить Paste It"
           }
         }
       }
@@ -3188,6 +3512,12 @@
             "state": "translated",
             "value": "더 보기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё"
+          }
         }
       }
     },
@@ -3245,6 +3575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paste It — ⌘C / ⌘V를 누르고 있으면 키가 표시됩니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It — удерживайте ⌘C / ⌘V, чтобы подсветить клавиши"
           }
         }
       }
@@ -3304,6 +3640,12 @@
             "state": "translated",
             "value": "왼쪽 클릭: 타임라인 · 오른쪽 클릭: 메뉴"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЛКМ: лента · ПКМ: меню"
+          }
         }
       }
     },
@@ -3361,6 +3703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "필터 지우기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить фильтр"
           }
         }
       }
@@ -3420,6 +3768,12 @@
             "state": "translated",
             "value": "%lld개 선택됨 — Return으로 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано: %lld — Return для вставки"
+          }
         }
       }
     },
@@ -3477,6 +3831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "새 폴더"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новая папка"
           }
         }
       }
@@ -3536,6 +3896,12 @@
             "state": "translated",
             "value": "새 폴더"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новая папка"
+          }
         }
       }
     },
@@ -3593,6 +3959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "검색(⌘F)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск (⌘F)"
           }
         }
       }
@@ -3652,6 +4024,12 @@
             "state": "translated",
             "value": "기록 검색"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск по истории"
+          }
         }
       }
     },
@@ -3709,6 +4087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일치하는 항목 없음"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не найдено"
           }
         }
       }
@@ -3768,6 +4152,12 @@
             "state": "translated",
             "value": "고정됨에 %@ 항목이 없습니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В «Закреплённых» нет записей типа «%@»"
+          }
         }
       }
     },
@@ -3825,6 +4215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 폴더에 %@ 항목이 없습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этой папке нет записей типа «%@»"
           }
         }
       }
@@ -3884,6 +4280,12 @@
             "state": "translated",
             "value": "%@ 항목이 없습니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет записей типа «%@»"
+          }
         }
       }
     },
@@ -3941,6 +4343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무엇이든 복사하여 클립보드 기록을 쌓아 보세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте что-нибудь, чтобы собрать историю буфера обмена"
           }
         }
       }
@@ -4000,6 +4408,12 @@
             "state": "translated",
             "value": "항목을 고정하면 여기에 계속 남습니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрепляйте записи, чтобы они всегда оставались здесь"
+          }
         }
       }
     },
@@ -4057,6 +4471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "우클릭 메뉴에서 이 폴더에 항목을 추가하세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляйте записи в папку через контекстное меню"
           }
         }
       }
@@ -4116,6 +4536,12 @@
             "state": "translated",
             "value": "고정 해제"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открепить"
+          }
         }
       }
     },
@@ -4173,6 +4599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрепить"
           }
         }
       }
@@ -4232,6 +4664,12 @@
             "state": "translated",
             "value": "폴더에 추가"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить в папку"
+          }
         }
       }
     },
@@ -4289,6 +4727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "폴더에서 제거"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать из папки"
           }
         }
       }
@@ -4348,6 +4792,12 @@
             "state": "translated",
             "value": "삭제"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить"
+          }
         }
       }
     },
@@ -4405,6 +4855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "폴더에서 제거"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать из папки"
           }
         }
       }
@@ -4464,6 +4920,12 @@
             "state": "translated",
             "value": "클립보드에 복사"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать в буфер"
+          }
         }
       }
     },
@@ -4521,6 +4983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일반 텍스트로 복사"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать как обычный текст"
           }
         }
       }
@@ -4580,6 +5048,12 @@
             "state": "translated",
             "value": "편집"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить"
+          }
         }
       }
     },
@@ -4637,6 +5111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "취소"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмена"
           }
         }
       }
@@ -4696,6 +5176,12 @@
             "state": "translated",
             "value": "만들기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать"
+          }
         }
       }
     },
@@ -4753,6 +5239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "정보"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О программе"
           }
         }
       }
@@ -4812,6 +5304,12 @@
             "state": "translated",
             "value": "일반"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основные"
+          }
         }
       }
     },
@@ -4869,6 +5367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "개인정보 보호"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфиденциальность"
           }
         }
       }
@@ -4928,6 +5432,12 @@
             "state": "translated",
             "value": "폴더"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки"
+          }
         }
       }
     },
@@ -4985,6 +5495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 스택"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек"
           }
         }
       }
@@ -5044,6 +5560,12 @@
             "state": "translated",
             "value": "저장 공간"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хранилище"
+          }
         }
       }
     },
@@ -5098,6 +5620,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It %@ (%@)"
+          }
+        },
+        "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Paste It %@ (%@)"
@@ -5160,6 +5688,12 @@
             "state": "translated",
             "value": "Paste It은 로컬 우선 클립보드 관리 앱입니다. 기록은 이 Mac에만 저장됩니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It — локальный менеджер буфера обмена. История хранится только на этом Mac."
+          }
         }
       }
     },
@@ -5217,6 +5751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "버전"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версия"
           }
         }
       }
@@ -5276,6 +5816,12 @@
             "state": "translated",
             "value": "튜토리얼 보기…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать обучение…"
+          }
         }
       }
     },
@@ -5333,6 +5879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "새로운 기능…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Что нового…"
           }
         }
       }
@@ -5392,6 +5944,12 @@
             "state": "translated",
             "value": "업데이트 확인 중…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка обновлений…"
+          }
         }
       }
     },
@@ -5449,6 +6007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드 캡처 일시 정지"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приостановить захват буфера обмена"
           }
         }
       }
@@ -5508,6 +6072,12 @@
             "state": "translated",
             "value": "기본적으로 일반 텍스트로 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставлять без форматирования по умолчанию"
+          }
         }
       }
     },
@@ -5565,6 +6135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌃⌘V는 한 번 일반 텍스트로 붙여넣은 뒤 원래 클립보드를 복원합니다(자동 붙여넣기에는 손쉬운 사용이 필요합니다). 타임라인에서는 ⇧↩로 선택 항목을 일반 텍스트로 붙여넣습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌃⌘V один раз вставляет обычный текст и восстанавливает исходный буфер обмена (для автовставки нужен Универсальный доступ). В ленте ⇧↩ вставляет выбранное без форматирования."
           }
         }
       }
@@ -5624,6 +6200,12 @@
             "state": "translated",
             "value": "로그인 시 실행"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускать при входе"
+          }
         }
       }
     },
@@ -5681,6 +6263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록 보관"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хранить историю"
           }
         }
       }
@@ -5740,6 +6328,12 @@
             "state": "translated",
             "value": "최대 기록 항목 수"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Максимум записей"
+          }
         }
       }
     },
@@ -5797,6 +6391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드 확인 간격"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Опрос буфера обмена"
           }
         }
       }
@@ -5856,6 +6456,12 @@
             "state": "translated",
             "value": "초"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "с"
+          }
         }
       }
     },
@@ -5913,6 +6519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기본 붙여넣기 순서"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Направление вставки по умолчанию"
           }
         }
       }
@@ -5972,6 +6584,12 @@
             "state": "translated",
             "value": "⇧⌘C로 붙여넣기 스택을 열고 닫을 수 있습니다. 스택에 항목이 있는 동안 다른 App에서 ⌘V를 누르면 다음 항목이 붙여넣어집니다(손쉬운 사용 필요). 실행 중 제어는 스택 패널과 ⋯ 메뉴에 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧⌘C открывает или закрывает стек вставки. Пока стек не пуст, ⌘V в любом приложении вставляет следующий элемент (нужен Универсальный доступ). Управление — в панели стека и меню ⋯."
+          }
         }
       }
     },
@@ -6029,6 +6647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "최대 바이너리 저장 용량: %lldMB"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимит вложений: %lld МБ"
           }
         }
       }
@@ -6088,6 +6712,12 @@
             "state": "translated",
             "value": "지금 정리"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить сейчас"
+          }
         }
       }
     },
@@ -6145,6 +6775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록 지우기(고정 항목 유지)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить историю (сохранить закреплённые)"
           }
         }
       }
@@ -6204,6 +6840,12 @@
             "state": "translated",
             "value": "모든 기록 지우기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить всю историю"
+          }
         }
       }
     },
@@ -6261,6 +6903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정됨 탭은 이름을 바꾸거나 삭제할 수 없습니다. 항목의 고정/고정 해제로 내용을 관리하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вкладку «Закреплённые» нельзя переименовать или удалить. Используйте «Закрепить» / «Открепить» для управления записями."
           }
         }
       }
@@ -6320,6 +6968,12 @@
             "state": "translated",
             "value": "사용자 폴더 없음"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет пользовательских папок"
+          }
         }
       }
     },
@@ -6377,6 +7031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이름 변경…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переименовать…"
           }
         }
       }
@@ -6436,6 +7096,12 @@
             "state": "translated",
             "value": "폴더 추가"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить папку"
+          }
         }
       }
     },
@@ -6493,6 +7159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "폴더 이름 변경"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переименовать папку"
           }
         }
       }
@@ -6552,6 +7224,12 @@
             "state": "translated",
             "value": "폴더 삭제"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить папку"
+          }
         }
       }
     },
@@ -6609,6 +7287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "사용자 폴더는 최대 %lld개까지 만들 수 있으며 기본 및 고정됨 옆 탭에 표시됩니다. 기록을 정리해도 폴더 안 항목은 유지됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Можно создать до %lld пользовательских папок. Они отображаются вкладками рядом с «Основными» и «Закреплёнными». Записи в папках не удаляются при очистке истории."
           }
         }
       }
@@ -6668,6 +7352,12 @@
             "state": "translated",
             "value": "폴더 이름 변경"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переименовать папку"
+          }
         }
       }
     },
@@ -6725,6 +7415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "폴더 이름"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Название папки"
           }
         }
       }
@@ -6784,6 +7480,12 @@
             "state": "translated",
             "value": "이름 변경"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переименовать"
+          }
         }
       }
     },
@@ -6841,6 +7543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "분석"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аналитика"
           }
         }
       }
@@ -6900,6 +7608,12 @@
             "state": "translated",
             "value": "익명 사용 분석 공유"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправлять анонимную аналитику использования"
+          }
         }
       }
     },
@@ -6957,6 +7671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수집하는 데이터"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Какие данные собираются"
           }
         }
       }
@@ -7016,6 +7736,12 @@
             "state": "translated",
             "value": "이벤트는 Paste It 개선(활성화, 패널 사용, 업데이트 등)에 도움이 됩니다. 켜면 익명으로 PostHog에 전송됩니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "События помогают улучшать Paste It (активация, работа с панелью, обновления). Данные анонимны и отправляются в PostHog только при включённой опции."
+          }
         }
       }
     },
@@ -7073,6 +7799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "수집하지 않는 항목"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Никогда не собирается"
           }
         }
       }
@@ -7132,6 +7864,12 @@
             "state": "translated",
             "value": "제품 이벤트"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "События продукта"
+          }
         }
       }
     },
@@ -7189,6 +7927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub에서 전체 공개 내용 보기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полное описание на GitHub"
           }
         }
       }
@@ -7248,6 +7992,12 @@
             "state": "translated",
             "value": "선택 사항입니다. 끄면 이벤트가 전송되지 않습니다. 오픈 소스 저장소의 %@를 참고하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Необязательно. При выключении события не отправляются. Подробности — в файле %@ открытого репозитория."
+          }
         }
       }
     },
@@ -7305,6 +8055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무시하는 App 없음"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет исключённых приложений"
           }
         }
       }
@@ -7364,6 +8120,12 @@
             "state": "translated",
             "value": "App 추가"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить приложение"
+          }
         }
       }
     },
@@ -7421,6 +8183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "App 제거"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать приложение"
           }
         }
       }
@@ -7480,6 +8248,12 @@
             "state": "translated",
             "value": "무시하는 App"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исключённые приложения"
+          }
         }
       }
     },
@@ -7537,6 +8311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 App에서 복사한 내용은 기록에 저장되지 않습니다. 비밀번호 관리자 등 민감한 App에 사용하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопированное в этих приложениях не сохраняется в историю. Подходит для менеджеров паролей и других чувствительных программ."
           }
         }
       }
@@ -7596,6 +8376,12 @@
             "state": "translated",
             "value": "보호된 콘텐츠"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Защищённый контент"
+          }
         }
       }
     },
@@ -7653,6 +8439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비밀번호 필드나 임시 클립처럼 App이 표시한 민감한 클립보드 데이터는 자동으로 무시됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чувствительные метки буфера обмена — например, поля паролей и временные копии — пропускаются автоматически."
           }
         }
       }
@@ -7712,6 +8504,12 @@
             "state": "translated",
             "value": "무시하는 App은 해당 App의 모든 복사를 건너뜁니다. 보호된 콘텐츠는 어떤 App이든 민감하다고 표시된 클립보드 데이터만 건너뜁니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Исключённые приложения» пропускают всё из выбранного приложения. «Защищённый контент» пропускает только помеченные как конфиденциальные данные из любых приложений."
+          }
         }
       }
     },
@@ -7769,6 +8567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무시할 App 추가"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить исключённое приложение"
           }
         }
       }
@@ -7828,6 +8632,12 @@
             "state": "translated",
             "value": "선택…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать…"
+          }
         }
       }
     },
@@ -7885,6 +8695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "검색"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск"
           }
         }
       }
@@ -7944,6 +8760,12 @@
             "state": "translated",
             "value": "App 불러오는 중…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка приложений…"
+          }
         }
       }
     },
@@ -8001,6 +8823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무시할 App 선택"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите приложение для исключения"
           }
         }
       }
@@ -8060,6 +8888,12 @@
             "state": "translated",
             "value": "복사하여 저장"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копируйте для сохранения"
+          }
         }
       }
     },
@@ -8117,6 +8951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "타임라인에서 고르기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбирайте из ленты"
           }
         }
       }
@@ -8176,6 +9016,12 @@
             "state": "translated",
             "value": "미리보기 및 편집"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотр и правка"
+          }
         }
       }
     },
@@ -8233,6 +9079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "여러 항목 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставка нескольких записей"
           }
         }
       }
@@ -8292,6 +9144,12 @@
             "state": "translated",
             "value": "붙여넣기 스택"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек вставки"
+          }
         }
       }
     },
@@ -8349,6 +9207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무엇이든 복사하세요. Paste It이 저장하고 메뉴 막대에서 ⌘C를 깜빡입니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте что угодно — Paste It сохранит запись и мигнёт значком ⌘C в строке меню."
           }
         }
       }
@@ -8408,6 +9272,12 @@
             "state": "translated",
             "value": "⇧⌘V로 기록을 엽니다. 항목을 두 번 클릭한 뒤 ⌘V — 또는 ⌃⌘V로 서식 없이 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧⌘V открывает историю. Дважды щёлкните запись и нажмите ⌘V — или ⌃⌘V для вставки без форматирования."
+          }
         }
       }
     },
@@ -8465,6 +9335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "스페이스를 눌러 타임라인 위에서 미리봅니다. 텍스트를 클릭해 편집하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите Пробел для просмотра над лентой. Щёлкните текст, чтобы изменить его."
           }
         }
       }
@@ -8524,6 +9400,12 @@
             "state": "translated",
             "value": "⌘-클릭으로 여러 항목을 고른 뒤 Return으로 순서대로 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите несколько записей с ⌘-кликом и нажмите Return, чтобы вставить их по порядку."
+          }
         }
       }
     },
@@ -8581,6 +9463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⇧⌘C로 오른쪽에 대기열을 엽니다. 여러 항목을 복사한 뒤 대상 App에서 ⌘V로 하나씩 붙여넣으세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧⌘C открывает очередь справа. Скопируйте несколько фрагментов и нажимайте ⌘V в нужном приложении по очереди."
           }
         }
       }
@@ -8640,6 +9528,12 @@
             "state": "translated",
             "value": "복사"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копия"
+          }
         }
       }
     },
@@ -8697,6 +9591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "저장됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено"
           }
         }
       }
@@ -8756,6 +9656,12 @@
             "state": "translated",
             "value": "열기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть"
+          }
         }
       }
     },
@@ -8813,6 +9719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 번 클릭"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Двойной клик"
           }
         }
       }
@@ -8872,6 +9784,12 @@
             "state": "translated",
             "value": "붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить"
+          }
         }
       }
     },
@@ -8929,6 +9847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "일반 텍스트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без стиля"
           }
         }
       }
@@ -8988,6 +9912,12 @@
             "state": "translated",
             "value": "스페이스"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пробел"
+          }
         }
       }
     },
@@ -9045,6 +9975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "미리보기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотр"
           }
         }
       }
@@ -9104,6 +10040,12 @@
             "state": "translated",
             "value": "편집"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правка"
+          }
         }
       }
     },
@@ -9161,6 +10103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘-클릭"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘-клик"
           }
         }
       }
@@ -9220,6 +10168,12 @@
             "state": "translated",
             "value": "순서"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порядок"
+          }
         }
       }
     },
@@ -9274,6 +10228,12 @@
           }
         },
         "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return"
+          }
+        },
+        "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Return"
@@ -9336,6 +10296,12 @@
             "state": "translated",
             "value": "다음"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ДАЛЕЕ"
+          }
         }
       }
     },
@@ -9393,6 +10359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클릭하여 편집"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите для правки"
           }
         }
       }
@@ -9452,6 +10424,12 @@
             "state": "translated",
             "value": "복사하여 모으기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте для сбора"
+          }
         }
       }
     },
@@ -9509,6 +10487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "두 번 클릭"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Двойной клик"
           }
         }
       }
@@ -9568,6 +10552,12 @@
             "state": "translated",
             "value": "취소"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмена"
+          }
         }
       }
     },
@@ -9625,6 +10615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить"
           }
         }
       }
@@ -9684,6 +10680,12 @@
             "state": "translated",
             "value": "만들기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать"
+          }
         }
       }
     },
@@ -9741,6 +10743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "실행 취소"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить"
           }
         }
       }
@@ -9800,6 +10808,12 @@
             "state": "translated",
             "value": "“%@”에서 제거"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрать из «%@»"
+          }
         }
       }
     },
@@ -9857,6 +10871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”에서 제거됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убрано из «%@»"
           }
         }
       }
@@ -9916,6 +10936,12 @@
             "state": "translated",
             "value": "기록에서 제거됨"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалено из истории"
+          }
         }
       }
     },
@@ -9973,6 +10999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정 해제됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откреплено"
           }
         }
       }
@@ -10032,6 +11064,12 @@
             "state": "translated",
             "value": "제거 실행 취소됨"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удаление отменено"
+          }
         }
       }
     },
@@ -10089,6 +11127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "바로 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямая вставка"
           }
         }
       }
@@ -10148,6 +11192,12 @@
             "state": "translated",
             "value": "복사만"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только копировать"
+          }
         }
       }
     },
@@ -10205,6 +11255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 항목은 편집할 수 없습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Редактирование недоступно для этой записи"
           }
         }
       }
@@ -10264,6 +11320,12 @@
             "state": "translated",
             "value": "모든 위치에서 삭제"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить везде"
+          }
         }
       }
     },
@@ -10321,6 +11383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록, 고정 및 모든 폴더에서 이 항목을 삭제할까요? 실행 취소할 수 없습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить запись из истории, «Закреплённых» и всех папок? Это действие нельзя отменить."
           }
         }
       }
@@ -10380,6 +11448,12 @@
             "state": "translated",
             "value": "메시지 닫기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть сообщение"
+          }
         }
       }
     },
@@ -10437,6 +11511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다시 시도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить"
           }
         }
       }
@@ -10496,6 +11576,12 @@
             "state": "translated",
             "value": "앱으로 돌아가기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вернуться в приложение"
+          }
         }
       }
     },
@@ -10553,6 +11639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld개 선택됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано: %lld"
           }
         }
       }
@@ -10612,6 +11704,12 @@
             "state": "translated",
             "value": "제거 실행 취소"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить удаление"
+          }
         }
       }
     },
@@ -10669,6 +11767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "30초 이내의 제거를 실행 취소합니다 (⌘Z)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить недавние удаления в течение 30 секунд (⌘Z)."
           }
         }
       }
@@ -10728,6 +11832,12 @@
             "state": "translated",
             "value": "바로 붙여넣기 활성화"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить прямую вставку"
+          }
         }
       }
     },
@@ -10785,6 +11895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록에서 제거했으며 고정 또는 폴더에는 남아 있습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалено из истории; остаётся в «Закреплённых» или папках"
           }
         }
       }
@@ -10844,6 +11960,12 @@
             "state": "translated",
             "value": "기록에서 제거"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить из истории"
+          }
         }
       }
     },
@@ -10901,6 +12023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사할 항목 하나를 선택하세요. 여러 항목은 ⇧Return으로 일반 텍스트로 붙여넣을 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите одну запись для копирования. Используйте ⇧Return для вставки нескольких записей обычным текстом."
           }
         }
       }
@@ -10960,6 +12088,12 @@
             "state": "translated",
             "value": "내용이나 첨부 파일을 사용할 수 없어 복사하지 못했습니다. 파일을 복원한 후 다시 시도하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось скопировать запись. Её содержимое или вложение может быть недоступно. Восстановите файл и повторите."
+          }
         }
       }
     },
@@ -11017,6 +12151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사했습니다. 대상 앱으로 돌아가 ⌘V를 누르세요. 바로 붙여넣으려면 손쉬운 사용을 허용하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировано. Вернитесь в приложение и нажмите ⌘V. Включите Универсальный доступ для прямой вставки."
           }
         }
       }
@@ -11076,6 +12216,12 @@
             "state": "translated",
             "value": "클립보드에 복사했습니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировано в буфер обмена"
+          }
         }
       }
     },
@@ -11133,6 +12279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "여러 항목을 붙여넣으려면 손쉬운 사용을 허용하거나 항목 하나를 선택해 수동으로 복사하고 붙여넣으세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите Универсальный доступ для вставки нескольких записей или выберите одну запись вручную."
           }
         }
       }
@@ -11192,6 +12344,12 @@
             "state": "translated",
             "value": "대상 앱이나 권한이 변경되어 중단했습니다. 대상에 포커스를 맞춘 후 나머지 항목을 다시 시도하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставка остановлена: изменилось целевое окно или разрешение. Верните фокус и повторите для оставшихся записей."
+          }
         }
       }
     },
@@ -11249,6 +12407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 요청을 보냈습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрос на вставку отправлен"
           }
         }
       }
@@ -11308,6 +12472,12 @@
             "state": "translated",
             "value": "기록 정리 범위 확인"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте очистку истории"
+          }
         }
       }
     },
@@ -11365,6 +12535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld개 항목을 영구 삭제합니다. 이 작업은 실행 취소할 수 없으며 이전 제거의 실행 취소도 종료됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет безвозвратно удалено записей: %lld. Это нельзя отменить, и история отмен удалений будет сброшена."
           }
         }
       }
@@ -11424,6 +12600,12 @@
             "state": "translated",
             "value": "고정 및 폴더의 항목은 유지됩니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закреплённые записи и записи в папках сохранятся."
+          }
         }
       }
     },
@@ -11481,6 +12663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정 및 모든 폴더의 항목이 포함됩니다. 폴더 자체는 유지됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включая «Закреплённые» и все папки. Сами папки останутся."
           }
         }
       }
@@ -11540,6 +12728,12 @@
             "state": "translated",
             "value": "새 보관 기간: %@"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый срок хранения: %@"
+          }
         }
       }
     },
@@ -11597,6 +12791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "확인한 항목 삭제"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить выбранные записи"
           }
         }
       }
@@ -11656,6 +12856,12 @@
             "state": "translated",
             "value": "기록이 변경되지 않았습니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История не изменилась"
+          }
         }
       }
     },
@@ -11713,6 +12919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "타임라인 기본 동작"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Основное действие в ленте"
           }
         }
       }
@@ -11772,6 +12984,12 @@
             "state": "translated",
             "value": "더블 클릭, Return, ⌘1–9는 선택한 동작을 실행합니다. 기본값은 바로 붙여넣기입니다. ⇧Return은 항상 일반 텍스트로 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Двойной клик, Return и ⌘1–9 выполняют выбранное действие. По умолчанию — прямая вставка. ⇧Return всегда вставляет обычный текст."
+          }
         }
       }
     },
@@ -11829,6 +13047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록 지우기, 고정 및 폴더 유지…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить историю, сохранив закреплённые и папки…"
           }
         }
       }
@@ -11888,6 +13112,12 @@
             "state": "translated",
             "value": "바로 붙여넣기가 활성화되었습니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямая вставка включена"
+          }
         }
       }
     },
@@ -11945,6 +13175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "바로 붙여넣기에 손쉬운 사용 권한이 필요합니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для прямой вставки нужен Универсальный доступ"
           }
         }
       }
@@ -12004,6 +13240,12 @@
             "state": "translated",
             "value": "손쉬운 사용을 허용하면 Paste It이 대상 앱에 ⌘V를 보낼 수 있습니다. 허용하지 않아도 복사 후 수동으로 붙여넣을 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Универсальный доступ позволяет Paste It отправлять ⌘V в целевое приложение. Без разрешения вы всё равно можете копировать записи и вставлять их вручную."
+          }
         }
       }
     },
@@ -12061,6 +13303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "변경 사항을 저장하지 못해 기록을 복원했습니다. 다시 시도하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить изменения. История восстановлена; попробуйте ещё раз."
           }
         }
       }
@@ -12120,6 +13368,12 @@
             "state": "translated",
             "value": "항목을 선택하고 ⌘C로 복사한 후 대상 앱에서 ⌘V를 누르세요. 설정에서 바로 붙여넣기를 선택하면 한 번에 재사용할 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите запись, нажмите ⌘C, затем ⌘V в приложении. Включите «Прямую вставку» в настройках для вставки в один шаг."
+          }
         }
       }
     },
@@ -12177,6 +13431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paste It 설정"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки Paste It"
           }
         }
       }
@@ -12236,6 +13496,12 @@
             "state": "translated",
             "value": "클립보드"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Буфер обмена"
+          }
         }
       }
     },
@@ -12293,6 +13559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드 및 기록"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Буфер обмена и история"
           }
         }
       }
@@ -12352,6 +13624,12 @@
             "state": "translated",
             "value": "시작"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск"
+          }
         }
       }
     },
@@ -12409,6 +13687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставка"
           }
         }
       }
@@ -12468,6 +13752,12 @@
             "state": "translated",
             "value": "키보드 단축키"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сочетания клавиш"
+          }
         }
       }
     },
@@ -12525,6 +13815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "캡처"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захват"
           }
         }
       }
@@ -12584,6 +13880,12 @@
             "state": "translated",
             "value": "기록"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История"
+          }
         }
       }
     },
@@ -12641,6 +13943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고급 설정"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дополнительно"
           }
         }
       }
@@ -12700,6 +14008,12 @@
             "state": "translated",
             "value": "시스템 권한"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Системные разрешения"
+          }
         }
       }
     },
@@ -12757,6 +14071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록 정리"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистка истории"
           }
         }
       }
@@ -12816,6 +14136,12 @@
             "state": "translated",
             "value": "업데이트"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновления"
+          }
         }
       }
     },
@@ -12873,6 +14199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트 자동 확인"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически проверять обновления"
           }
         }
       }
@@ -12932,6 +14264,12 @@
             "state": "translated",
             "value": "업데이트 자동 다운로드"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически загружать обновления"
+          }
         }
       }
     },
@@ -12989,6 +14327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "업데이트는 백그라운드에서 다운로드됩니다. 업데이트가 준비되면 Paste It을 다시 시작하라는 알림이 표시됩니다. 앱을 종료할 때 설치하도록 선택할 수도 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновления загружаются в фоне. Когда обновление будет готово, Paste It предложит перезапуститься. Его также можно установить при выходе."
           }
         }
       }
@@ -13048,6 +14392,12 @@
             "state": "translated",
             "value": "도움말"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Справка"
+          }
         }
       }
     },
@@ -13105,6 +14455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기능 가이드…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Гид по возможностям…"
           }
         }
       }
@@ -13164,6 +14520,12 @@
             "state": "translated",
             "value": "건너뛰기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропустить"
+          }
         }
       }
     },
@@ -13221,6 +14583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "뒤로"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назад"
           }
         }
       }
@@ -13280,6 +14648,12 @@
             "state": "translated",
             "value": "Paste It은 복사한 내용을 로컬에 저장해 필요할 때 바로 꺼내 쓸 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It сохраняет скопированное локально — всегда под рукой."
+          }
         }
       }
     },
@@ -13337,6 +14711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 예시 문구를 복사해 저장해 보세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте этот фрагмент"
           }
         }
       }
@@ -13396,6 +14776,12 @@
             "state": "translated",
             "value": "지금 ⌘C를 눌러 보세요. 키캡이 켜지고 메뉴 막대의 ⌘C도 함께 깜박입니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите ⌘C — клавиши подсветятся, а в строке меню мигнёт ⌘C."
+          }
         }
       }
     },
@@ -13453,6 +14839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "예시 클립"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пример записи"
           }
         }
       }
@@ -13512,6 +14904,12 @@
             "state": "translated",
             "value": "저장됨!"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено!"
+          }
         }
       }
     },
@@ -13569,6 +14967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "예시 복사"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать пример"
           }
         }
       }
@@ -13628,6 +15032,12 @@
             "state": "translated",
             "value": "또는"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "или"
+          }
         }
       }
     },
@@ -13685,6 +15095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사하기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копия"
           }
         }
       }
@@ -13744,6 +15160,12 @@
             "state": "translated",
             "value": "패널 열기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Панель"
+          }
         }
       }
     },
@@ -13801,6 +15223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставка"
           }
         }
       }
@@ -13860,6 +15288,12 @@
             "state": "translated",
             "value": "연습용 입력창"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поле для тренировки"
+          }
         }
       }
     },
@@ -13917,6 +15351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "먼저 아래 입력창을 클릭해 커서를 놓으세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите на поле ввода ниже, чтобы поставить курсор"
           }
         }
       }
@@ -13976,6 +15416,12 @@
             "state": "translated",
             "value": "메모나 메신저에 붙여넣을 때처럼 먼저 텍스트가 들어갈 위치를 클릭합니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как при вставке в Заметках или Сообщениях: сначала укажите место для текста."
+          }
         }
       }
     },
@@ -14033,6 +15479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1단계: 여기를 클릭"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 1: Нажмите на поле"
           }
         }
       }
@@ -14092,6 +15544,12 @@
             "state": "translated",
             "value": "커서 깜박임"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсор активен"
+          }
         }
       }
     },
@@ -14149,6 +15607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "여기를 클릭해 커서를 놓으세요…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите здесь, чтобы поставить курсор…"
           }
         }
       }
@@ -14208,6 +15672,12 @@
             "state": "translated",
             "value": "붙여넣은 내용이 바로 여기에 표시됩니다…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставленный текст появится здесь…"
+          }
         }
       }
     },
@@ -14265,6 +15735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "위 입력창을 클릭해 커서를 놓은 뒤 ⇧⌘V를 누르세요:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После нажатия на поле выше нажмите ⇧⌘V:"
           }
         }
       }
@@ -14324,6 +15800,12 @@
             "state": "translated",
             "value": "이제 ⇧⌘V를 눌러 클립보드 패널을 여세요"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теперь откройте ленту буфера обмена"
+          }
         }
       }
     },
@@ -14381,6 +15863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "입력창에서 커서가 깜박이고 있습니다. ⇧와 ⌘를 누른 채 V를 누르세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсор мигает в поле ввода. Нажмите ⇧⌘V, чтобы открыть Paste It."
           }
         }
       }
@@ -14440,6 +15928,12 @@
             "state": "translated",
             "value": "지금 ⇧ + ⌘를 누른 상태에서 V를 눌러 패널을 여세요:"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теперь удерживайте ⇧ + ⌘ и нажмите V, чтобы открыть Paste It:"
+          }
         }
       }
     },
@@ -14497,6 +15991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⇧⌘V를 다른 앱이 사용 중일 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧⌘V может использоваться другим приложением."
           }
         }
       }
@@ -14556,6 +16056,12 @@
             "state": "translated",
             "value": "타임라인 열기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть ленту"
+          }
         }
       }
     },
@@ -14613,6 +16119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아래 카드를 위 입력창에 붙여넣으세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте запись в поле ввода"
           }
         }
       }
@@ -14672,6 +16184,12 @@
             "state": "translated",
             "value": "아래 패널에서 Return을 누르거나 카드를 이중 클릭하면 위 입력창에 바로 들어갑니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дважды щёлкните карточку ниже или нажмите Return, чтобы вставить текст прямо в поле."
+          }
         }
       }
     },
@@ -14729,6 +16247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 대기 중…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание вставки…"
           }
         }
       }
@@ -14788,6 +16312,12 @@
             "state": "translated",
             "value": "아래 패널에서 Return을 누르거나 방금 복사한 카드를 이중 클릭하세요:"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В ленте ниже нажмите Return или дважды щёлкните карточку:"
+          }
         }
       }
     },
@@ -14845,6 +16375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Return, ⌘1을 누르거나 아래 카드를 이중 클릭하세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите Return, ⌘1 или дважды щёлкните карточку ниже"
           }
         }
       }
@@ -14904,6 +16440,12 @@
             "state": "translated",
             "value": "원스텝 붙여넣기 활성화"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите вставку в один шаг"
+          }
         }
       }
     },
@@ -14961,6 +16503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "손쉬운 사용을 한 번만 허용하면 모든 Mac 앱에 바로 붙여넣을 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите Универсальный доступ один раз, чтобы Paste It вставлял напрямую в любое приложение Mac."
           }
         }
       }
@@ -15020,6 +16568,12 @@
             "state": "translated",
             "value": "1. 아래 ‘손쉬운 사용 허용…’을 클릭하세요(시스템 알림이 뜨면 시스템 설정 열기 선택)."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Нажмите «Разрешить Универсальный доступ…» ниже (если macOS спросит, выберите «Открыть Системные настройки»)."
+          }
         }
       }
     },
@@ -15077,6 +16631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "2. ‘개인정보 보호 및 보안 → 손쉬운 사용’에서 Paste It을 켜면 자동으로 돌아와 붙여넣습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Включите Paste It в «Конфиденциальность и безопасность» → «Универсальный доступ» — мы вернёмся и вставим автоматически."
           }
         }
       }
@@ -15136,6 +16696,12 @@
             "state": "translated",
             "value": "권한 대기 중 — ⌃⌘V 서식 없이 붙여넣기와 붙여넣기 스택도 함께 열립니다"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание разрешения — также открывает ⌃⌘V без стиля и стек вставки"
+          }
         }
       }
     },
@@ -15193,6 +16759,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "손쉬운 사용 허용…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить доступ…"
           }
         }
       }
@@ -15252,6 +16824,12 @@
             "state": "translated",
             "value": "권한 없이 복사 전용으로 계속"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовать «Только копировать»"
+          }
         }
       }
     },
@@ -15309,6 +16887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "입력 상자에 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте в поле"
           }
         }
       }
@@ -15368,6 +16952,12 @@
             "state": "translated",
             "value": "복사되었습니다! 아래 입력 상자에서 ⌘V를 눌러 완료하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись скопирована! Нажмите ⌘V в поле для тренировки."
+          }
         }
       }
     },
@@ -15425,6 +17015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "여기를 클릭하고 ⌘V를 눌러 붙여넣기…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите здесь и нажмите ⌘V…"
           }
         }
       }
@@ -15484,6 +17080,12 @@
             "state": "translated",
             "value": "여기서 ⌘V"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите ⌘V здесь"
+          }
         }
       }
     },
@@ -15541,6 +17143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 완료!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставлено!"
           }
         }
       }
@@ -15600,6 +17208,12 @@
             "state": "translated",
             "value": "모두 준비되었습니다!"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё готово!"
+          }
         }
       }
     },
@@ -15657,6 +17271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사, ⇧⌘V 열기, 붙여넣기까지 완료했습니다. Paste It은 메뉴 막대에서 조용히 대기합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировано, открыто через ⇧⌘V и вставлено. Paste It тихо работает в строке меню."
           }
         }
       }
@@ -15716,6 +17336,12 @@
             "state": "translated",
             "value": "직접 붙여넣기 활성화됨 — 원스텝 붙여넣기 준비 완료"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прямая вставка включена — можно вставлять в один шаг"
+          }
         }
       }
     },
@@ -15773,6 +17399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사 전용 모드 — 설정에서 언제든 직접 붙여넣기를 켤 수 있습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим «Только копировать» — прямую вставку можно включить в Настройках"
           }
         }
       }
@@ -15832,6 +17464,12 @@
             "state": "translated",
             "value": "Paste It 시작하기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать работу с Paste It"
+          }
         }
       }
     },
@@ -15889,6 +17527,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록 및 저장 공간"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История и хранилище"
           }
         }
       }
@@ -15948,6 +17592,12 @@
             "state": "translated",
             "value": "스택 및 폴더"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек и папки"
+          }
         }
       }
     },
@@ -16005,6 +17655,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "개인정보 및 연동"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приватность и интеграции"
           }
         }
       }
@@ -16064,6 +17720,12 @@
             "state": "translated",
             "value": "기록 및 저장 공간"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История и хранилище"
+          }
         }
       }
     },
@@ -16121,6 +17783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "스택 및 폴더"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек и папки"
           }
         }
       }
@@ -16180,6 +17848,12 @@
             "state": "translated",
             "value": "개인정보 및 연동"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приватность и интеграции"
+          }
         }
       }
     },
@@ -16237,6 +17911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기본"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию"
           }
         }
       }
@@ -16296,6 +17976,12 @@
             "state": "translated",
             "value": "이중 클릭, Return 또는 ⌘1–9로 현재 활성 앱에 바로 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Двойной клик, Return или ⌘1–9 вставляют напрямую в активное приложение."
+          }
         }
       }
     },
@@ -16353,6 +18039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "손쉬운 사용 권한 없이 클립보드에 복사하며 직접 ⌘V를 누릅니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записывает в буфер без Универсального доступа; нажимайте ⌘V вручную."
           }
         }
       }
@@ -16412,6 +18104,12 @@
             "state": "translated",
             "value": "손쉬운 사용이 허용되어 바로 붙여넣기, ⌃⌘V, 붙여넣기 스택을 사용할 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Универсальный доступ разрешён для вставки в один шаг, ⌃⌘V без стиля и стека вставки."
+          }
         }
       }
     },
@@ -16469,6 +18167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "준비됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
           }
         }
       }
@@ -16528,6 +18232,12 @@
             "state": "translated",
             "value": "캡처 일시 정지 / 재개(메뉴)"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза / возобновление захвата (в меню)"
+          }
         }
       }
     },
@@ -16585,6 +18295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "/ 첨부 한도 %@ · %lld개"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "из лимита %@ · записей: %lld"
           }
         }
       }
@@ -16644,6 +18360,12 @@
             "state": "translated",
             "value": "첨부 파일"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вложения"
+          }
         }
       }
     },
@@ -16701,6 +18423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "썸네일"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Миниатюры"
           }
         }
       }
@@ -16760,6 +18488,12 @@
             "state": "translated",
             "value": "텍스트 및 색인"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текст и индекс"
+          }
         }
       }
     },
@@ -16817,6 +18551,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "첨부 파일 저장 한도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимит хранилища вложений"
           }
         }
       }
@@ -16876,6 +18616,12 @@
             "state": "translated",
             "value": "저장되지 않은 일반 기록"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Несохранённые записи ленты"
+          }
         }
       }
     },
@@ -16933,6 +18679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고정됨 및 폴더를 포함한 모든 기록"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё, включая «Закреплённые» и папки"
           }
         }
       }
@@ -16992,6 +18744,12 @@
             "state": "translated",
             "value": "복사한 순서대로 차례로 붙여넣어 여러 입력란 작성에 적합합니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставляет в порядке копирования — удобно для заполнения форм."
+          }
         }
       }
     },
@@ -17049,6 +18807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "가장 최근에 복사한 항목부터 역순으로 붙여넣습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала вставляет последнее скопированное, двигаясь по стеку назад."
           }
         }
       }
@@ -17108,6 +18872,12 @@
             "state": "translated",
             "value": "타임라인 탭 미리보기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предпросмотр вкладок ленты"
+          }
         }
       }
     },
@@ -17165,6 +18935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기본 탭 · 모든 클립에서 고정 또는 고정 해제"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встроенная вкладка · закрепляйте любую запись"
           }
         }
       }
@@ -17224,6 +19000,12 @@
             "state": "translated",
             "value": "사용자 지정 폴더 %lld / %lld개 사용 중"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Использовано папок: %lld из %lld"
+          }
         }
       }
     },
@@ -17281,6 +19063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "비밀번호 및 임시 클립보드 마커는 자동으로 건너뜁니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Метки паролей и временных данных пропускаются автоматически"
           }
         }
       }
@@ -17340,6 +19128,12 @@
             "state": "translated",
             "value": "로컬 MCP 서버"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальный сервер MCP"
+          }
         }
       }
     },
@@ -17397,6 +19191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "로컬 MCP 서버 활성화"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить локальный сервер MCP"
           }
         }
       }
@@ -17456,6 +19256,12 @@
             "state": "translated",
             "value": "로컬 전용 · 읽기 전용"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loopback · Только чтение"
+          }
         }
       }
     },
@@ -17513,6 +19319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировано"
           }
         }
       }
@@ -17572,6 +19384,12 @@
             "state": "translated",
             "value": "Paste It 실행 중 로컬 AI 에이전트가 127.0.0.1을 통해 기록을 검색하고 읽을 수 있도록 합니다. 기록이나 설정 변경 권한은 노출되지 않습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позволяет локальным ИИ-агентам искать и читать историю буфера обмена через 127.0.0.1, пока запущен Paste It. Изменение ленты, захвата и настроек недоступно."
+          }
         }
       }
     },
@@ -17629,6 +19447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "무제한(저장 공간 한도 기준)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без лимита (по размеру хранилища)"
           }
         }
       }
@@ -17688,6 +19512,12 @@
             "state": "translated",
             "value": "새 항목 수 한도: %@"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый лимит записей: %@"
+          }
         }
       }
     },
@@ -17745,6 +19575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "캡처 중"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захват"
           }
         }
       }
@@ -17804,6 +19640,12 @@
             "state": "translated",
             "value": "일시 정지됨"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На паузе"
+          }
         }
       }
     },
@@ -17861,6 +19703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 Mac에 %lld개 저장됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записей на этом Mac: %lld"
           }
         }
       }
@@ -17920,6 +19768,12 @@
             "state": "translated",
             "value": "직접 실습"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Практика"
+          }
         }
       }
     },
@@ -17977,6 +19831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기본 조작 실습"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Интерактивная практика"
           }
         }
       }
@@ -18036,6 +19896,12 @@
             "state": "translated",
             "value": "실습용 입력창에서 복사, ⇧⌘V 열기, 바로 붙여넣기를 직접 연습합니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробуйте скопировать, открыть через ⇧⌘V и вставить в живое поле."
+          }
         }
       }
     },
@@ -18093,6 +19959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고급 기능 실습실"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лаборатория возможностей"
           }
         }
       }
@@ -18152,6 +20024,12 @@
             "state": "translated",
             "value": "4단계 실습"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 навыка"
+          }
         }
       }
     },
@@ -18209,6 +20087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Space 미리보기, 인라인 편집, 다중 선택, 붙여넣기 스택을 직접 실습합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Песочница для просмотра по Пробелу, правки текста, множественного выбора и стека вставки."
           }
         }
       }
@@ -18268,6 +20152,12 @@
             "state": "translated",
             "value": "닫기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть"
+          }
         }
       }
     },
@@ -18325,6 +20215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "고급 기능 인터랙티브 실습실"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лаборатория возможностей"
           }
         }
       }
@@ -18384,6 +20280,12 @@
             "state": "translated",
             "value": "초기화"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить"
+          }
         }
       }
     },
@@ -18441,6 +20343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "4 / 4 모두 마스터 ✓"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все 4 освоены ✓"
           }
         }
       }
@@ -18500,6 +20408,12 @@
             "state": "translated",
             "value": "%lld / 4 완료"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освоено: %lld / 4"
+          }
         }
       }
     },
@@ -18557,6 +20471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "미리보기·편집"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотр и правка"
           }
         }
       }
@@ -18616,6 +20536,12 @@
             "state": "translated",
             "value": "순수 텍스트"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без стиля"
+          }
         }
       }
     },
@@ -18673,6 +20599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다중 선택"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мультивыбор"
           }
         }
       }
@@ -18732,6 +20664,12 @@
             "state": "translated",
             "value": "붙여넣기 스택"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек вставки"
+          }
         }
       }
     },
@@ -18789,6 +20727,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "완료됨 ✓"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово ✓"
           }
         }
       }
@@ -18848,6 +20792,12 @@
             "state": "translated",
             "value": "다음 스킬 →"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дальше →"
+          }
         }
       }
     },
@@ -18905,6 +20855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "완료"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
           }
         }
       }
@@ -18964,6 +20920,12 @@
             "state": "translated",
             "value": "또는"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "или"
+          }
         }
       }
     },
@@ -19021,6 +20983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Space 미리보기 및 붙여넣기 전 즉시 편집"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотр по Пробелу и правка перед вставкой"
           }
         }
       }
@@ -19080,6 +21048,12 @@
             "state": "translated",
             "value": "Space를 눌러 큰 미리보기를 열고 ⌘E(또는 텍스트 클릭)로 내용을 바로 수정해 보세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите Пробел для просмотра записи в большом окне, затем ⌘E (или щёлкните текст), чтобы изменить её на месте."
+          }
         }
       }
     },
@@ -19137,6 +21111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1단계: Space로 미리보기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 1: Нажмите Пробел для просмотра"
           }
         }
       }
@@ -19196,6 +21176,12 @@
             "state": "translated",
             "value": "2단계: ⌘E 또는 텍스트 클릭"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 2: Нажмите ⌘E или щёлкните текст"
+          }
         }
       }
     },
@@ -19253,6 +21239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "제품 디자인 리뷰 — 목요일 15:00 · 회의실 B"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синк по дизайну — чт 15:00 · Комната B"
           }
         }
       }
@@ -19312,6 +21304,12 @@
             "state": "translated",
             "value": "제품 디자인 리뷰 — 금요일 16:30 · 온라인"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синк по дизайну — пт 16:30 · Онлайн"
+          }
         }
       }
     },
@@ -19369,6 +21367,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Space 미리보기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотр по Пробелу"
           }
         }
       }
@@ -19428,6 +21432,12 @@
             "state": "translated",
             "value": "저장 ↩"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить ↩"
+          }
         }
       }
     },
@@ -19485,6 +21495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "편집(⌘E)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить (⌘E)"
           }
         }
       }
@@ -19544,6 +21560,12 @@
             "state": "translated",
             "value": "빠른 변경:"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрая правка:"
+          }
         }
       }
     },
@@ -19601,6 +21623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "키보드의 스페이스바를 누르세요(또는 아래 Space 클릭)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите Пробел на клавиатуре (или кнопку ниже)"
           }
         }
       }
@@ -19660,6 +21688,12 @@
             "state": "translated",
             "value": "수정됨"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновлено"
+          }
         }
       }
     },
@@ -19717,6 +21751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌃⌘V 일회성 서식 제거 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разовая вставка без форматирования"
           }
         }
       }
@@ -19776,6 +21816,12 @@
             "state": "translated",
             "value": "⌃⌘V(타임라인에서는 ⇧↩)를 눌러 원본 서식은 클립보드에 유지한 채 깔끔한 텍스트만 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите ⌃⌘V (или ⇧↩ в ленте), чтобы один раз убрать шрифты и цвета, сохранив исходный буфер."
+          }
         }
       }
     },
@@ -19833,6 +21879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "방법 1 또는 2 시도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробуйте способ 1 или 2"
           }
         }
       }
@@ -19892,6 +21944,12 @@
             "state": "translated",
             "value": "현재 클립보드(서식 있는 HTML)"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Текущий буфер (Rich HTML)"
+          }
         }
       }
     },
@@ -19949,6 +22007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드의 원본 서식 텍스트는 그대로 유지됩니다!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходный форматированный буфер сохранён!"
           }
         }
       }
@@ -20008,6 +22072,12 @@
             "state": "translated",
             "value": "일반 ⌘V를 누르면 크고 화려한 보라색 서식까지 그대로 붙여넣어집니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычная ⌘V вставит крупный фиолетовый стиль."
+          }
         }
       }
     },
@@ -20065,6 +22135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이메일 답장 초안"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Черновик письма"
           }
         }
       }
@@ -20124,6 +22200,12 @@
             "state": "translated",
             "value": "순수 텍스트 ✓"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычный текст ✓"
+          }
         }
       }
     },
@@ -20181,6 +22263,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "안녕하세요 팀, 주요 현황 공유드립니다:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Привет, команда, короткое обновление:"
           }
         }
       }
@@ -20240,6 +22328,12 @@
             "state": "translated",
             "value": "⌃⌘V를 누르거나 아래 버튼을 클릭해 깔끔한 텍스트를 붙여넣으세요…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите ⌃⌘V (или кнопку ниже), чтобы вставить чистый текст…"
+          }
         }
       }
     },
@@ -20297,6 +22391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "서식 없이 붙여넣기(⌃⌘V)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить без форматирования (⌃⌘V)"
           }
         }
       }
@@ -20356,6 +22456,12 @@
             "state": "translated",
             "value": "⌘-클릭 다중 선택 및 순서대로 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последовательная вставка с ⌘-кликом"
+          }
         }
       }
     },
@@ -20413,6 +22519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "원하는 순서대로 여러 카드를 클릭해 ① ② ③ 번호를 매긴 뒤 Return으로 한 번에 붙여넣습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите несколько карточек в любом порядке (① ② ③) и нажмите Return, чтобы вставить их по очереди."
           }
         }
       }
@@ -20472,6 +22584,12 @@
             "state": "translated",
             "value": "1단계: 아래 카드 2~3개 클릭"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 1: Выберите 2–3 карточки ниже"
+          }
         }
       }
     },
@@ -20529,6 +22647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "2단계: Return으로 순서대로 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 2: Нажмите Return для вставки по порядку"
           }
         }
       }
@@ -20588,6 +22712,12 @@
             "state": "translated",
             "value": "담당자"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Контакт"
+          }
         }
       }
     },
@@ -20645,6 +22775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이메일"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
           }
         }
       }
@@ -20704,6 +22840,12 @@
             "state": "translated",
             "value": "주문 번호"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Номер заказа"
+          }
         }
       }
     },
@@ -20761,6 +22903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "대상 메모창"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заметка назначения"
           }
         }
       }
@@ -20820,6 +22968,12 @@
             "state": "translated",
             "value": "선택한 %lld개 순서대로 붙여넣기 ↩"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить по порядку (%lld) ↩"
+          }
         }
       }
     },
@@ -20877,6 +23031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아래 카드 2~3개를 클릭한 뒤(역순으로도 클릭해 보세요!) Return을 누르세요…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите 2–3 карточки ниже (можно в обратном порядке) и нажмите Return…"
           }
         }
       }
@@ -20936,6 +23096,12 @@
             "state": "translated",
             "value": "+ 카드 클릭"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ Выбрать карточки"
+          }
         }
       }
     },
@@ -20993,6 +23159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⇧⌘C 붙여넣기 스택으로 연속 폼 입력"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек вставки для форм с несколькими полями"
           }
         }
       }
@@ -21052,6 +23224,12 @@
             "state": "translated",
             "value": "⇧⌘C로 스택을 열고 여러 항목을 복사한 뒤 ⌘V만 반복해서 누르면 순서대로 입력됩니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите ⇧⌘C для сбора, скопируйте значения в очередь, затем нажимайте ⌘V, чтобы заполнять поля по одному."
+          }
         }
       }
     },
@@ -21109,6 +23287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "1단계: ⇧⌘C로 스택 열기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 1: Нажмите ⇧⌘C, чтобы открыть стек"
           }
         }
       }
@@ -21168,6 +23352,12 @@
             "state": "translated",
             "value": "2단계: ⌘C 또는 항목 클릭"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 2: Нажмите ⌘C или щёлкните фрагменты"
+          }
         }
       }
     },
@@ -21225,6 +23415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "3단계: ⌘V로 차례대로 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шаг 3: Нажимайте ⌘V для вставки"
           }
         }
       }
@@ -21284,6 +23480,12 @@
             "state": "translated",
             "value": "서울특별시 강남구"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Купертино, Калифорния"
+          }
         }
       }
     },
@@ -21341,6 +23543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이름"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя"
           }
         }
       }
@@ -21400,6 +23608,12 @@
             "state": "translated",
             "value": "이메일"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
         }
       }
     },
@@ -21457,6 +23671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지역"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Город"
           }
         }
       }
@@ -21516,6 +23736,12 @@
             "state": "translated",
             "value": "1. 항목을 스택에 복사(⌘C 또는 클릭):"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Скопируйте поля в очередь (⌘C или клик):"
+          }
         }
       }
     },
@@ -21573,6 +23799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "2. 대상 입력 폼(⌘V를 반복해서 누르기):"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Целевая форма (нажимайте ⌘V):"
           }
         }
       }
@@ -21632,6 +23864,12 @@
             "state": "translated",
             "value": "다음 항목 붙여넣기(⌘V)"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить следующее (⌘V)"
+          }
         }
       }
     },
@@ -21689,6 +23927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘V 대기 중…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание ⌘V…"
           }
         }
       }
@@ -21748,6 +23992,12 @@
             "state": "translated",
             "value": "스택 항목 모두 붙여넣기 완료 ✓"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очередь вставлена по порядку ✓"
+          }
         }
       }
     },
@@ -21805,6 +24055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 스택이 닫혀 있습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек вставки закрыт"
           }
         }
       }
@@ -21864,6 +24120,12 @@
             "state": "translated",
             "value": "Q4 출시 계획 — 서식 없이 깔끔하게 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск Q4 — чистый текст"
+          }
         }
       }
     },
@@ -21921,6 +24183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "↓ 화면 아래 실제 타임라인에서 조작하세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↓ Работайте в реальной ленте ниже"
           }
         }
       }
@@ -21980,6 +24248,12 @@
             "state": "translated",
             "value": "아래 입력란에서 비교 · 실제 타임라인 연동"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поле ниже + реальная лента"
+          }
         }
       }
     },
@@ -22037,6 +24311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "→ 화면 오른쪽에 실제 붙여넣기 스택 표시"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "→ Реальный стек вставки откроется справа"
           }
         }
       }
@@ -22096,6 +24376,12 @@
             "state": "translated",
             "value": "클립보드 캡처가 일시정지됨 — 재개해야 샘플이 실제 패널에 표시됩니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захват буфера обмена приостановлен — возобновите его, чтобы примеры появлялись в реальных панелях."
+          }
         }
       }
     },
@@ -22153,6 +24439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "미리보기 열기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть окно"
           }
         }
       }
@@ -22212,6 +24504,12 @@
             "state": "translated",
             "value": "텍스트 수정 후 Esc로 저장"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Измените текст и нажмите Esc"
+          }
         }
       }
     },
@@ -22269,6 +24567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "타임라인 포커스 ↓"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лента ↓"
           }
         }
       }
@@ -22328,6 +24632,12 @@
             "state": "translated",
             "value": "실제 타임라인 카드에 저장됨:"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено в реальную карточку:"
+          }
         }
       }
     },
@@ -22385,6 +24695,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택된 타임라인 카드:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрана карточка в ленте:"
           }
         }
       }
@@ -22444,6 +24760,12 @@
             "state": "translated",
             "value": "비교:"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравните:"
+          }
         }
       }
     },
@@ -22501,6 +24823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "서식 포함 vs"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "со стилем и"
           }
         }
       }
@@ -22560,6 +24888,12 @@
             "state": "translated",
             "value": "순수 텍스트"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "без стиля"
+          }
         }
       }
     },
@@ -22617,6 +24951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "지우기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить"
           }
         }
       }
@@ -22676,6 +25016,12 @@
             "state": "translated",
             "value": "방법 1"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Способ 1"
+          }
         }
       }
     },
@@ -22733,6 +25079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "입력창:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В редакторе:"
           }
         }
       }
@@ -22792,6 +25144,12 @@
             "state": "translated",
             "value": "방법 2"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Способ 2"
+          }
         }
       }
     },
@@ -22849,6 +25207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "타임라인 카드 선택 시:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранная карточка:"
           }
         }
       }
@@ -22908,6 +25272,12 @@
             "state": "translated",
             "value": "바로 순수 텍스트 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "вставить без стиля"
+          }
         }
       }
     },
@@ -22965,6 +25335,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "서식 확인! 이제 순수 텍스트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Со стилем! Теперь попробуйте без"
           }
         }
       }
@@ -23024,6 +25400,12 @@
             "state": "translated",
             "value": "서식 텍스트 준비 완료! 여기서 방법 1(⌘V vs ⌃⌘V)을 써보거나, 아래 타임라인 카드를 클릭해 ⇧↩(방법 2)을 눌러보세요…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись готова! Попробуйте способ 1 здесь (⌘V и ⌃⌘V) или способ 2 — выберите карточку в ленте ниже и нажмите ⇧↩…"
+          }
         }
       }
     },
@@ -23081,6 +25463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아래 타임라인에서"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удерживайте"
           }
         }
       }
@@ -23140,6 +25528,12 @@
             "state": "translated",
             "value": "키를 누른 채 여러 카드를 클릭 후"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "и выбирайте карточки, затем"
+          }
         }
       }
     },
@@ -23197,6 +25591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "2장 이상 선택"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите минимум 2"
           }
         }
       }
@@ -23256,6 +25656,12 @@
             "state": "translated",
             "value": "1장 선택됨 · 1장 더 클릭"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано: 1 · выберите ещё 1"
+          }
         }
       }
     },
@@ -23313,6 +25719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld개 선택됨(2개 이상 선택)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрано: %lld (нужно минимум 2)"
           }
         }
       }
@@ -23372,6 +25784,12 @@
             "state": "translated",
             "value": "타임라인 선택 순서"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порядок выбора в ленте"
+          }
         }
       }
     },
@@ -23429,6 +25847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "아래 타임라인 카드를 ⌘-클릭하세요…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘-клик по карточкам в ленте ниже…"
           }
         }
       }
@@ -23488,6 +25912,12 @@
             "state": "translated",
             "value": "먼저 ⌘ 키를 누른 채 카드를 2장 이상 선택하세요"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала выберите минимум 2 карточки через ⌘-клик"
+          }
         }
       }
     },
@@ -23545,6 +25975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "순차 붙여넣기 결과"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Результат последовательной вставки"
           }
         }
       }
@@ -23604,6 +26040,12 @@
             "state": "translated",
             "value": "준비 완료! Return 키로 순서대로 붙여넣기…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово! Нажмите Return в ленте…"
+          }
         }
       }
     },
@@ -23661,6 +26103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택한 카드가 순서대로 여기에 입력됩니다…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранные записи вставятся сюда по порядку…"
           }
         }
       }
@@ -23720,6 +26168,12 @@
             "state": "translated",
             "value": "오른쪽 스택: %lld개 · %@"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стек справа: %lld · %@"
+          }
         }
       }
     },
@@ -23777,6 +26231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "스택에 복사(클릭 또는 ⌘C):"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать в стек:"
           }
         }
       }
@@ -23836,6 +26296,12 @@
             "state": "translated",
             "value": "클릭 후 ⌘V"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите и ⌘V"
+          }
         }
       }
     },
@@ -23893,6 +26359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "외부 앱으로 자동 붙여넣기에는 손쉬운 사용 권한이 필요합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для автовставки в другие приложения нужен Универсальный доступ."
           }
         }
       }
@@ -23952,6 +26424,12 @@
             "state": "translated",
             "value": "팁: 이미지 카드에서 Space를 누르면 OCR 텍스트 탭도 바로 확인할 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совет: Пробел также показывает изображения (с OCR-текстом) и веб-ссылки."
+          }
         }
       }
     },
@@ -24009,6 +26487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "팁: ⌃⌘V는 이번 한 번만 서식을 제거하며 원래 클립보드의 서식은 그대로 유지됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совет: ⌃⌘V один раз снимает стили, не перезаписывая форматированный буфер."
           }
         }
       }
@@ -24068,6 +26552,12 @@
             "state": "translated",
             "value": "팁: 다중 선택 후 ⇧↩를 누르면 선택한 모든 카드를 순수 텍스트로 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совет: нажмите ⇧↩ после мультивыбора, чтобы вставить всё обычным текстом."
+          }
         }
       }
     },
@@ -24125,6 +26615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "팁: 오른쪽 스택 패널 상단의 ↑/↓ 버튼으로 FIFO / LIFO 순서를 전환할 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Совет: стрелка ↑/↓ в панели стека справа переключает порядок FIFO / LIFO."
           }
         }
       }
@@ -24184,6 +26680,12 @@
             "state": "translated",
             "value": "4가지 고급 기능 이어서 체험하기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте 4 мощные функции"
+          }
         }
       }
     },
@@ -24241,6 +26743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "실제 패널에서 Space 미리보기·⌘E 편집, ⌃⌘V 순수 텍스트, ⌘ 다중 선택, ⇧⌘C 붙여넣기 스택을 직접 실습해 보세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потренируйтесь с просмотром по Пробелу и ⌘E, вставкой без стиля ⌃⌘V, ⌘-кликом и стеком ⇧⌘C в реальных панелях."
           }
         }
       }
@@ -24300,6 +26808,12 @@
             "state": "translated",
             "value": "실습 시작"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В лабораторию"
+          }
         }
       }
     },
@@ -24357,6 +26871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "인터랙티브 경험 업데이트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Интерактивное обновление"
           }
         }
       }
@@ -24416,6 +26936,12 @@
             "state": "translated",
             "value": "실제 패널에서 직접 익히는 4가지 고급 워크플로"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освойте Paste It прямо в живых панелях"
+          }
         }
       }
     },
@@ -24473,6 +26999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드 기록과 설정은 그대로 안전하게 유지됩니다. 1분 동안 4가지 핵심 기능을 직접 체험해 보세요(카드를 클릭하면 바로 시작):"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваша история и настройки не изменятся. Потратьте минуту на 4 сценария — нажмите на любой навык:"
           }
         }
       }
@@ -24532,6 +27064,12 @@
             "state": "translated",
             "value": "Space 미리보기 및 ⌘E 즉시 편집"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотр по Пробелу и правка"
+          }
         }
       }
     },
@@ -24589,6 +27127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "타임라인 위에 큰 미리보기를 띄우고 붙여넣기 전에 ⌘E로 텍스트를 바로 수정합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывайте полный текст над лентой и нажимайте ⌘E для правки на месте."
           }
         }
       }
@@ -24648,6 +27192,12 @@
             "state": "translated",
             "value": "⌃⌘V 일회성 서식 제거 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разовая вставка без стиля"
+          }
         }
       }
     },
@@ -24705,6 +27255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "웹이나 문서의 화려한 서식만 한 번 제거하고 원래 서식 있는 클립보드는 유지합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Убирайте лишние шрифты и цвета, сохраняя исходный буфер обмена."
           }
         }
       }
@@ -24764,6 +27320,12 @@
             "state": "translated",
             "value": "⌘-클릭 다중 선택 순차 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставка по порядку с ⌘-кликом"
+          }
         }
       }
     },
@@ -24821,6 +27383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘ 키를 누른 채 여러 카드를 선택하고 Return으로 순서대로 한 번에 붙여넣습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите несколько карточек и нажмите Return, чтобы вставить их по очереди."
           }
         }
       }
@@ -24880,6 +27448,12 @@
             "state": "translated",
             "value": "⇧⌘C 연속 붙여넣기 스택"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очередь стека вставки"
+          }
         }
       }
     },
@@ -24937,6 +27511,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "오른쪽 스택에 여러 항목을 복사해 두고 폼에서 ⌘V만 반복해 차례대로 입력합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Собирайте поля в боковую панель и заполняйте формы повторным ⌘V."
           }
         }
       }
@@ -24996,6 +27576,12 @@
             "state": "translated",
             "value": "30초 기본 가이드 다시 보기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить основы (30 с)"
+          }
         }
       }
     },
@@ -25053,6 +27639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "나중에"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позже"
           }
         }
       }
@@ -25112,6 +27704,12 @@
             "state": "translated",
             "value": "4가지 고급 기능 체험하기 →"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть лабораторию →"
+          }
         }
       }
     },
@@ -25169,6 +27767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "다른 기기에서 복사됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С другого устройства"
           }
         }
       }
@@ -25228,6 +27832,12 @@
             "state": "translated",
             "value": "공통 클립보드(Handoff)"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Универсальный буфер (Handoff)"
+          }
         }
       }
     },
@@ -25285,6 +27895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone 및 iPad의 공통 클립보드 기록"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Захватывать Универсальный буфер с iPhone и iPad"
           }
         }
       }
@@ -25344,6 +27960,12 @@
             "state": "translated",
             "value": "두 기기에서 동일한 Apple 계정, Wi-Fi, Bluetooth 및 Handoff가 켜져 있어야 합니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нужны один Apple Account, Wi-Fi, Bluetooth и включённый Handoff на обоих устройствах."
+          }
         }
       }
     },
@@ -25401,6 +28023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirDrop 및 Handoff…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop и Handoff…"
           }
         }
       }
@@ -25460,6 +28088,12 @@
             "state": "translated",
             "value": "macOS는 연속성 기능으로 근처 iPhone·iPad에서 복사한 항목을 전달합니다. 끄면 원격 항목을 기록하지 않으며 다른 앱의 기본 ⌘V 붙여넣기에는 영향을 주지 않습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS передаёт копии с ближайших iPhone и iPad через Continuity. При выключении Paste It игнорирует удалённые записи, не влияя на стандартный ⌘V в других приложениях."
+          }
         }
       }
     },
@@ -25517,6 +28151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드 읽기가 허용됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтение буфера обмена разрешено"
           }
         }
       }
@@ -25576,6 +28216,12 @@
             "state": "translated",
             "value": "백그라운드에서 로컬 복사 항목과 공통 클립보드 항목을 정상적으로 기록할 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It может в фоне захватывать локальные копии и записи Универсального буфера."
+          }
         }
       }
     },
@@ -25633,6 +28279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립보드 읽기 시 확인 요청됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтение буфера обмена требует подтверждения"
           }
         }
       }
@@ -25692,6 +28344,12 @@
             "state": "translated",
             "value": "반복 알림을 방지하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 ‘항상 허용’으로 설정하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите «Всегда разрешать» для Paste It в «Конфиденциальность и безопасность» → «Вставка из других программ»."
+          }
         }
       }
     },
@@ -25749,6 +28407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS에서 클립보드 읽기가 차단됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтение буфера обмена заблокировано macOS"
           }
         }
       }
@@ -25808,6 +28472,12 @@
             "state": "translated",
             "value": "로컬 및 iPhone Handoff 복사본을 기록하려면 개인정보 보호 및 보안 → 다른 앱에서 붙여넣기에서 Paste It을 허용하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите Paste It в «Конфиденциальность и безопасность» → «Вставка из других программ», чтобы захватывать локальные копии и Handoff с iPhone."
+          }
         }
       }
     },
@@ -25865,6 +28535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "접근 허용…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить доступ…"
           }
         }
       }
@@ -25924,6 +28600,12 @@
             "state": "translated",
             "value": "macOS Handoff 새로고침 필요"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требуется перезапуск Handoff в macOS"
+          }
         }
       }
     },
@@ -25981,6 +28663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS 클립보드 서비스가 백그라운드에서 재시작되어 Mac → iPhone 동기화가 일시 중지되었습니다. 시스템 설정에서 Handoff를 껐다가 다시 켜거나 Mac을 재시동하면 복구됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS перезапустила службу буфера обмена в фоне, поэтому синхронизация Mac → iPhone приостановлена. Выключите и снова включите Handoff в Системных настройках (или перезагрузите Mac)."
           }
         }
       }
@@ -26040,6 +28728,12 @@
             "state": "translated",
             "value": "Paste It을 ‘응용 프로그램’으로 이동할까요?"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить Paste It в «Программы»?"
+          }
         }
       }
     },
@@ -26097,6 +28791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paste It이 디스크 이미지 또는 임시 폴더에서 실행 중입니다. 자동 업데이트와 로그인 시 실행이 안정적으로 작동하도록 지금 ‘응용 프로그램’ 폴더로 이동하고 다시 엽니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste It запущен из образа диска или временной папки. Переместите его в «Программы», чтобы надёжно работали автообновления и запуск при входе."
           }
         }
       }
@@ -26156,6 +28856,12 @@
             "state": "translated",
             "value": "업데이트하려면 ‘응용 프로그램’으로 이동하세요"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместите Paste It в «Программы» для обновления"
+          }
         }
       }
     },
@@ -26213,6 +28919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "디스크 이미지 또는 임시 폴더에서 실행 중일 때는 업데이트를 설치할 수 없습니다. 지금 Paste It을 ‘응용 프로그램’으로 이동하면 다시 열어 업데이트를 활성화합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновления нельзя установить, пока Paste It запущен из образа диска или временной папки. Переместите приложение в «Программы», чтобы перезапустить его и включить обновления."
           }
         }
       }
@@ -26272,6 +28984,12 @@
             "state": "translated",
             "value": "‘응용 프로그램’으로 이동"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить в «Программы»"
+          }
         }
       }
     },
@@ -26329,6 +29047,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "그냥 계속하기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить без переноса"
           }
         }
       }
@@ -26388,6 +29112,12 @@
             "state": "translated",
             "value": "로그인 시 실행과 자동 업데이트를 사용하려면 Paste It을 ‘응용 프로그램’ 폴더로 이동하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместите Paste It в «Программы», чтобы включить запуск при входе и автоматические обновления."
+          }
         }
       }
     },
@@ -26445,6 +29175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub 오픈소스 프로젝트"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открытый код на GitHub"
           }
         }
       }
@@ -26504,6 +29240,12 @@
             "state": "translated",
             "value": "MIT 라이선스 · Star로 응원하거나 이슈 제보"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лицензия MIT · Поставьте звезду или сообщите о проблеме"
+          }
         }
       }
     },
@@ -26561,6 +29303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub에서 Star"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звезда на GitHub"
           }
         }
       }
@@ -26620,6 +29368,12 @@
             "state": "translated",
             "value": "단축키를 누르세요…"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите сочетание…"
+          }
         }
       }
     },
@@ -26677,6 +29431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클릭하여 단축키 변경"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите, чтобы изменить сочетание"
           }
         }
       }
@@ -26736,6 +29496,12 @@
             "state": "translated",
             "value": "Esc 키로 취소"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esc для отмены"
+          }
         }
       }
     },
@@ -26793,6 +29559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "기본 단축키로 복원"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить сочетание по умолчанию"
           }
         }
       }
@@ -26852,6 +29624,12 @@
             "state": "translated",
             "value": "기본값 복원"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить всё"
+          }
         }
       }
     },
@@ -26909,6 +29687,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘, ⌃ 또는 ⌥ 보조키를 포함하세요(F1–F20 기능키는 단독 사용 가능)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте ⌘, ⌃ или ⌥ (или используйте функциональную клавишу F1–F20)."
           }
         }
       }
@@ -26968,6 +29752,12 @@
             "state": "translated",
             "value": "이 키는 전역 단축키로 사용할 수 없습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эту клавишу нельзя использовать как глобальное сочетание."
+          }
         }
       }
     },
@@ -27025,6 +29815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "이 단축키는 macOS 또는 표준 편집용으로 예약되어 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это сочетание зарезервировано macOS или стандартным редактированием."
           }
         }
       }
@@ -27084,6 +29880,12 @@
             "state": "translated",
             "value": "‘%@’에서 이미 사용 중입니다. 다른 단축키를 선택하세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже используется для «%@». Выберите другое сочетание."
+          }
         }
       }
     },
@@ -27141,6 +29943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "단축키를 등록할 수 없습니다(macOS 또는 다른 앱에서 사용 중일 수 있음). %@ 유지됨."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось зарегистрировать сочетание (возможно, оно занято macOS или другим приложением). Сохранено %@."
           }
         }
       }
@@ -27200,6 +30008,12 @@
             "state": "translated",
             "value": "%@ 는 일반 텍스트로 한 번 붙여넣은 뒤 원래 클립보드를 복원합니다(자동 붙여넣기에는 손쉬운 사용 권한 필요). 타임라인에서는 ⇧↩ 로 선택 항목을 일반 텍스트로 붙여넣습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ один раз вставляет обычный текст и восстанавливает исходный буфер обмена (для автовставки нужен Универсальный доступ). В ленте ⇧↩ вставляет выбранное без форматирования."
+          }
         }
       }
     },
@@ -27257,6 +30071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 로 붙여넣기 스택을 열거나 닫습니다. 스택에 항목이 있으면 어떤 앱에서든 ⌘V 로 다음 항목을 붙여넣습니다(손쉬운 사용 권한 필요). 실행 제어는 스택 패널과 ⋯ 메뉴에 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ открывает или закрывает стек вставки. Пока стек не пуст, ⌘V в любом приложении вставляет следующий элемент (нужен Универсальный доступ). Управление — в панели стека и меню ⋯."
           }
         }
       }
@@ -27316,6 +30136,12 @@
             "state": "translated",
             "value": "복사하고 %@ 로 열어 연습 입력창에 붙여넣는 과정을 체험해 보세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробуйте скопировать, открыть через %@ и вставить в живое поле."
+          }
         }
       }
     },
@@ -27373,6 +30199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "붙여넣기 스택 닫기 (%@)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть стек вставки (%@)"
           }
         }
       }
@@ -27432,6 +30264,12 @@
             "state": "translated",
             "value": "입력창 안에서 커서가 깜빡이고 있습니다. %@ 를 눌러 Paste It을 여세요."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсор мигает в поле ввода. Нажмите %@, чтобы открыть Paste It."
+          }
         }
       }
     },
@@ -27489,6 +30327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "복사, %@ 열기, 붙여넣기를 마쳤습니다. Paste It은 메뉴 막대에서 조용히 실행됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировано, открыто через %@ и вставлено. Paste It тихо работает в строке меню."
           }
         }
       }
@@ -27548,6 +30392,12 @@
             "state": "translated",
             "value": "이제 %@ 를 눌러 Paste It을 여세요:"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теперь нажмите %@, чтобы открыть Paste It:"
+          }
         }
       }
     },
@@ -27605,6 +30455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "위 입력창을 클릭한 뒤 %@ 를 누르세요:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После нажатия на поле выше нажмите %@:"
           }
         }
       }
@@ -27664,6 +30520,12 @@
             "state": "translated",
             "value": "%@ 는 다른 앱에서 사용 중일 수 있습니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ может использоваться другим приложением."
+          }
         }
       }
     },
@@ -27721,6 +30583,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "단축키"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Клавиши"
           }
         }
       }
@@ -27780,6 +30648,12 @@
             "state": "translated",
             "value": "전역 단축키"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Глобальные сочетания"
+          }
         }
       }
     },
@@ -27837,6 +30711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "타임라인 및 메뉴"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лента и меню"
           }
         }
       }
@@ -27896,6 +30776,12 @@
             "state": "translated",
             "value": "항목 1–9 붙여넣기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить запись 1–9"
+          }
         }
       }
     },
@@ -27953,6 +30839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택 항목을 일반 텍스트로 붙여넣기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставить выбранное без стиля"
           }
         }
       }
@@ -28012,6 +30904,12 @@
             "state": "translated",
             "value": "빠른 미리 보기"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый просмотр"
+          }
         }
       }
     },
@@ -28069,6 +30967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "선택 항목 편집"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить выбранную запись"
           }
         }
       }
@@ -28128,6 +31032,12 @@
             "state": "translated",
             "value": "기록 검색"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск по истории"
+          }
         }
       }
     },
@@ -28185,6 +31095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "삭제 실행 취소"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить удаление"
           }
         }
       }
@@ -28244,6 +31160,12 @@
             "state": "translated",
             "value": "편집"
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить"
+          }
         }
       }
     },
@@ -28302,6 +31224,12 @@
             "state": "translated",
             "value": "편집을 클릭하여 새 단축키 조합을 기록합니다."
           }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Изменить», чтобы записать новое сочетание клавиш."
+          }
         }
       }
     },
@@ -28359,6 +31287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "클립을 탐색, 미리 보기 및 편집하는 기본 단축키입니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Встроенные сочетания для просмотра и редактирования записей."
           }
         }
       }
