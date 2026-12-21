@@ -81,7 +81,13 @@
 
 涉及手势、粘贴、Accessibility、面板、选择等需要真实应用验证的改动，**不能只跑 `swift build` 或 `run-app.sh` 就交付**。绝不把未签名、ad-hoc 签名或 `.build` 下的 debug 应用安装到 `/Applications`。
 
-必须打包 **Developer ID 签名的 arm64 构建**，安装到 `/Applications`，并由 agent 自己启动验证。本地验证不需要公证，使用 `--skip-notarize` 即可。
+必须打包 **Developer ID 签名的 arm64 构建**，安装到 `/Applications`，并由 agent 自己启动验证。日常本地验证推荐使用快速增量路径（复用 `swift build` / `swift test` 的 debug 增量缓存，跳过公证、DMG、dSYM/strip 和时间戳请求，仍使用 Developer ID 证书与 Hardened Runtime 签名）：
+
+```sh
+./scripts/package-release.sh --local-verify
+```
+
+需要验证 Release 优化、dSYM/strip 或正式打包链路时，使用完整 Release arm64 本地打包（仅跳过公证与 DMG）：
 
 ```sh
 ./scripts/package-release.sh --variant arm64 --skip-notarize --skip-dmg
@@ -119,7 +125,7 @@ codesign -dv "/Applications/Paste It.app" 2>&1 | grep Authority
 
 ## 打包、发布与交付
 
-- 日常本地验证使用 `package-release.sh --variant arm64 --skip-notarize --skip-dmg`，不需要提升版本、生成 appcast 或发布。
+- 日常本地验证优先使用 `package-release.sh --local-verify`（增量 debug arm64 + Developer ID 签名，不可用于对外发布）；验证 Release 配置时使用 `package-release.sh --variant arm64 --skip-notarize --skip-dmg`，两者都不需要提升版本、生成 appcast 或发布。
 - 发布按 [mac-updates.md](docs/mac-updates.md) 和 `scripts/release.sh` 执行；版本由脚本管理，保持 `CFBundleVersion` 单调递增，不手工拼装更新签名。
 - **`release.sh` 是有副作用的发布流程，不是构建检查命令。** 默认会改版本、签名、公证、创建 GitHub Release、更新 `docs/appcast.xml`、提交、打 tag 和 push，仅在任务已授权发布时使用。
 - `--dry-run` 仍会修改 `Info.plist`、打包/公证和更新本地 appcast；`--no-push` 仍会创建 GitHub Release、提交和 tag。不要把这些选项当成只读或仅本地构建的保证。

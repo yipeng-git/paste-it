@@ -360,5 +360,7 @@ struct ProductExperienceTests {
                 try png.write(to: scratchDir.appendingPathComponent("about-settings-\(label).png"))
             }
         }
+        #expect(!UpdateChecker.shared.isUpdaterActive)
+        #expect(!UpdateChecker.shared.canCheckForUpdates)
     }
 }

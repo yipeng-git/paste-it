@@ -50,10 +50,13 @@ DMG 使用 UDZO（zlib）压缩，显式设置 `compression_level = 9`，避免�
 常用选项：
 
 ```sh
+./scripts/package-release.sh --local-verify
 ./scripts/package-release.sh --skip-notarize
 ./scripts/package-release.sh --skip-dmg
 ./scripts/package-release.sh --variant arm64
 ```
+
+`--local-verify` 仅供本地快速签名验收：复用 `swift build` / `swift test` 的 debug 增量缓存构建 `arm64` 的 `dist/arm64/Paste It.app`，保留 Developer ID Application 签名与 Hardened Runtime（`--timestamp=none`），跳过公证、DMG、`dsymutil`/`strip` 和时间戳服务器请求，**不可用于对外分发**。
 
 DMG 使用紧凑的左右拖拽安装布局：应用在左、Applications 快捷方式在右，540 × 320 pt 窗口、96 pt 图标，隐藏侧栏和工具栏。不嵌入背景图或箭头。使用固定版本的 `dmgbuild` 直接生成 Finder 布局元数据；配置见 `scripts/dmg-settings.py`，工具安装在忽略的 `.tools/dmg-layout/`。
 

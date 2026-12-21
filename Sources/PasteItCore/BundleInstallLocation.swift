@@ -71,6 +71,39 @@ public enum BundleInstallLocation: Equatable, Sendable {
         }
     }
 
+    /// Whether the current host process is an interactive `.app` bundle configured for Sparkle.
+    ///
+    /// Returns `false` inside test runners (`swiftpm-testing-helper`, `xctest`, Xcode test hosts)
+    /// and unbundled executables (`swift run PasteIt`) where `SPUStandardUpdaterController` would
+    /// fail startup and asynchronously block the main thread with a modal `NSAlert`.
+    public static func canStartSparkleUpdater(
+        bundleURL: URL = Bundle.main.bundleURL,
+        infoDictionary: [String: Any]? = Bundle.main.infoDictionary,
+        processName: String = ProcessInfo.processInfo.processName,
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        hasXCTestClass: Bool = NSClassFromString("XCTestCase") != nil
+    ) -> Bool {
+        if hasXCTestClass
+            || environment["XCTestConfigurationFilePath"] != nil
+            || environment["XCTestBundlePath"] != nil {
+            return false
+        }
+        let lowerName = processName.lowercased()
+        if lowerName == "swiftpm-testing-helper" || lowerName == "xctest" {
+            return false
+        }
+        guard bundleURL.pathExtension.lowercased() == "app" else {
+            return false
+        }
+        func hasNonEmptyString(_ key: String) -> Bool {
+            guard let value = infoDictionary?[key] as? String else { return false }
+            return !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+        return hasNonEmptyString("SUFeedURL")
+            && hasNonEmptyString("SUPublicEDKey")
+            && hasNonEmptyString("CFBundleVersion")
+    }
+
     /// Atomically copies `sourceBundleURL` into `applicationsDirectoryURL` via a sibling
     /// staging bundle (trashing any older bundle rather than overwriting Mach-O files in place)
     /// and clears `com.apple.quarantine` so Gatekeeper does not re-translocate on relaunch.

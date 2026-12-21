@@ -108,4 +108,117 @@ struct BundleInstallLocationTests {
         let entries = try fm.contentsOfDirectory(atPath: appsDir.path)
         #expect(entries == ["Paste It.app"])
     }
+
+    @Test func canStartSparkleUpdaterRequiresConfiguredInteractiveAppBundle() {
+        let validInfo: [String: Any] = [
+            "SUFeedURL": "https://yipeng-git.github.io/paste-it/appcast.xml",
+            "SUPublicEDKey": "swPHBrOCR4/Iqp0mWPDEGfz3Tml9ChoElForJ1BKPhc=",
+            "CFBundleVersion": "15"
+        ]
+        let appsBundle = URL(fileURLWithPath: "/Applications/Paste It.app", isDirectory: true)
+        let devBundle = URL(fileURLWithPath: "/tmp/repo/.build/PasteIt.app", isDirectory: true)
+        let bareBinary = URL(fileURLWithPath: "/tmp/repo/.build/arm64-apple-macosx/debug/PasteIt")
+
+        #expect(
+            BundleInstallLocation.canStartSparkleUpdater(
+                bundleURL: appsBundle,
+                infoDictionary: validInfo,
+                processName: "PasteIt",
+                environment: [:],
+                hasXCTestClass: false
+            )
+        )
+        #expect(
+            BundleInstallLocation.canStartSparkleUpdater(
+                bundleURL: devBundle,
+                infoDictionary: validInfo,
+                processName: "PasteIt",
+                environment: [:],
+                hasXCTestClass: false
+            )
+        )
+
+        #expect(
+            !BundleInstallLocation.canStartSparkleUpdater(
+                bundleURL: bareBinary,
+                infoDictionary: validInfo,
+                processName: "PasteIt",
+                environment: [:],
+                hasXCTestClass: false
+            )
+        )
+
+        for key in ["SUFeedURL", "SUPublicEDKey", "CFBundleVersion"] {
+            var missing = validInfo
+            missing.removeValue(forKey: key)
+            #expect(
+                !BundleInstallLocation.canStartSparkleUpdater(
+                    bundleURL: appsBundle,
+                    infoDictionary: missing,
+                    processName: "PasteIt",
+                    environment: [:],
+                    hasXCTestClass: false
+                )
+            )
+
+            var whitespace = validInfo
+            whitespace[key] = "   \n"
+            #expect(
+                !BundleInstallLocation.canStartSparkleUpdater(
+                    bundleURL: appsBundle,
+                    infoDictionary: whitespace,
+                    processName: "PasteIt",
+                    environment: [:],
+                    hasXCTestClass: false
+                )
+            )
+        }
+
+        #expect(
+            !BundleInstallLocation.canStartSparkleUpdater(
+                bundleURL: appsBundle,
+                infoDictionary: nil,
+                processName: "PasteIt",
+                environment: [:],
+                hasXCTestClass: false
+            )
+        )
+
+        for testProcess in ["swiftpm-testing-helper", "xctest"] {
+            #expect(
+                !BundleInstallLocation.canStartSparkleUpdater(
+                    bundleURL: appsBundle,
+                    infoDictionary: validInfo,
+                    processName: testProcess,
+                    environment: [:],
+                    hasXCTestClass: false
+                )
+            )
+        }
+
+        for testEnv in [
+            ["XCTestConfigurationFilePath": "/tmp/test.xctestconfiguration"],
+            ["XCTestBundlePath": "/tmp/Test.xctest"]
+        ] {
+            #expect(
+                !BundleInstallLocation.canStartSparkleUpdater(
+                    bundleURL: appsBundle,
+                    infoDictionary: validInfo,
+                    processName: "PasteIt",
+                    environment: testEnv,
+                    hasXCTestClass: false
+                )
+            )
+        }
+
+        #expect(
+            !BundleInstallLocation.canStartSparkleUpdater(
+                bundleURL: appsBundle,
+                infoDictionary: validInfo,
+                processName: "PasteIt",
+                environment: [:],
+                hasXCTestClass: true
+            )
+        )
+    }
 }

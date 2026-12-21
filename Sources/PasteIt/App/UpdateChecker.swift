@@ -8,7 +8,7 @@ import Sparkle
 final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @MainActor SPUStandardUserDriverDelegate {
     static let shared = UpdateChecker()
 
-    private var updaterController: SPUStandardUpdaterController!
+    private var updaterController: SPUStandardUpdaterController?
     /// Also distinguishes automatic install prompts from menu/settings checks.
     private var pendingCheckSource: String?
     /// Source for the in-flight update cycle (`auto` / `menu` / `settings`).
@@ -16,8 +16,13 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     private var promptState = AutomaticUpdatePromptState()
     private var observations = Set<AnyCancellable>()
 
+    var isUpdaterActive: Bool { updaterController != nil }
+
     private override init() {
         super.init()
+        guard BundleInstallLocation.canStartSparkleUpdater() else {
+            return
+        }
         updaterController = SPUStandardUpdaterController(
             startingUpdater: true,
             updaterDelegate: self,
@@ -28,6 +33,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
 
     /// Manual check from menu or Settings → About. Sparkle presents its own UI.
     func checkForUpdates(source: String = "menu") {
+        guard let updaterController else { return }
         if BundleInstallLocation.current.requiresMoveToApplicationsForUpdates {
             guard source != "auto" else { return }
             InstallLocationGuidancePresenter.presentMoveToApplicationsAlert(reason: .manualUpdateCheck)
@@ -43,18 +49,19 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     }
 
     var canCheckForUpdates: Bool {
-        BundleInstallLocation.current.requiresMoveToApplicationsForUpdates
+        guard let updaterController else { return false }
+        return BundleInstallLocation.current.requiresMoveToApplicationsForUpdates
             || updaterController.updater.canCheckForUpdates
     }
 
     var automaticallyChecksForUpdates: Bool {
-        get { updaterController.updater.automaticallyChecksForUpdates }
-        set { updaterController.updater.automaticallyChecksForUpdates = newValue }
+        get { updaterController?.updater.automaticallyChecksForUpdates ?? false }
+        set { updaterController?.updater.automaticallyChecksForUpdates = newValue }
     }
 
     var automaticallyDownloadsUpdates: Bool {
-        get { updaterController.updater.automaticallyDownloadsUpdates }
-        set { updaterController.updater.automaticallyDownloadsUpdates = newValue }
+        get { updaterController?.updater.automaticallyDownloadsUpdates ?? false }
+        set { updaterController?.updater.automaticallyDownloadsUpdates = newValue }
     }
 
     // MARK: - Immediate update reminders
@@ -81,7 +88,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
         if !handleShowingUpdate {
             // Sparkle defers this callback until its alert can be brought into
             // focus. This reuses the existing session rather than checking again.
-            updaterController.checkForUpdates(nil)
+            updaterController?.checkForUpdates(nil)
         }
         Analytics.updateInteraction(
             action: "shown",
@@ -278,7 +285,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     }
 
     private func observeUpdaterSettings() {
-        let updater = updaterController.updater
+        guard let updater = updaterController?.updater else { return }
         Publishers.Merge3(
             updater.publisher(for: \.canCheckForUpdates),
             updater.publisher(for: \.automaticallyChecksForUpdates),

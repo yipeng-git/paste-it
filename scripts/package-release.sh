@@ -23,6 +23,8 @@ source "$ROOT/scripts/lib/posthog-secrets.sh"
 SKIP_NOTARIZE=0
 SKIP_DMG=0
 REPACK_DMG=0
+LOCAL_VERIFY=0
+VARIANT_EXPLICIT=0
 CONFIGURATION=release
 # both | arm64 | universal
 VARIANT=both
@@ -31,6 +33,7 @@ usage() {
   cat <<'EOF'
 Usage: package-release.sh [options]
 
+  --local-verify    Fast local Developer ID build (incremental debug arm64; skips notarization, DMG, dSYM/strip, and TSA timestamp)
   --skip-notarize   Sign only (no notarytool / stapler)
   --skip-dmg        Stop after signed (and optionally notarized) .app
   --repack-dmg      Reuse existing signed, notarized apps; rebuild only DMGs
@@ -47,11 +50,19 @@ EOF
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --local-verify)
+      LOCAL_VERIFY=1
+      CONFIGURATION=debug
+      SKIP_NOTARIZE=1
+      SKIP_DMG=1
+      shift
+      ;;
     --skip-notarize) SKIP_NOTARIZE=1; shift ;;
     --skip-dmg) SKIP_DMG=1; shift ;;
     --repack-dmg) REPACK_DMG=1; shift ;;
     --variant)
       VARIANT="${2:-}"
+      VARIANT_EXPLICIT=1
       [[ "$VARIANT" == "both" || "$VARIANT" == "arm64" || "$VARIANT" == "universal" ]] \
         || { echo "Invalid --variant: $VARIANT (use both|arm64|universal)" >&2; exit 1; }
       shift 2
@@ -60,6 +71,20 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
   esac
 done
+
+if [[ "$LOCAL_VERIFY" -eq 1 ]]; then
+  if [[ "$VARIANT_EXPLICIT" -eq 0 ]]; then
+    VARIANT=arm64
+  fi
+  if [[ "$REPACK_DMG" -eq 1 ]]; then
+    echo "--local-verify cannot be combined with --repack-dmg" >&2
+    exit 1
+  fi
+  if [[ "$VARIANT" != "arm64" ]]; then
+    echo "--local-verify only supports --variant arm64 (got: $VARIANT)" >&2
+    exit 1
+  fi
+fi
 
 ENTITLEMENTS="$ROOT/PasteIt.entitlements"
 DIST="$ROOT/dist"
@@ -100,37 +125,71 @@ IDENTITY="$(resolve_identity)" || exit 1
 echo "Signing identity: $IDENTITY"
 echo "Version: $SHORT_VERSION ($BUILD_VERSION)"
 echo "Variant: $VARIANT"
+echo "Configuration: $CONFIGURATION"
+if [[ "$LOCAL_VERIFY" -eq 1 ]]; then
+  echo "Mode: local-verify (incremental debug; not for distribution)"
+fi
 
-# Hardening build flags:
+# Hardening build flags (release only):
 #   -file-prefix-map  strips the local checkout path (username!) from paths
 #                     embedded in fatalError/assert messages and debug info.
 #   -dead_strip       drops unreachable code from the final binary.
+# In --local-verify mode, omit extra flags so SwiftPM shares the incremental
+# debug cache with `swift build` and `swift test`.
 REPO_ROOT="$ROOT"
-BUILD_FLAGS=(
-  -Xswiftc -file-prefix-map -Xswiftc "$REPO_ROOT=/pasteit"
-  -Xlinker -dead_strip
-)
+if [[ "$LOCAL_VERIFY" -eq 1 ]]; then
+  BUILD_FLAGS=()
+else
+  BUILD_FLAGS=(
+    -Xswiftc -file-prefix-map -Xswiftc "$REPO_ROOT=/pasteit"
+    -Xlinker -dead_strip
+  )
+fi
+
+HOST_ARCH="$(uname -m)"
+
+swift_build_args_for_arch() {
+  local arch="$1"
+  SWIFT_BUILD_ARGS=(-c "$CONFIGURATION")
+  # Omit --arch when building native arch in --local-verify so SwiftPM reuses
+  # the exact build plan created by `swift build` / `swift test`.
+  if [[ "$LOCAL_VERIFY" -eq 0 || "$arch" != "$HOST_ARCH" ]]; then
+    SWIFT_BUILD_ARGS+=(--arch "$arch")
+  fi
+  if [[ "${#BUILD_FLAGS[@]}" -gt 0 ]]; then
+    SWIFT_BUILD_ARGS+=("${BUILD_FLAGS[@]}")
+  fi
+}
 
 bin_path_for_arch() {
   local arch="$1"
-  swift build -c "$CONFIGURATION" --arch "$arch" "${BUILD_FLAGS[@]}" --show-bin-path
+  swift_build_args_for_arch "$arch"
+  swift build "${SWIFT_BUILD_ARGS[@]}" --show-bin-path
 }
 
 build_arch() {
   local arch="$1"
-  local bin_dir
-  bin_dir="$(bin_path_for_arch "$arch")"
+  local bin_dir="$2"
+  swift_build_args_for_arch "$arch"
   # SwiftPM can leave removed/excluded resources in an incremental build bundle.
   rm -rf "$bin_dir/PasteIt_PasteIt.bundle"
-  echo "==> swift build -c $CONFIGURATION --arch $arch (hardened)"
-  swift build -c "$CONFIGURATION" --arch "$arch" "${BUILD_FLAGS[@]}"
+  if [[ "$LOCAL_VERIFY" -eq 1 ]]; then
+    echo "==> swift build ${SWIFT_BUILD_ARGS[*]} (incremental)"
+  else
+    echo "==> swift build ${SWIFT_BUILD_ARGS[*]} (hardened)"
+  fi
+  swift build "${SWIFT_BUILD_ARGS[@]}"
   [[ -x "$bin_dir/PasteIt" ]] || { echo "Missing binary: $bin_dir/PasteIt" >&2; exit 1; }
   [[ -d "$bin_dir/Sparkle.framework" ]] \
     || { echo "Missing Sparkle.framework next to binary (SPM copy step failed?)" >&2; exit 1; }
 }
 
 sign() {
-  codesign --force --timestamp --options runtime --sign "$IDENTITY" "$@"
+  if [[ "$LOCAL_VERIFY" -eq 1 ]]; then
+    codesign --force --timestamp=none --options runtime --sign "$IDENTITY" "$@"
+  else
+    codesign --force --timestamp --options runtime --sign "$IDENTITY" "$@"
+  fi
 }
 
 sign_app_bundle() {
@@ -228,11 +287,15 @@ assemble_app() {
 
   install_name_tool -add_rpath @executable_path/../Frameworks "$app/Contents/MacOS/PasteIt" 2>/dev/null || true
 
-  local dsym="$DIST/PasteIt-${SHORT_VERSION}-${label}.dSYM"
-  echo "==> dsymutil → $dsym"
-  dsymutil "$app/Contents/MacOS/PasteIt" -o "$dsym"
-  echo "==> strip binary ($label)"
-  strip -rSTx "$app/Contents/MacOS/PasteIt"
+  if [[ "$LOCAL_VERIFY" -eq 1 ]]; then
+    echo "==> Skipping dsymutil/strip (--local-verify)"
+  else
+    local dsym="$DIST/PasteIt-${SHORT_VERSION}-${label}.dSYM"
+    echo "==> dsymutil → $dsym"
+    dsymutil "$app/Contents/MacOS/PasteIt" -o "$dsym"
+    echo "==> strip binary ($label)"
+    strip -rSTx "$app/Contents/MacOS/PasteIt"
+  fi
 
   echo "  arches: $(lipo -archs "$app/Contents/MacOS/PasteIt")"
 }
@@ -285,17 +348,15 @@ NEED_X86=0
 [[ "$VARIANT" == "both" || "$VARIANT" == "arm64" || "$VARIANT" == "universal" ]] && NEED_ARM64=1
 [[ "$VARIANT" == "both" || "$VARIANT" == "universal" ]] && NEED_X86=1
 
+ARM64_BIN_DIR=""
 if [[ "$NEED_ARM64" -eq 1 ]]; then
-  build_arch arm64
+  ARM64_BIN_DIR="$(bin_path_for_arch arm64)"
+  build_arch arm64 "$ARM64_BIN_DIR"
 fi
-if [[ "$NEED_X86" -eq 1 ]]; then
-  build_arch x86_64
-fi
-
-ARM64_BIN_DIR="$(bin_path_for_arch arm64)"
 X86_BIN_DIR=""
 if [[ "$NEED_X86" -eq 1 ]]; then
   X86_BIN_DIR="$(bin_path_for_arch x86_64)"
+  build_arch x86_64 "$X86_BIN_DIR"
 fi
 
 UNIVERSAL_BIN=""
