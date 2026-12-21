@@ -1,8 +1,9 @@
 # Product experience improvement roadmap
 
 Created: September 8, 2026
+Updated: December 21, 2026
 
-Status: UX-01–UX-03 and UX-10 implemented; live interaction verification is partially pending. UX-04–UX-09 and UX-11–UX-12 remain planned.
+Status: UX-01–UX-03 and UX-10 are implemented (live interaction verification pending); UX-11 custom shortcuts are implemented & verified (settings grouping remaining). Reprioritized on December 21, 2026 using live anonymous PostHog product telemetry: added UX-13 (P0) for update download reliability and empty-open/edit diagnostics, elevated UX-07 and UX-05 to P0, kept UX-08 as P1, downgraded UX-04 to P1, and deferred UX-06 to P2.
 
 ## Purpose and evidence
 
@@ -12,26 +13,35 @@ This backlog translates the product review into individually implementable work 
 
 The target behaviors below are working product recommendations. Where a default or migration policy needs refinement, record the final decision in that item's implementation notes. Do not describe a proposed capability as already available in user documentation.
 
+**Telemetry reprioritization baseline (December 21, 2026).** Review of aggregate anonymous PostHog product metrics (last 30d / 90d, test accounts filtered — no clipboard contents or private data):
+
+- **Growth and retention:** WAU reached 67 with +85 new installs over the latest three weeks. Initial activation is strong (~88–90% `app_install → clip_staged`; 97.6% Accessibility finish rate among interactive onboarding completers), but Week-2/3 retention drops sharply (44–55% W1 → 17–20% W2/W3).
+- **Discovery and friction hotspots:** 78% of active users still open via the menu bar (`status_item`, 30.2% of opens). Search is used in only 2.3% of sessions (0.95% over 90d) yet hits a 23.2% zero-result rate despite 30 active users holding `200+` history items. Paste Stack was tried by 45.7% of active users (42/92), but 64.7% of sessions collected 0 items and 33.3% of collecting sessions never used Paste Next (while `paste_next` itself succeeded 208/209 times).
+- **Rapid reopen and empty-open pattern:** 46.4% of panel opens occur within 60 seconds of the previous open (338 consecutive `staged → staged` sessions, alongside 535 consecutive `empty → empty` sessions across 65 users; empty-open rate is 41–59% on `0.2.12`–`0.2.13`).
+- **Update reliability gap:** 152 `download_failed` events occurred across 26 users in 30 days (including 45 events across 10 users on latest `0.2.13`), contributing to version fragmentation across active installs.
+- **Low-frequency / narrow-scope signals:** Multi-selection (`clip_type = multi`) occurred only 2 times across 2 users in 90 days (0.036% of stages). The `default` history tab accounts for 91.8% of stages (`pinned`: 6 users, `folder`: 1 user in 30d). 83.7% of panel sessions last under 10 seconds, and editing is not yet instrumented.
+
 Performance work is tracked separately in [the performance review](../archive/2026-09-performance-review.md). Preserve its improvements to search cancellation, stable list identity, media loading, and notification coalescing.
 
 ## Delivery order
 
-P0 protects predictable actions and user data. P1 improves task completion and recovery. P2 improves discoverability and presentation. These are roadmap priorities, not production incident severity levels.
+P0 protects reliable delivery, high-impact core journeys, predictable actions, and user data. P1 improves task completion and continuity. P2 covers lower-frequency workflows, discoverability refinements, and presentation options. These are roadmap priorities, not production incident severity levels.
 
 | Order | ID | Priority | Deliverable | Status | Depends on |
 | --- | --- | --- | --- | --- | --- |
 | 1 | UX-01 | P0 | Consistent selection, copy, and paste actions | Implemented — verification pending | — |
 | 2 | UX-02 | P0 | Visible permission and failure recovery | Implemented — verification pending | UX-01 |
 | 3 | UX-03 | P0 | Clear removal scope and deletion recovery | Implemented — verification pending | — |
-| 4 | UX-04 | P0 | Predictable editing and preservation of originals | Planned | UX-01 |
-| 5 | UX-05 | P1 | Recoverable Paste Stack sessions | Planned | UX-02 |
-| 6 | UX-06 | P1 | Explicit multi-selection order and copy behavior | Planned | UX-01, UX-02 |
-| 7 | UX-07 | P1 | Discoverable search and understandable results | Planned | UX-01 |
-| 8 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07 |
-| 9 | UX-09 | P2 | Content-focused cards and a compact view | Planned | UX-06, UX-07 |
-| 10 | UX-10 | P2 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
-| 11 | UX-11 | P2 | Task-oriented settings and configurable shortcuts | In progress (custom shortcuts implemented & verified) | UX-01 |
-| 12 | UX-12 | P2 | Visible capture state and understandable privacy controls | Planned | UX-02, UX-03 |
+| 4 | UX-10 | P1 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
+| 5 | UX-11 | P1 | Task-oriented settings and configurable shortcuts | In progress (custom shortcuts implemented & verified; settings grouping remaining) | UX-01 |
+| 6 | UX-13 | P0 | Update download reliability and empty-open/edit diagnostics | Planned | — |
+| 7 | UX-07 | P0 | Discoverable search and understandable results | Planned | UX-01 |
+| 8 | UX-05 | P0 | Discoverable and recoverable Paste Stack sessions | Planned | UX-02 |
+| 9 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07, UX-13 |
+| 10 | UX-04 | P1 | Predictable editing and preservation of originals | Planned | UX-01, UX-13 |
+| 11 | UX-12 | P2 | Visible capture state and understandable privacy controls | Planned | UX-02, UX-03 |
+| 12 | UX-09 | P2 | Content-focused cards and a compact view | Planned | UX-07 |
+| 13 | UX-06 | P2 | Explicit multi-selection order and copy behavior | Planned (deferred — low observed usage) | UX-01, UX-02 |
 
 Implement one item at a time, in the order above. Keep the status table current using Planned, In progress, Implemented — verification pending, Done, or Blocked. Mark an item Done only after its applicable acceptance checks pass. A blocked item must identify the specific missing prerequisite; continue independent work when possible.
 
@@ -109,6 +119,8 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 ## UX-04 — Predictable editing and preservation of originals
 
+**Priority note (Dec 2026).** Downgraded from P0 to P1. Editing is not yet instrumented and 83.7% of panel sessions finish under 10 seconds. Start with lightweight guardrails (explicit Save/Cancel, Escape does not silently save) and size any heavier draft-session UX after UX-13 edit telemetry lands.
+
 **Problem.** Ordinary text edits commit on focus loss or preview dismissal, including the editing Escape path. OCR uses explicit Save and Cancel. A temporary correction for one paste can therefore modify the historical original unexpectedly.
 
 **Target behavior.**
@@ -129,12 +141,16 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 **Implementation entry points:** [ClipQuickPreview](../../Sources/PasteIt/UI/Timeline/ClipQuickPreview.swift), [RichTextEditor](../../Sources/PasteIt/UI/Components/RichTextEditor.swift), [HistoryStore](../../Sources/PasteIt/Storage/HistoryStore.swift).
 
-## UX-05 — Recoverable Paste Stack sessions
+## UX-05 — Discoverable and recoverable Paste Stack sessions
+
+**Priority note (Dec 2026).** Elevated from P1 to P0 with a shifted focus. 45.7% of active users tried Paste Stack (42/92), yet 64.7% of sessions collected 0 items and 33.3% of collecting sessions never used Paste Next; meanwhile, `paste_next` itself succeeded 208/209 times. Prioritize empty-queue onboarding and post-capture Paste Next cues alongside non-destructive session controls.
 
 **Problem.** Closing Stack clears its queue. Staging removes an item before the clipboard write succeeds. An accidental close or a failed write can lose the user's sequence. Collection state alone does not fully explain whether Command–V is currently intercepted.
 
 **Target behavior.**
 
+- Provide clear empty-queue guidance explaining how to start collecting items so users do not open Stack and close with 0 clips.
+- After items are collected, show clear post-capture Paste Next cues that make active Command–V delivery obvious and prompt the next step.
 - Separate Collapse, Pause, and End & Clear. Collapse preserves a visible compact indicator while active; Pause preserves the queue and restores normal Command–V.
 - Map the close affordance and toggle shortcut to a documented, non-destructive pause/hide behavior. Reserve clearing for an explicitly named action.
 - Display the next item, remaining count, paste direction, and active/paused state.
@@ -144,6 +160,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 **Acceptance criteria.**
 
+- [ ] Empty Stack sessions display actionable collection guidance; collecting items surfaces an obvious Paste Next / Command–V cue.
 - [ ] Pause and resume retain exact queue order; normal Command–V works while paused.
 - [ ] Collapsing an active queue leaves an obvious way to identify and pause it.
 - [ ] A failed write retains the pending item and shows a recovery action.
@@ -154,6 +171,8 @@ Implement one item at a time, in the order above. Keep the status table current 
 **Implementation entry points:** [PasteStackController](../../Sources/PasteIt/Features/PasteStack/PasteStackController.swift), [PasteStackView](../../Sources/PasteIt/Features/PasteStack/PasteStackView.swift), [PasteStackPanelController](../../Sources/PasteIt/Features/PasteStack/PasteStackPanelController.swift).
 
 ## UX-06 — Explicit multi-selection order and copy behavior
+
+**Priority note (Dec 2026).** Deferred from P1 to P2. Multi-selection (`clip_type = multi`) accounted for only 2 stages across 2 users in 90 days (0.036% of stages), so multi-select badges and separator options should wait behind higher-reach improvements.
 
 **Problem.** Multi-selection pastes in visible left-to-right order, not click order. The interface mainly shows a count. Command–C silently copies only the first selected item and collapses selection.
 
@@ -177,6 +196,8 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 ## UX-07 — Discoverable search and understandable results
 
+**Priority note (Dec 2026).** Elevated from P1 to P0. Search appears in only 2.3% of sessions (0.95% over 90d) with a 23.2% zero-result rate, even though 30 active users already hold `200+` history items.
+
 **Problem.** Search already supports text, OCR, type, source application, and date operators. Type filtering is visible, but source/date capabilities require syntax knowledge. Search requires explicit activation, and image results do not necessarily explain the OCR match.
 
 **Target behavior.**
@@ -199,6 +220,8 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 ## UX-08 — Context continuity between consecutive uses
 
+**Priority note (Dec 2026).** Kept at P1. 46.4% of panel opens occur within 60 seconds of the previous open (including 338 consecutive `staged → staged` sessions that validate the 60-second window). Pair with UX-13 diagnostics to separate intended rapid reuse from the 535 consecutive `empty → empty` loops.
+
 **Problem.** Reopening resets the query, tab, source filter, selection, and scroll position. Repeated use of a folder or search result requires the same navigation again.
 
 **Target behavior.**
@@ -218,6 +241,8 @@ Implement one item at a time, in the order above. Keep the status table current 
 **Implementation entry points:** [AppState](../../Sources/PasteIt/App/AppState.swift), [TimelinePanelController](../../Sources/PasteIt/UI/TimelinePanelController.swift), [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift).
 
 ## UX-09 — Content-focused cards and a compact view
+
+**Priority note (Dec 2026).** Kept at P2 until UX-07 direct search impact is measured, to avoid premature dual-view maintenance overhead. Removed the hard dependency on deferred UX-06.
 
 **Problem.** Fixed 238 × 232 cards with a 52-point header favor visual recognition but expose relatively few short text clips at once. The benefit of a denser presentation is a usability hypothesis to validate.
 
@@ -303,6 +328,26 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 **Implementation entry points:** [PrivacySettingsView](../../Sources/PasteIt/Settings/PrivacySettingsView.swift), [AppRuntime](../../Sources/PasteIt/App/AppRuntime.swift), [AppSettings](../../Sources/PasteIt/App/AppSettings.swift), [LinkMetadataService](../../Sources/PasteIt/Search/LinkMetadataService.swift), [LinkWebPreview](../../Sources/PasteIt/UI/Components/LinkWebPreview.swift).
 
+## UX-13 — Update download reliability and empty-open/edit diagnostics
+
+**Priority note (Dec 2026).** Added as P0 to unblock reliable update delivery to existing installs and close the telemetry blind spots driving UX-08 and UX-04 sizing.
+
+**Problem.** Sparkle updates recorded 152 `download_failed` events across 26 users in 30 days (including 45 events across 10 users on latest `0.2.13`), fragmenting active installs across older builds. Meanwhile, `0.2.12`–`0.2.13` still show 41–59% empty-open rates and 535 consecutive 60-second `empty → empty` closes across 65 users, and editing is uninstrumented, leaving UX-08 and UX-04 decisions partially blind.
+
+**Target behavior.**
+
+- Diagnose and fix `download_failed` root causes in Sparkle update checks/downloads, including verifying why the latest version emits `download_failed` and distinguishing appcast fetch failures from archive download failures.
+- Add low-cardinality, privacy-safe diagnostic metadata per [analytics.md](../analytics.md) and `AnalyticsCatalog`: `close_reason` (`staged` | `escape` | `outside_click` | `hotkey_toggle` | `app_deactivate`) and `did_preview` / `did_click_card` booleans on `panel_closed`, plus minimal privacy-safe preview/edit interaction counters on `session_summary` (never clipboard content, search text, or paths).
+- Sync `AnalyticsCatalog`, [analytics.md](../analytics.md), and [analytics-dashboard.md](analytics-dashboard.md) with any new fields.
+
+**Acceptance criteria.**
+
+- [ ] Root cause of `download_failed` on current and upgrading versions is identified, fixed, and verified with `update_interaction` error classification tests.
+- [ ] `panel_closed` reports `close_reason` and preview/card-click flags accurately across all dismiss paths without leaking content or inflating event volume.
+- [ ] Preview/edit counts are recorded on `session_summary`, and `AnalyticsCatalog` + `docs/analytics.md` stay in sync while respecting opt-out.
+
+**Implementation entry points:** [UpdateChecker](../../Sources/PasteIt/App/UpdateChecker.swift), [Analytics](../../Sources/PasteIt/Analytics/Analytics.swift), [AnalyticsCatalog](../../Sources/PasteIt/Analytics/AnalyticsCatalog.swift), [TimelinePanelController](../../Sources/PasteIt/UI/TimelinePanelController.swift), [analytics.md](../analytics.md).
+
 ## Verification and completion policy
 
 For each item, update its status, tick only verified acceptance criteria, and append an implementation record with the date, final product decisions, changed behavior, checks performed, evidence, and remaining limitations. Keep unverified UI behavior explicitly pending.
@@ -362,4 +407,4 @@ Implementation is complete in source. The table deliberately remains **Implement
 - Earlier Computer Use attempts timed out, and a prior run read the main timeline without modifying records. In this refinement, automatic approval review rejected a fresh accessibility-tree inspection because the real panel could expose private clipboard contents. The final native rendering uses a separate synthetic backdrop window to exclude unrelated desktop content and compare dark, white, and colored backgrounds. No live pointer test was completed. Automated checks exercise the displayed toast callback and verify restoration in a temporary store; these do not substitute for a real mouse click.
 - Still pending: clicking the primary-action selector; actual double-click / numeric / Return delivery and focus restoration; permission-denied and permission-return flows; active-Stack interaction; live toast Undo and hover timing, and destructive-confirmation cancellation; dark-appearance and accessibility-setting checks, plus long-label checks of the settings/confirmation layouts. No live deletion of user records was attempted. Keep the remaining acceptance boxes open until these checks can be performed.
 
-**Next action:** finish the outstanding signed-app interaction checks for UX-01–UX-03 before marking them Done. UX-04 and later remain separate work items.
+**Next action:** finish the outstanding signed-app interaction checks for UX-01–UX-03 and UX-10 (UX-11 custom shortcuts are already implemented & verified; settings grouping remains), then immediately execute UX-13 (update download reliability and empty-open/edit diagnostics), followed by UX-07 and UX-05.
