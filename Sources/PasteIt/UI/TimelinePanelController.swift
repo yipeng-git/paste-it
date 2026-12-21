@@ -21,6 +21,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     private let appState: AppState
     private let pasteController: PasteController
     private var panel: NSPanel?
+    private weak var searchTextField: NSTextField?
     private lazy var removalToastController = RemovalToastPanelController(appState: appState)
     private var globalOutsideClickMonitor: Any?
     private var localOutsideClickMonitor: Any?
@@ -32,6 +33,8 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     private var pendingHideCompletions: [@Sendable () -> Void] = []
     /// True while we await clipboard ingest before the slide-in.
     private var isPreparingShow = false
+    /// Prevents the slide-in completion block from clearing focus if the user already started searching.
+    private var didFocusSearchSinceShow = false
     var onShow: (() -> Void)?
     var onPanelShown: ((TimelinePanelOpenSource) -> Void)?
     /// Ingest any pending clipboard change so ⇧⌘V right after copy shows the new card.
@@ -75,6 +78,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         guard panel == nil else { return }
         let panel = makePanel()
         self.panel = panel
+        (panel as? FloatingTimelinePanel)?.searchTextField = searchTextField
         let finalFrame = targetFrame(for: panel)
         var parked = finalFrame
         parked.origin.y -= finalFrame.height + 80
@@ -94,6 +98,22 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     /// Clears first responder so space-bar / shortcuts aren't eaten by the search field.
     func resignFirstResponder() {
         panel?.makeFirstResponder(nil)
+    }
+
+    func registerSearchField(_ field: NSTextField?) {
+        searchTextField = field
+        (panel as? FloatingTimelinePanel)?.searchTextField = field
+    }
+
+    func focusSearchField(selectAll: Bool = true) {
+        guard let panel, let field = searchTextField else { return }
+        didFocusSearchSinceShow = true
+        appState.dismissPreview()
+        panel.makeKey()
+        panel.makeFirstResponder(field)
+        if selectAll, !field.stringValue.isEmpty, let editor = field.currentEditor() {
+            editor.selectAll(nil)
+        }
     }
 
     func restoreKeyFocus() {
@@ -129,6 +149,8 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         let wasVisible = panel?.isVisible == true
         let panel = self.panel ?? makePanel()
         self.panel = panel
+        (panel as? FloatingTimelinePanel)?.searchTextField = searchTextField
+        didFocusSearchSinceShow = false
         if !preserveContext && !appState.isReadyForInstantShow() {
             appState.resetFiltersForPanelShow()
         }
@@ -177,8 +199,11 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
                 // mid-layout was crashing under exclusivity checking.
                 DispatchQueue.main.async {
                     guard generation == self.animationGeneration else { return }
-                    self.panel?.makeFirstResponder(nil)
-                    self.appState.searchBlurRequest += 1
+                    let isSearchFocused = (self.panel as? FloatingTimelinePanel)?.isSearchFocused == true
+                    if !self.didFocusSearchSinceShow && self.appState.query.isEmpty && !isSearchFocused {
+                        self.panel?.makeFirstResponder(nil)
+                        self.appState.searchBlurRequest += 1
+                    }
                     self.appState.warmTabCaches()
                     NSLog("PasteIt: timeline panel shown")
                 }
@@ -306,11 +331,32 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.contentViewController = hostingController
+        panel.searchTextField = searchTextField
+        panel.initialFirstResponder = nil
         panel.onMoveSelection = { [weak appState] direction in
             appState?.moveTimelineSelection(direction)
         }
         panel.onPlainPasteSelection = { [weak appState] in
             appState?.plainPasteSelectionRequest += 1
+        }
+        panel.onActivateSelection = { [weak appState] in
+            appState?.activateSelectionRequest += 1
+        }
+        panel.onBeginDirectSearch = { [weak self] in
+            guard let self, let field = self.searchTextField else { return false }
+            self.didFocusSearchSinceShow = true
+            self.appState.dismissPreview()
+            return self.panel?.makeFirstResponder(field) ?? false
+        }
+        panel.onSearchEscape = { [weak self] in
+            guard let self else { return }
+            if !self.appState.query.isEmpty {
+                self.appState.clearSearch()
+            }
+            self.resignFirstResponder()
+        }
+        panel.hasVisibleClips = { [weak appState] in
+            !(appState?.visibleClips.isEmpty ?? true) || (appState?.hasPendingSearch == true)
         }
         panel.delegate = self
         panel.isMovableByWindowBackground = false
@@ -462,38 +508,139 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
 }
 
 private final class FloatingTimelinePanel: NSPanel {
+    weak var searchTextField: NSTextField?
     var onMoveSelection: ((TimelineSelectionDirection) -> Void)?
     var onPlainPasteSelection: (() -> Void)?
+    var onActivateSelection: (() -> Void)?
+    var onBeginDirectSearch: (() -> Bool)?
+    var onSearchEscape: (() -> Void)?
+    var hasVisibleClips: (() -> Bool)?
 
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
 
-    override func sendEvent(_ event: NSEvent) {
-        if event.type == .keyDown, isKeyWindow, attachedSheet == nil,
-           !(firstResponder is NSText) {
+    var isSearchFocused: Bool { activeSearchEditor != nil }
+
+    private var activeSearchEditor: NSTextView? {
+        guard let field = searchTextField,
+              let editor = firstResponder as? NSTextView,
+              editor.delegate === field else {
+            return nil
+        }
+        return editor
+    }
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if event.type == .keyDown, let editor = activeSearchEditor {
             let mods = event.modifierFlags.intersection([.command, .control, .option, .shift])
-            if mods.isEmpty, let onMoveSelection {
-                switch Int(event.keyCode) {
-                case kVK_LeftArrow:
-                    onMoveSelection(.previous)
-                    return
-                case kVK_RightArrow:
-                    onMoveSelection(.next)
-                    return
+            if mods.isEmpty || mods == [.shift] {
+                // Prevent hidden SwiftUI shortcuts (.space / .return / .escape) from stealing typing or IME keys.
+                return false
+            }
+            if mods == [.command], let key = event.charactersIgnoringModifiers?.lowercased() {
+                switch key {
+                case "a":
+                    editor.selectAll(nil)
+                    return true
+                case "c":
+                    editor.copy(nil)
+                    return true
+                case "v":
+                    editor.paste(nil)
+                    return true
+                case "x":
+                    editor.cut(nil)
+                    return true
+                case "z":
+                    editor.undoManager?.undo()
+                    return true
                 default:
                     break
                 }
-            } else if mods == [.shift],
-                      (Int(event.keyCode) == kVK_Return || Int(event.keyCode) == kVK_ANSI_KeypadEnter),
-                      let onPlainPasteSelection {
-                // AppKit skips `performKeyEquivalent` and `defaultButtonCell` for shift-only Return,
-                // so dispatch ⇧Return directly from the key panel instead of a hidden SwiftUI Button.
-                if !event.isARepeat {
-                    onPlainPasteSelection()
+            } else if mods == [.command, .shift],
+                      event.charactersIgnoringModifiers?.lowercased() == "z" {
+                editor.undoManager?.redo()
+                return true
+            }
+        }
+        return super.performKeyEquivalent(with: event)
+    }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, isKeyWindow, attachedSheet == nil {
+            let mods = event.modifierFlags.intersection([.command, .control, .option, .shift])
+            let keyCode = Int(event.keyCode)
+
+            if let editor = activeSearchEditor {
+                if !editor.hasMarkedText() {
+                    if keyCode == kVK_Return || keyCode == kVK_ANSI_KeypadEnter {
+                        if mods.isEmpty {
+                            if !event.isARepeat, hasVisibleClips?() == true {
+                                onActivateSelection?()
+                            }
+                            return
+                        } else if mods == [.shift] {
+                            if !event.isARepeat, hasVisibleClips?() == true {
+                                onPlainPasteSelection?()
+                            }
+                            return
+                        }
+                    } else if keyCode == kVK_Escape, mods.isEmpty {
+                        onSearchEscape?()
+                        return
+                    } else if (keyCode == kVK_UpArrow && mods.isEmpty)
+                                || (mods == [.control] && event.charactersIgnoringModifiers?.lowercased() == "p") {
+                        onMoveSelection?(.previous)
+                        return
+                    } else if (keyCode == kVK_DownArrow && mods.isEmpty)
+                                || (mods == [.control] && event.charactersIgnoringModifiers?.lowercased() == "n") {
+                        onMoveSelection?(.next)
+                        return
+                    }
                 }
+                super.sendEvent(event)
                 return
+            }
+
+            if !(firstResponder is NSText) {
+                if mods.isEmpty, keyCode == kVK_LeftArrow, let onMoveSelection {
+                    onMoveSelection(.previous)
+                    return
+                }
+                if mods.isEmpty, keyCode == kVK_RightArrow, let onMoveSelection {
+                    onMoveSelection(.next)
+                    return
+                }
+                if mods == [.shift],
+                   (keyCode == kVK_Return || keyCode == kVK_ANSI_KeypadEnter),
+                   let onPlainPasteSelection {
+                    // AppKit skips `performKeyEquivalent` and `defaultButtonCell` for shift-only Return,
+                    // so dispatch ⇧Return directly from the key panel instead of a hidden SwiftUI Button.
+                    if !event.isARepeat {
+                        onPlainPasteSelection()
+                    }
+                    return
+                }
+                if DirectSearchKeyFilter.shouldTrigger(
+                    keyCode: keyCode,
+                    charactersIgnoringModifiers: event.charactersIgnoringModifiers,
+                    modifiers: directSearchModifiers(from: mods)
+                ) {
+                    // Synchronously focus the native NSTextField, then forward the original NSEvent
+                    // so both ASCII and CJK IME receive the very first keystroke natively.
+                    _ = onBeginDirectSearch?()
+                }
             }
         }
         super.sendEvent(event)
+    }
+
+    private func directSearchModifiers(from flags: NSEvent.ModifierFlags) -> DirectSearchKeyFilter.ModifierFlags {
+        var result: DirectSearchKeyFilter.ModifierFlags = []
+        if flags.contains(.shift) { result.insert(.shift) }
+        if flags.contains(.command) { result.insert(.command) }
+        if flags.contains(.control) { result.insert(.control) }
+        if flags.contains(.option) { result.insert(.option) }
+        return result
     }
 }

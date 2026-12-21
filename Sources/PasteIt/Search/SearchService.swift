@@ -8,6 +8,7 @@ struct SearchService {
         selectedFilter: FilterCategory,
         sourceApp: String?,
         pinboardID: UUID?,
+        dateFilter: DateFilterOption = .all,
         foldedHaystack: ((ClipItem) -> String)? = nil
     ) -> [ClipItem] {
         let parsed = SearchQuery(rawValue: query)
@@ -31,19 +32,21 @@ struct SearchService {
                 foldedTerms: foldedTerms,
                 sourceApp: sourceApp,
                 pinboardID: pinboardID,
+                dateFilter: dateFilter,
                 foldedHaystack: foldedHaystack
             )
         }
     }
 
     /// One pass over `clips`: counts for every `FilterCategory.menuItems` entry under the
-    /// current query / source-app / pinboard constraints (type pill is ignored — each
+    /// current query / source-app / date / pinboard constraints (type pill is ignored — each
     /// category is counted as if selected).
     func countsByFilter(
         clips: [ClipItem],
         query: String,
         sourceApp: String?,
         pinboardID: UUID?,
+        dateFilter: DateFilterOption = .all,
         foldedHaystack: ((ClipItem) -> String)? = nil
     ) -> [FilterCategory: Int] {
         let parsed = SearchQuery(rawValue: query)
@@ -57,6 +60,7 @@ struct SearchService {
                 foldedTerms: foldedTerms,
                 sourceApp: sourceApp,
                 pinboardID: pinboardID,
+                dateFilter: dateFilter,
                 foldedHaystack: foldedHaystack
             ) else { continue }
 
@@ -84,6 +88,7 @@ struct SearchService {
         foldedTerms: [String],
         sourceApp: String?,
         pinboardID: UUID?,
+        dateFilter: DateFilterOption,
         foldedHaystack: ((ClipItem) -> String)?
     ) -> Bool {
         if let sourceApp, item.sourceAppName != sourceApp {
@@ -95,7 +100,8 @@ struct SearchService {
         if let app = parsed.app, item.sourceAppName?.localizedCaseInsensitiveContains(app) != true {
             return false
         }
-        if let dateRange = parsed.dateRange, !dateRange.contains(item.createdAt) {
+        let effectiveDateRange = dateFilter != .all ? dateFilter.dateRange() : parsed.dateRange
+        if let dateRange = effectiveDateRange, !dateRange.contains(item.createdAt) {
             return false
         }
         guard !foldedTerms.isEmpty else { return true }

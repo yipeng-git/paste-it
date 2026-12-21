@@ -117,7 +117,8 @@ struct ClipCardView: View {
     }
 
     private var imageContent: some View {
-        GeometryReader { geo in
+        let ocrExcerpt = SearchExcerptBuilder.ocrExcerpt(in: item.ocrText, query: query)
+        return GeometryReader { geo in
             Group {
                 if let image = thumbnailImage {
                     Image(nsImage: image)
@@ -131,6 +132,28 @@ struct ClipCardView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
+        .overlay(alignment: .bottom) {
+            if let ocrExcerpt {
+                HStack(alignment: .top, spacing: 5) {
+                    Image(systemName: "text.viewfinder")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 2)
+                    HighlightedClipText(
+                        text: ocrExcerpt,
+                        query: query,
+                        font: .system(size: 11, weight: .medium),
+                        lineLimit: 2
+                    )
+                    .equatable()
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .padding(8)
+            }
+        }
     }
 
     private var linkContent: some View {

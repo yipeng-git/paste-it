@@ -34,14 +34,15 @@ public actor ClipSearchIndex {
     public init() {}
 
     public func search(_ documents: [ClipSearchDocument], query: String,
-                       filter: FilterCategory, sourceApp: String?) throws -> [UUID] {
+                       filter: FilterCategory, sourceApp: String?,
+                       dateFilter: DateFilterOption = .all) throws -> [UUID] {
         let parsed = SearchQuery(rawValue: query)
         let terms = parsed.terms.map(Self.fold)
         let effective = filter == .all ? parsed.filterCategory ?? .all : filter
         var result: [UUID] = []
         for (index, document) in documents.enumerated() {
             if index.isMultiple(of: 64) { try Task.checkCancellation() }
-            guard passes(document, parsed: parsed, sourceApp: sourceApp) else { continue }
+            guard passes(document, parsed: parsed, sourceApp: sourceApp, dateFilter: dateFilter) else { continue }
             let entry = entry(for: document)
             guard effective == .all || entry.category == effective else { continue }
             if terms.allSatisfy({ entry.foldedText.contains($0) }) { result.append(document.id) }
@@ -51,13 +52,14 @@ public actor ClipSearchIndex {
     }
 
     public func counts(_ documents: [ClipSearchDocument], query: String,
-                       sourceApp: String?) throws -> [FilterCategory: Int] {
+                       sourceApp: String?,
+                       dateFilter: DateFilterOption = .all) throws -> [FilterCategory: Int] {
         let parsed = SearchQuery(rawValue: query)
         let terms = parsed.terms.map(Self.fold)
         var counts = Dictionary(uniqueKeysWithValues: FilterCategory.menuItems.map { ($0, 0) })
         for (index, document) in documents.enumerated() {
             if index.isMultiple(of: 64) { try Task.checkCancellation() }
-            guard passes(document, parsed: parsed, sourceApp: sourceApp) else { continue }
+            guard passes(document, parsed: parsed, sourceApp: sourceApp, dateFilter: dateFilter) else { continue }
             let entry = entry(for: document)
             guard terms.allSatisfy({ entry.foldedText.contains($0) }) else { continue }
             counts[.all, default: 0] += 1
@@ -79,10 +81,12 @@ public actor ClipSearchIndex {
         return entry
     }
 
-    private func passes(_ document: ClipSearchDocument, parsed: SearchQuery, sourceApp: String?) -> Bool {
+    private func passes(_ document: ClipSearchDocument, parsed: SearchQuery,
+                        sourceApp: String?, dateFilter: DateFilterOption) -> Bool {
         if let sourceApp, document.sourceApp != sourceApp { return false }
         if let app = parsed.app, document.sourceApp?.localizedCaseInsensitiveContains(app) != true { return false }
-        if let range = parsed.dateRange, !range.contains(document.createdAt) { return false }
+        let effectiveDateRange = dateFilter != .all ? dateFilter.dateRange() : parsed.dateRange
+        if let range = effectiveDateRange, !range.contains(document.createdAt) { return false }
         return true
     }
 

@@ -9,10 +9,6 @@ struct TimelineView: View {
 
     let pasteController: PasteController
     @ObservedObject private var settings: AppSettings
-
-    @FocusState private var isSearchFocused: Bool
-    /// When false, the real TextField is not in the hierarchy so the panel can't auto-focus it.
-    @State private var isSearchActive = false
     @State private var isShowingCreateFolderPopover = false
     @State private var newFolderName = ""
     @State private var accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
@@ -86,16 +82,29 @@ struct TimelineView: View {
                 appState.dismissPreview()
             }
             .onChange(of: appState.searchFocusRequest) { _, _ in
-                appState.dismissPreview()
-                isSearchActive = true
-                isSearchFocused = true
+                activateSearch()
             }
             .onChange(of: appState.searchBlurRequest) { _, _ in
                 resignSearch()
                 refreshPermission()
             }
             .onChange(of: appState.plainPasteSelectionRequest) { _, _ in
-                pasteSelectionSequentially(mode: .plainText, trigger: "shift_return")
+                if appState.hasPendingSearch {
+                    Task { @MainActor in
+                        await appState.flushPendingSearchIfNeeded()
+                        guard !appState.visibleClips.isEmpty else { return }
+                        pasteSelectionSequentially(mode: .plainText, trigger: "shift_return")
+                    }
+                } else {
+                    pasteSelectionSequentially(mode: .plainText, trigger: "shift_return")
+                }
+            }
+            .onChange(of: appState.activateSelectionRequest) { _, _ in
+                Task { @MainActor in
+                    await appState.flushPendingSearchIfNeeded()
+                    guard !appState.visibleClips.isEmpty else { return }
+                    activate(trigger: "return")
+                }
             }
             .onChange(of: appState.selectedClipID) { _, _ in
                 // Quick Look retarget: ←/→ or click another card keeps the bubble, swaps content.
@@ -133,17 +142,30 @@ struct TimelineView: View {
                 .disabled(isWorking)
 
                 if clips.isEmpty {
+                    let model = emptyStateModel
                     VStack(spacing: 10) {
-                        Text(emptyMessage)
+                        Text(emptyMessage(for: model))
                             .font(.headline)
                             .foregroundStyle(.secondary)
-                        if appState.selectedFilter != .all, appState.query.isEmpty {
-                            Button(L10n.tr("timeline.clearFilter", default: "Clear filter")) {
-                                appState.setFilter(.all)
+                        if model.canSearchAllHistory || model.canClearFilters || model.canClearSearch {
+                            HStack(spacing: 8) {
+                                if model.canSearchAllHistory {
+                                    emptyRecoveryButton(L10n.tr("timeline.searchAllHistory", default: "Search All History")) {
+                                        appState.searchAllHistory()
+                                    }
+                                }
+                                if model.canClearFilters {
+                                    emptyRecoveryButton(L10n.tr("timeline.clearFilters", default: "Clear Filters")) {
+                                        appState.clearAllFilters()
+                                    }
+                                }
+                                if model.canClearSearch {
+                                    emptyRecoveryButton(L10n.tr("timeline.clearSearch", default: "Clear Search")) {
+                                        appState.clearSearch()
+                                        resignSearch()
+                                    }
+                                }
                             }
-                            .buttonStyle(.plain)
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(Color.accentColor)
                         }
                     }
                     .padding(.bottom, 12)
@@ -284,9 +306,20 @@ struct TimelineView: View {
     private var searchField: some View {
         TimelineSearchField(
             appState: appState,
-            isSearchFocused: $isSearchFocused,
-            isSearchActive: $isSearchActive,
-            onActivate: { activateSearch() }
+            onActivate: { activateSearch(selectAll: false) },
+            onCommitReturn: {
+                Task { @MainActor in
+                    await appState.flushPendingSearchIfNeeded()
+                    guard !appState.visibleClips.isEmpty else { return }
+                    activate(trigger: "return")
+                }
+            },
+            onCancelEscape: {
+                if !appState.query.isEmpty {
+                    appState.clearSearch()
+                }
+                resignSearch()
+            }
         )
     }
 
@@ -295,27 +328,46 @@ struct TimelineView: View {
             .frame(height: 30)
     }
 
-    private func activateSearch() {
-        appState.dismissPreview()
-        isSearchActive = true
-        // Defer focus so the TextField exists before FocusState applies.
-        DispatchQueue.main.async {
-            isSearchFocused = true
-        }
+    private func activateSearch(selectAll: Bool = true) {
+        appState.panelController?.focusSearchField(selectAll: selectAll)
     }
 
     private func resignSearch() {
-        isSearchFocused = false
-        // Only tear down the TextField when the query is empty, so typed text stays visible.
-        if appState.query.isEmpty {
-            isSearchActive = false
-        }
         appState.panelController?.resignFirstResponder()
     }
 
-    private var emptyMessage: String {
-        if !appState.query.isEmpty {
+    private var emptyStateModel: SearchEmptyStateModel {
+        let tabName: String? = {
+            switch appState.selectedTab {
+            case .timeline:
+                return nil
+            case .pinned:
+                return TimelineTab.pinned.title
+            case .folder(let id):
+                return historyStore.customFolders.first(where: { $0.id == id })?.name ?? TimelineTab.folder(id).title
+            }
+        }()
+        return SearchEmptyStateModel(
+            hasQuery: !appState.searchHighlight.isEmpty,
+            isOnAllHistoryTab: appState.selectedTab == .timeline,
+            tabDisplayName: tabName,
+            selectedFilter: appState.selectedFilter,
+            selectedDateFilter: appState.selectedDateFilter,
+            selectedSourceApp: appState.selectedSourceApp
+        )
+    }
+
+    private func emptyMessage(for model: SearchEmptyStateModel) -> String {
+        if !appState.searchHighlight.isEmpty {
+            if let scope = model.scopeSummary {
+                return L10n.tr("timeline.noMatchesInScope", default: "No matches in %@", scope)
+            }
             return L10n.tr("timeline.noMatch", default: "No matching clips")
+        }
+        if let scope = model.scopeSummary {
+            if appState.selectedDateFilter != .all || appState.selectedSourceApp != nil {
+                return L10n.tr("timeline.noMatchesInScope", default: "No matches in %@", scope)
+            }
         }
         if appState.selectedFilter != .all {
             let label = appState.selectedFilter.title
@@ -336,6 +388,18 @@ struct TimelineView: View {
         case .folder:
             return L10n.tr("timeline.emptyFolder", default: "Add clips to this folder from the context menu")
         }
+    }
+
+    private func emptyRecoveryButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(Color.accentColor)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.plain)
+        .pasteItControlGlass()
     }
 
     @ViewBuilder
@@ -712,8 +776,8 @@ struct TimelineView: View {
             Button("") {
                 if appState.previewClip != nil {
                     appState.dismissPreview()
-                } else if isSearchActive || isSearchFocused {
-                    resignSearch()
+                } else if !appState.query.isEmpty {
+                    appState.clearSearch()
                 } else {
                     appState.panelController?.hide(reason: .escape)
                 }
@@ -733,57 +797,61 @@ struct TimelineView: View {
 /// Owns the live search draft so typing does not `@Published`-refresh the card strip.
 private struct TimelineSearchField: View {
     @ObservedObject var appState: AppState
-    var isSearchFocused: FocusState<Bool>.Binding
-    @Binding var isSearchActive: Bool
     var onActivate: () -> Void
-    @State private var draft = ""
+    var onCommitReturn: () -> Void
+    var onCancelEscape: () -> Void
+    @State private var rawDraft = ""
 
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
-            if isSearchActive {
-                TextField(L10n.tr("timeline.searchHistory", default: "Search history"), text: $draft)
-                    .textFieldStyle(.plain)
-                    .focused(isSearchFocused)
-                    .onSubmit {
-                        // Keep focus after submit; Esc still resigns.
-                    }
-                if !draft.isEmpty {
-                    Button {
-                        draft = ""
-                        appState.clearSearch()
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(.secondary)
-                    }
-                    .buttonStyle(.plain)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    onActivate()
                 }
-            } else {
-                Text(L10n.tr("timeline.search", default: "Search (⌘F)"))
-                    .foregroundStyle(.tertiary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        onActivate()
+            TimelineSearchTextField(
+                placeholder: L10n.tr("timeline.typeToSearch", default: "Type to search…"),
+                text: appState.query,
+                syncSeed: appState.searchFieldSeed,
+                onRegister: { field in
+                    appState.panelController?.registerSearchField(field)
+                },
+                onEditingBegan: {
+                    appState.dismissPreview()
+                },
+                onTextChanged: { text, hasMarkedText in
+                    rawDraft = text
+                    if !hasMarkedText {
+                        appState.applySearchTyping(text)
                     }
+                },
+                onCommitReturn: onCommitReturn,
+                onCancelEscape: onCancelEscape
+            )
+            .frame(maxWidth: .infinity, minHeight: 20, maxHeight: 22)
+            if !rawDraft.isEmpty {
+                Button {
+                    rawDraft = ""
+                    appState.clearSearch()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .help(L10n.tr("timeline.clearSearch", default: "Clear Search"))
             }
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 7)
+        .padding(.vertical, 4)
         .frame(width: 260, height: 30)
+        .contentShape(Capsule())
         .pasteItControlGlass()
-        .onTapGesture {
-            if !isSearchActive {
-                onActivate()
-            }
-        }
-        .onAppear { draft = appState.query }
-        .onChange(of: draft) { _, newValue in
-            appState.applySearchTyping(newValue)
+        .onAppear {
+            rawDraft = appState.query
         }
         .onChange(of: appState.searchFieldSeed) { _, _ in
-            draft = appState.query
+            rawDraft = appState.query
         }
     }
 }

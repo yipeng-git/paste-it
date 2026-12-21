@@ -1,7 +1,7 @@
 # 直接打字搜索与零结果恢复技术方案（UX-07）
 
 - 日期：2026-12-21
-- 状态：待评审 / 待实施
+- 状态：已实施（待真机 IME / 交互验收）
 - 关联需求：[`roadmap.md`](roadmap.md#ux-07--discoverable-search-and-understandable-results)（UX-07）
 - 数据背景：近 30 天（`2026-11-21 ~ 2026-12-21`）共 `2,401` 次面板会话（`session_summary`），搜索使用率仅 **2.29%**（55 次），其中零结果率高达 **23.64%**（13/55）；与此同时，打开面板时历史条数 `200+` 占 **39.2%**、`51–200` 占 **18.4%**，且 **21.1%** 的取用来自 1 小时以前（`<1d` / `<1w` / `older`）。
 
@@ -71,8 +71,8 @@
 
 ## 5. 验证清单
 
-- [ ] `PasteItCore` 单测（Swift Testing）：覆盖直打按键判定矩阵（字母/数字、`Shift` 大写与符号、排除 `Space`/`Return`/`Esc`/`Tab`/方向键/功能键/`⌘`·`⌃`·`⌥` 组合）。
-- [ ] `swift test && swift build` 全部通过。
+- [x] `PasteItCore` 单测（Swift Testing）：覆盖直打按键判定矩阵（字母/数字、`Shift` 大写与符号、排除 `Space`/`Return`/`Esc`/`Tab`/方向键/功能键/`⌘`·`⌃`·`⌥` 组合）。
+- [x] `swift test --no-parallel && swift build` 全部通过（145 tests / 28 suites，含 1 个既有预期 `withKnownIssue`）。
 - [ ] 打包 Developer ID 签名 arm64 构建并安装到 `/Applications/Paste It.app`，按 [`AGENTS.md`](../../AGENTS.md) 实测：
   - 打开面板直接输入英文/数字，首字无丢失且及时过滤；
   - 简体中文拼音（如 `nihao`）、日文假名直打首键正确进入 IME 组词；

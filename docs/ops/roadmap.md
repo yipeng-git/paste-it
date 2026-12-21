@@ -35,7 +35,7 @@ P0 protects reliable delivery, high-impact core journeys, predictable actions, a
 | 4 | UX-10 | P1 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
 | 5 | UX-11 | P1 | Task-oriented settings and configurable shortcuts | In progress (custom shortcuts implemented & verified; settings grouping remaining) | UX-01 |
 | 6 | UX-13 | P0 | Update download reliability and empty-open/edit diagnostics | Implemented — verification pending | — |
-| 7 | UX-07 | P0 | Discoverable search and understandable results | Planned | UX-01 |
+| 7 | UX-07 | P0 | Discoverable search and understandable results | Implemented — verification pending | UX-01 |
 | 8 | UX-05 | P0 | Discoverable and recoverable Paste Stack sessions | Planned | UX-02 |
 | 9 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07, UX-13 |
 | 10 | UX-04 | P1 | Predictable editing and preservation of originals | Planned | UX-01, UX-13 |
@@ -210,11 +210,11 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 **Acceptance criteria.**
 
-- [ ] Direct typing works with English and Chinese/Japanese input methods without consuming composition keystrokes.
-- [ ] Source, date, and type controls combine consistently with text and supported operators.
-- [ ] An OCR-only hit includes an understandable excerpt without opening every image.
-- [ ] Empty results explain the active scope and offer a useful next action.
-- [ ] Rapid typing, clearing, and tab switching preserve latest-query-wins behavior and responsiveness.
+- [ ] Direct typing works with English and Chinese/Japanese input methods without consuming composition keystrokes. (Unit-tested key routing & native `NSTextField` forwarding; live CJK IME verification pending.)
+- [x] Source, date, and type controls combine consistently with text and supported operators. (Verified in `DirectSearchTests` and `TimelineStateTests`.)
+- [x] An OCR-only hit includes an understandable excerpt without opening every image. (Verified in `DirectSearchTests` and `ClipCardView` OCR excerpt overlay.)
+- [x] Empty results explain the active scope and offer a useful next action. (Verified in `DirectSearchTests`, `TimelineView`, and `TimelineStateTests`.)
+- [x] Rapid typing, clearing, and tab switching preserve latest-query-wins behavior and responsiveness. (Verified in `TimelineStateTests`.)
 
 **Implementation entry points:** [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [TimelineFilterButton](../../Sources/PasteIt/UI/Components/TimelineFilterButton.swift), [SearchService](../../Sources/PasteIt/Search/SearchService.swift), [AppState](../../Sources/PasteIt/App/AppState.swift). Detailed design: [Direct type-to-search design](design-direct-search.md).
 
@@ -433,3 +433,23 @@ Implemented both Part A (Sparkle phase-aware error classification, archive failu
 - `swift build`: passed cleanly with zero errors.
 - Packaged Developer ID signed arm64 build via `./scripts/package-release.sh --local-verify`, verified `codesign --verify --deep --strict`, installed to `/Applications/Paste It.app`, verified `Authority=Developer ID Application: Yipeng Zhang (6K42AAA3AH)`, and confirmed running process (`PasteIt`).
 - Remaining verification: live PostHog confirmation of `appcast_offline` / `appcast_failed` / `download_failed` separation, reconnect-triggered background check, and `panel_closed` / `session_summary` fields once the next release ships.
+
+### UX-07 — December 21, 2026
+
+Implemented direct type-to-search, unified Type/Date/Source-App filters with removable chips, OCR match excerpts on image cards, scope-aware empty-state recovery, and 10-language localization per [`design-direct-search.md`](design-direct-search.md).
+
+**Delivered behavior**
+
+- Added `Sources/PasteItCore/DirectSearchKeyFilter.swift`, `SearchExcerptBuilder.swift`, and `SearchEmptyState.swift`; extended `SearchQuery.swift` (`DateFilterOption`, `strippingDateTokens`, `strippingAppTokens`) and `ClipSearchIndex.swift` (`dateFilter`).
+- Added always-mounted AppKit `TimelineSearchTextField` (`NSTextField`) and updated `FloatingTimelinePanel` (`performKeyEquivalent` + `sendEvent`) to synchronously promote focus and pass the original `NSEvent` directly to `NSTextInputContext` (ASCII + CJK IME safe), while handling `Return` / `⇧Return` / `Esc` / `↑`·`↓` / `⌃N`·`⌃P` outside IME `hasMarkedText()`.
+- Updated `SearchService.swift` and `AppState.swift` with `selectedDateFilter`, `availableSourceApps`, `setDateFilter`, `setSourceApp`, `clearAllFilters`, `searchAllHistory`, `flushPendingSearchIfNeeded`, and `activateSelectionRequest`.
+- Upgraded `TimelineFilterButton.swift` into a unified Type / Date / Source-App popover with per-facet removable glass chips, updated `ClipCardView.swift` to show a frosted OCR excerpt overlay on image hits, and updated `TimelineView.swift` with scope-aware empty recovery (`Search All History`, `Clear Filters`, `Clear Search`).
+- Added 15 localization keys across all 10 languages and regenerated `Localizable.xcstrings` and `*.lproj/Localizable.strings` (`508 keys × 10 langs`).
+
+**Verification**
+
+- `swift test --no-parallel`: passed (145 tests in 28 suites; 1 pre-existing expected `withKnownIssue` in `OCRServiceTests.swift:75`). Added `DirectSearchTests.swift` and extended `TimelineStateTests.swift`.
+  - Note: default parallel `swift test` hit a pre-existing temp-bundle race between `ModuleResourceBundleTests` and `LocalizationBundleTests`.
+- `swift build`: passed cleanly with zero errors.
+- Packaged Developer ID signed arm64 local-verify build and installed to `/Applications/Paste It.app`.
+- Pending live checks: real English + Chinese/Japanese IME composition from browsing state, Return / ⇧Return paste focus restoration, filter chips visual layout across light/dark appearances and long translations.

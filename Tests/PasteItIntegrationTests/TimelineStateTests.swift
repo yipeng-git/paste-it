@@ -140,4 +140,73 @@ struct TimelineStateTests {
         #expect(state.visibleClips.isEmpty)
         #expect(state.selectedClipID == nil)
     }
+
+    @Test func combinedFiltersClearFiltersSearchAllHistoryAndFlushPendingSearch() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("PasteItEphemeral-UX07-\(UUID())")
+        let settings = AppSettings()
+        let store = HistoryStore(ephemeralBlobRoot: root, settings: settings)
+        defer { store.destroyEphemeralFiles() }
+
+        let now = Date()
+        let recentSafari = ClipItem(
+            createdAt: now.addingTimeInterval(-300),
+            title: "Alpha",
+            plainText: "Alpha Safari note",
+            primaryType: .text,
+            pasteboardTypes: ["public.utf8-plain-text"],
+            sourceAppName: "Safari",
+            contentHash: "ux07-1"
+        )
+        let oldSafari = ClipItem(
+            createdAt: now.addingTimeInterval(-14 * 86_400),
+            title: "Alpha old",
+            plainText: "Alpha Safari archive",
+            primaryType: .text,
+            pasteboardTypes: ["public.utf8-plain-text"],
+            sourceAppName: "Safari",
+            contentHash: "ux07-2"
+        )
+        let recentXcode = ClipItem(
+            createdAt: now.addingTimeInterval(-120),
+            title: "Alpha Xcode",
+            plainText: "Alpha Xcode snippet",
+            primaryType: .text,
+            pasteboardTypes: ["public.utf8-plain-text"],
+            sourceAppName: "Xcode",
+            contentHash: "ux07-3"
+        )
+        store.context.insert(recentSafari)
+        store.context.insert(oldSafari)
+        store.context.insert(recentXcode)
+        store.refresh()
+
+        let state = AppState(settings: settings, historyStore: store, searchService: SearchService())
+        await settleNotifications()
+
+        state.setFilter(.text)
+        state.setDateFilter(.week)
+        state.setSourceApp("Safari")
+        state.applySearchTyping("Alpha")
+        await state.flushPendingSearchIfNeeded()
+        #expect(state.visibleClips.map(\.id) == [recentSafari.id])
+
+        // Moving to Pinned keeps query/filters and yields empty until Search All History.
+        state.selectedTab = .pinned
+        await state.awaitSearchResults()
+        #expect(state.visibleClips.isEmpty)
+        state.searchAllHistory()
+        await state.awaitSearchResults()
+        #expect(state.visibleClips.map(\.id) == [recentSafari.id])
+
+        // Clearing filters preserves the text query and strips embedded filter operators.
+        state.setQueryFromExternal("Alpha type:text date:week app:Safari")
+        await state.flushPendingSearchIfNeeded()
+        state.clearAllFilters()
+        await state.awaitSearchResults()
+        #expect(state.query == "Alpha")
+        #expect(state.selectedFilter == .all)
+        #expect(state.selectedDateFilter == .all)
+        #expect(state.selectedSourceApp == nil)
+        #expect(state.visibleClips.count == 3)
+    }
 }

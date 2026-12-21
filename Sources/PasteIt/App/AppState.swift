@@ -70,6 +70,12 @@ final class AppState: ObservableObject {
             rebuildVisibleClips()
         }
     }
+    @Published var selectedDateFilter: DateFilterOption = .all {
+        didSet {
+            guard selectedDateFilter != oldValue, !isBatchUpdatingFilters else { return }
+            rebuildVisibleClips()
+        }
+    }
     @Published var statusMessage: String?
     let removalFeedback = RemovalFeedback()
     /// Bumped when the timeline wants the search field to take focus (⌘F).
@@ -91,6 +97,8 @@ final class AppState: ObservableObject {
     @Published var previewEditRequest: Int = 0
     /// Bumped when ⇧Return is pressed on the timeline panel to paste the selection as plain text.
     @Published var plainPasteSelectionRequest: Int = 0
+    /// Bumped when Return is pressed in the search field (outside IME composition) to activate selection.
+    @Published var activateSelectionRequest: Int = 0
 
     let settings: AppSettings
     let historyStore: HistoryStore
@@ -131,7 +139,7 @@ final class AppState: ObservableObject {
             if change.collectionChanged {
                 self.invalidateTabCaches()
                 self.rebuildVisibleClips(preserveOrder: self.panelController?.isVisible == true)
-            } else if !self.debouncedQuery.isEmpty || self.selectedFilter != .all {
+            } else if !self.debouncedQuery.isEmpty || self.selectedFilter != .all || self.selectedDateFilter != .all || self.selectedSourceApp != nil {
                 self.tabVisibleCache.removeAll(keepingCapacity: true)
                 self.rebuildVisibleClips(preserveOrder: self.panelController?.isVisible == true)
             }
@@ -170,6 +178,39 @@ final class AppState: ObservableObject {
     /// Highlight / filter string currently applied to cards (lags the field by debounce).
     var searchHighlight: String { debouncedQuery }
 
+    var hasPendingSearch: Bool { query != debouncedQuery }
+
+    var hasActiveFilters: Bool {
+        selectedFilter != .all || selectedDateFilter != .all || selectedSourceApp != nil
+    }
+
+    /// Top source app names ordered by frequency (tie-broken by most recent occurrence).
+    var availableSourceApps: [String] {
+        var counts: [String: Int] = [:]
+        var firstSeen: [String: Int] = [:]
+        for (index, item) in historyStore.clips.enumerated() {
+            guard let raw = item.sourceAppName?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !raw.isEmpty else { continue }
+            counts[raw, default: 0] += 1
+            if firstSeen[raw] == nil {
+                firstSeen[raw] = index
+            }
+        }
+        var sorted = counts.keys.sorted { lhs, rhs in
+            let lCount = counts[lhs, default: 0]
+            let rCount = counts[rhs, default: 0]
+            if lCount != rCount { return lCount > rCount }
+            return firstSeen[lhs, default: .max] < firstSeen[rhs, default: .max]
+        }
+        if sorted.count > 12 {
+            sorted = Array(sorted.prefix(12))
+        }
+        if let selectedSourceApp, !selectedSourceApp.isEmpty, !sorted.contains(selectedSourceApp) {
+            sorted.insert(selectedSourceApp, at: 0)
+        }
+        return sorted
+    }
+
     func applySearchTyping(_ next: String) {
         guard query != next else { return }
         query = next
@@ -187,6 +228,17 @@ final class AppState: ObservableObject {
         scheduleSearchDebounce()
     }
 
+    /// Immediately executes any debounced search query so Return-to-paste acts on fresh results.
+    func flushPendingSearchIfNeeded() async {
+        if query != debouncedQuery {
+            searchDebounceTask?.cancel()
+            searchDebounceTask = nil
+            debouncedQuery = query
+            rebuildVisibleClips()
+        }
+        await visibleClipsRebuildTask?.value
+    }
+
     /// Await the current request when an ephemeral renderer or integration test needs a settled snapshot.
     func awaitSearchResults() async {
         await searchDebounceTask?.value
@@ -195,14 +247,19 @@ final class AppState: ObservableObject {
 
     /// Cheap open path: the list is already Default/All. Scroll was reset on the previous hide.
     func isReadyForInstantShow() -> Bool {
-        query.isEmpty && debouncedQuery.isEmpty && selectedTab == .timeline && selectedSourceApp == nil
+        query.isEmpty
+            && debouncedQuery.isEmpty
+            && selectedTab == .timeline
+            && selectedFilter == .all
+            && selectedDateFilter == .all
+            && selectedSourceApp == nil
     }
 
     /// Warm unfiltered membership lists without scheduling competing background searches.
     func warmTabCaches() {
         // Membership caches are cheap and shared with the active tab. Filtered
         // searches are performed on demand so warming cannot compete with typing.
-        guard debouncedQuery.isEmpty, selectedFilter == .all, selectedSourceApp == nil else { return }
+        guard debouncedQuery.isEmpty, selectedFilter == .all, selectedDateFilter == .all, selectedSourceApp == nil else { return }
         ensureTabSourceCache()
     }
 
@@ -323,6 +380,8 @@ final class AppState: ObservableObject {
 
     func resetFiltersForPanelShow() {
         isBatchUpdatingFilters = true
+        selectedFilter = .all
+        selectedDateFilter = .all
         searchDebounceTask?.cancel()
         query = ""
         debouncedQuery = ""
@@ -351,11 +410,74 @@ final class AppState: ObservableObject {
         selectFirst(scroll: true)
     }
 
-    /// Per-type counts under the current tab / query / source-app filters (single pass).
+    /// Applies a date filter and strips conflicting `date:` tokens from the query.
+    func setDateFilter(_ filter: DateFilterOption) {
+        dismissPreview()
+        isBatchUpdatingFilters = true
+        selectedDateFilter = filter
+        let stripped = SearchQuery.strippingDateTokens(from: query)
+        if stripped != query {
+            query = stripped
+            debouncedQuery = stripped
+            searchFieldSeed += 1
+        }
+        isBatchUpdatingFilters = false
+        rebuildVisibleClips()
+        selectFirst(scroll: true)
+    }
+
+    /// Applies a source app filter and strips conflicting `app:` tokens from the query.
+    func setSourceApp(_ app: String?) {
+        dismissPreview()
+        isBatchUpdatingFilters = true
+        selectedSourceApp = app
+        let stripped = SearchQuery.strippingAppTokens(from: query)
+        if stripped != query {
+            query = stripped
+            debouncedQuery = stripped
+            searchFieldSeed += 1
+        }
+        isBatchUpdatingFilters = false
+        rebuildVisibleClips()
+        selectFirst(scroll: true)
+    }
+
+    /// Clears type, date, and source-app filters while keeping the text search query.
+    func clearAllFilters() {
+        dismissPreview()
+        isBatchUpdatingFilters = true
+        selectedFilter = .all
+        selectedDateFilter = .all
+        selectedSourceApp = nil
+        var stripped = SearchQuery.strippingTypeTokens(from: query)
+        stripped = SearchQuery.strippingDateTokens(from: stripped)
+        stripped = SearchQuery.strippingAppTokens(from: stripped)
+        if stripped != query {
+            query = stripped
+            debouncedQuery = stripped
+            searchFieldSeed += 1
+        }
+        isBatchUpdatingFilters = false
+        rebuildVisibleClips()
+        selectFirst(scroll: true)
+    }
+
+    /// Switches to the main history tab while preserving the current query and filters.
+    func searchAllHistory() {
+        dismissPreview()
+        selectedTab = .timeline
+    }
+
+    /// Per-type counts under the current tab / query / source-app / date filters (single pass).
     func countsMatchingAllFilters() async -> [FilterCategory: Int]? {
         let generation = searchGeneration
         let documents = historyStore.searchDocuments(for: sourceClipsForCurrentTab())
-        let counts = try? await searchIndex.counts(documents, query: debouncedQuery, sourceApp: selectedSourceApp)
+        let counts = try? await searchIndex.counts(
+            documents,
+            query: debouncedQuery,
+            sourceApp: selectedSourceApp,
+            dateFilter: selectedDateFilter
+        )
         guard !Task.isCancelled, generation == searchGeneration else { return nil }
         return counts
     }
@@ -560,6 +682,7 @@ final class AppState: ObservableObject {
             selectedFilter: selectedFilter,
             sourceApp: selectedSourceApp,
             pinboardID: nil,
+            dateFilter: selectedDateFilter,
             foldedHaystack: { [historyStore] candidate in
                 historyStore.foldedSearchText(for: candidate)
             }
@@ -590,7 +713,7 @@ final class AppState: ObservableObject {
             return
         }
         let source = sourceClipsForCurrentTab()
-        if query.isEmpty, selectedFilter == .all, selectedSourceApp == nil {
+        if query.isEmpty, selectedFilter == .all, selectedDateFilter == .all, selectedSourceApp == nil {
             tabVisibleCache[tab.id] = source
             applyResults(source, tabChanged: didChangeTab, preserveOrder: preserveOrder)
             return
@@ -598,15 +721,24 @@ final class AppState: ObservableObject {
         let documents = historyStore.searchDocuments(for: source)
         let filter = selectedFilter
         let sourceApp = selectedSourceApp
+        let dateFilter = selectedDateFilter
         visibleClipsRebuildTask = Task { @MainActor in
-            guard let ids = try? await searchIndex.search(documents, query: query, filter: filter, sourceApp: sourceApp),
+            guard let ids = try? await searchIndex.search(
+                documents,
+                query: query,
+                filter: filter,
+                sourceApp: sourceApp,
+                dateFilter: dateFilter
+            ),
                   !Task.isCancelled, generation == searchGeneration,
                   tab == selectedTab, key == visibleCacheFilterKey else { return }
             let matches = Set(ids)
             let result = source.filter { matches.contains($0.id) }
             tabVisibleCache[tab.id] = result
             applyResults(result, tabChanged: didChangeTab, preserveOrder: preserveOrder)
-            Analytics.notePanelSearch(resultCount: result.count)
+            if !query.isEmpty {
+                Analytics.notePanelSearch(resultCount: result.count)
+            }
         }
     }
 
@@ -650,7 +782,7 @@ final class AppState: ObservableObject {
     }
 
     private var visibleCacheFilterKey: String {
-        "\(selectedFilter.rawValue)|\(debouncedQuery)|\(selectedSourceApp ?? "")"
+        "\(selectedFilter.rawValue)|\(selectedDateFilter.rawValue)|\(debouncedQuery)|\(selectedSourceApp ?? "")"
     }
 
     private func invalidateTabCaches() {
