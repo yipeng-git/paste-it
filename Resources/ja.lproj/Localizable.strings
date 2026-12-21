@@ -449,6 +449,10 @@
 "tab.default" = "デフォルト";
 "tab.folder" = "フォルダ";
 "tab.pinned" = "ピン留め";
+"time.daysAgo" = "%lld日前";
+"time.hoursAgo" = "%lld時間前";
+"time.justNow" = "たった今";
+"time.minutesAgo" = "%lld分前";
 "timeline.addToFolder" = "フォルダに追加";
 "timeline.cancel" = "キャンセル";
 "timeline.clearFilter" = "フィルタを解除";

@@ -449,6 +449,10 @@
 "tab.default" = "默认";
 "tab.folder" = "文件夹";
 "tab.pinned" = "已固定";
+"time.daysAgo" = "%lld 天前";
+"time.hoursAgo" = "%lld 小时前";
+"time.justNow" = "刚刚";
+"time.minutesAgo" = "%lld 分钟前";
 "timeline.addToFolder" = "添加到文件夹";
 "timeline.cancel" = "取消";
 "timeline.clearFilter" = "清除筛选";

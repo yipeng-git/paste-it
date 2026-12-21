@@ -449,6 +449,10 @@
 "tab.default" = "Основные";
 "tab.folder" = "Папка";
 "tab.pinned" = "Закреплённые";
+"time.daysAgo" = "%lld дн. назад";
+"time.hoursAgo" = "%lld ч назад";
+"time.justNow" = "Только что";
+"time.minutesAgo" = "%lld мин назад";
 "timeline.addToFolder" = "Добавить в папку";
 "timeline.cancel" = "Отмена";
 "timeline.clearFilter" = "Сбросить фильтр";

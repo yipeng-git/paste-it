@@ -449,6 +449,10 @@
 "tab.default" = "Standard";
 "tab.folder" = "Ordner";
 "tab.pinned" = "Angeheftet";
+"time.daysAgo" = "vor %lld T.";
+"time.hoursAgo" = "vor %lld Std.";
+"time.justNow" = "Gerade eben";
+"time.minutesAgo" = "vor %lld Min.";
 "timeline.addToFolder" = "Zum Ordner hinzufügen";
 "timeline.cancel" = "Abbrechen";
 "timeline.clearFilter" = "Filter löschen";

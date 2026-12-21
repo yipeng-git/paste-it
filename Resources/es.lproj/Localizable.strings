@@ -449,6 +449,10 @@
 "tab.default" = "Predeterminado";
 "tab.folder" = "Carpeta";
 "tab.pinned" = "Fijados";
+"time.daysAgo" = "hace %lld d";
+"time.hoursAgo" = "hace %lld h";
+"time.justNow" = "Ahora mismo";
+"time.minutesAgo" = "hace %lld min";
 "timeline.addToFolder" = "Añadir a carpeta";
 "timeline.cancel" = "Cancelar";
 "timeline.clearFilter" = "Borrar filtro";

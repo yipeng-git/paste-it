@@ -8,7 +8,7 @@ Un gestor de portapapeles local para macOS: historial visual, búsqueda instant�
 
 <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
 
-![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
+![Panel de historial de Paste It](docs/screenshots/paste-it-history-panel-es.png)
 
 ## Qué incluye
 

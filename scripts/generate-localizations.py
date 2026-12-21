@@ -1986,6 +1986,27 @@ STRINGS.update({
         "en": "Built-in shortcuts for browsing, previewing, and editing clips.",
         "zh-Hans": "用于浏览、预览和编辑剪贴内容的内置快捷键。",
         "ja": "履歴の閲覧・プレビュー・編集に使う内蔵ショートカットです。"
+    },
+    # Relative timestamps
+    "time.justNow": {
+        "en": "Just now",
+        "zh-Hans": "刚刚",
+        "ja": "たった今"
+    },
+    "time.minutesAgo": {
+        "en": "%lldm ago",
+        "zh-Hans": "%lld 分钟前",
+        "ja": "%lld分前"
+    },
+    "time.hoursAgo": {
+        "en": "%lldh ago",
+        "zh-Hans": "%lld 小时前",
+        "ja": "%lld時間前"
+    },
+    "time.daysAgo": {
+        "en": "%lldd ago",
+        "zh-Hans": "%lld 天前",
+        "ja": "%lld日前"
     }
 })
 

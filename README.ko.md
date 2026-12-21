@@ -8,7 +8,7 @@ macOS용 로컬 클립보드 매니저 — 시각적 타임라인, 검색 가능
 
 <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
 
-![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
+![Paste It 타임라인 패널](docs/screenshots/paste-it-history-panel-ko.png)
 
 ## 기능
 

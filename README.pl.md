@@ -8,7 +8,7 @@ Lokalny menedżer schowka dla macOS — wizualna oś czasu, przeszukiwalna histo
 
 <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
 
-![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
+![Panel osi czasu Paste It](docs/screenshots/paste-it-history-panel-pl.png)
 
 ## Możliwości
 

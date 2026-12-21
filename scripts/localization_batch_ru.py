@@ -498,6 +498,10 @@ BATCH_RU: dict[str, dict[str, str]] = {
     "settings.shortcut.edit": {"ru": "Изменить"},
     "settings.shortcuts.globalHint": {"ru": "Нажмите «Изменить», чтобы записать новое сочетание клавиш."},
     "settings.shortcuts.inAppFooter": {"ru": "Встроенные сочетания для просмотра и редактирования записей."},
+    "time.justNow": {"ru": "Только что"},
+    "time.minutesAgo": {"ru": "%lld мин назад"},
+    "time.hoursAgo": {"ru": "%lld ч назад"},
+    "time.daysAgo": {"ru": "%lld дн. назад"},
 }
 
 

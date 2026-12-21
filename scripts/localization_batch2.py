@@ -2266,6 +2266,30 @@ BATCH2.update({
         "de": "Integrierte Kurzbefehle zum Durchsuchen, Ansehen und Bearbeiten.",
         "es": "Atajos integrados para explorar, previsualizar y editar elementos.",
         "pl": "Wbudowane skróty do przeglądania, podglądu i edycji elementów."
+    },
+    "time.justNow": {
+        "fr": "À l’instant",
+        "de": "Gerade eben",
+        "es": "Ahora mismo",
+        "pl": "Przed chwilą"
+    },
+    "time.minutesAgo": {
+        "fr": "il y a %lld min",
+        "de": "vor %lld Min.",
+        "es": "hace %lld min",
+        "pl": "%lld min temu"
+    },
+    "time.hoursAgo": {
+        "fr": "il y a %lld h",
+        "de": "vor %lld Std.",
+        "es": "hace %lld h",
+        "pl": "%lld godz. temu"
+    },
+    "time.daysAgo": {
+        "fr": "il y a %lld j",
+        "de": "vor %lld T.",
+        "es": "hace %lld d",
+        "pl": "%lld dn. temu"
     }
 })
 

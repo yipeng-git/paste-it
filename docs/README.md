@@ -13,7 +13,7 @@ Living specifications that **must stay in sync with `main`**. Several paths belo
 | [`mac-packaging.md`](mac-packaging.md) | Developer ID signing, notarization, and DMG packaging | Referenced by [`scripts/package-release.sh`](../scripts/package-release.sh) and `README*.md` |
 | [`mac-updates.md`](mac-updates.md) | Sparkle 2 update flow, `CFBundleVersion` rules, and release pipeline | Referenced by [`scripts/release.sh`](../scripts/release.sh) and `README*.md` |
 | [`appcast.xml`](appcast.xml) | Sparkle update feed served via GitHub Pages (`/docs` + `.nojekyll`) | Polled by `Info.plist` `SUFeedURL` |
-| [`screenshots/paste-it-history-panel.png`](screenshots/paste-it-history-panel.png) | Primary timeline screenshot | Embedded in `README*.md` |
+| [`screenshots/paste-it-history-panel.png`](screenshots/paste-it-history-panel.png) | Primary timeline screenshot (+ localized `paste-it-history-panel-<lang>.png` variants) | Embedded in `README*.md` |
 
 ## 2. Internal Operations & Active Backlog (`docs/ops/`)
 

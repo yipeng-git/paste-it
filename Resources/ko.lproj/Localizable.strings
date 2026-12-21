@@ -449,6 +449,10 @@
 "tab.default" = "기본";
 "tab.folder" = "폴더";
 "tab.pinned" = "고정됨";
+"time.daysAgo" = "%lld일 전";
+"time.hoursAgo" = "%lld시간 전";
+"time.justNow" = "방금";
+"time.minutesAgo" = "%lld분 전";
 "timeline.addToFolder" = "폴더에 추가";
 "timeline.cancel" = "취소";
 "timeline.clearFilter" = "필터 지우기";

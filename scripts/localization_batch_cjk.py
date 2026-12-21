@@ -1562,6 +1562,22 @@ BATCH_CJK.update({
     "settings.shortcuts.inAppFooter": {
         "zh-Hant": "用於瀏覽、預覽和編輯剪貼內容的內建快捷鍵。",
         "ko": "클립을 탐색, 미리 보기 및 편집하는 기본 단축키입니다."
+    },
+    "time.justNow": {
+        "zh-Hant": "剛剛",
+        "ko": "방금"
+    },
+    "time.minutesAgo": {
+        "zh-Hant": "%lld 分鐘前",
+        "ko": "%lld분 전"
+    },
+    "time.hoursAgo": {
+        "zh-Hant": "%lld 小時前",
+        "ko": "%lld시간 전"
+    },
+    "time.daysAgo": {
+        "zh-Hant": "%lld 天前",
+        "ko": "%lld일 전"
     }
 })
 

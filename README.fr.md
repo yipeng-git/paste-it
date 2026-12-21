@@ -8,7 +8,7 @@ Un gestionnaire de presse-papiers local pour macOS — historique visuel, recher
 
 <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
 
-![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
+![Panneau d’historique Paste It](docs/screenshots/paste-it-history-panel-fr.png)
 
 ## Fonctionnalités
 

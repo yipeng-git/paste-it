@@ -8,7 +8,7 @@ macOS 向けのローカル完結クリップボードマネージャー — 視
 
 <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
 
-![Paste It timeline panel](docs/screenshots/paste-it-history-panel.png)
+![Paste It タイムラインパネル](docs/screenshots/paste-it-history-panel-ja.png)
 
 ## 機能
 

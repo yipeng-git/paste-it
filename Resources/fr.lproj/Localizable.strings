@@ -449,6 +449,10 @@
 "tab.default" = "Par défaut";
 "tab.folder" = "Dossier";
 "tab.pinned" = "Épinglés";
+"time.daysAgo" = "il y a %lld j";
+"time.hoursAgo" = "il y a %lld h";
+"time.justNow" = "À l’instant";
+"time.minutesAgo" = "il y a %lld min";
 "timeline.addToFolder" = "Ajouter au dossier";
 "timeline.cancel" = "Annuler";
 "timeline.clearFilter" = "Effacer le filtre";

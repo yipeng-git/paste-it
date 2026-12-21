@@ -449,6 +449,10 @@
 "tab.default" = "Domyślne";
 "tab.folder" = "Folder";
 "tab.pinned" = "Przypięte";
+"time.daysAgo" = "%lld dn. temu";
+"time.hoursAgo" = "%lld godz. temu";
+"time.justNow" = "Przed chwilą";
+"time.minutesAgo" = "%lld min temu";
 "timeline.addToFolder" = "Dodaj do folderu";
 "timeline.cancel" = "Anuluj";
 "timeline.clearFilter" = "Wyczyść filtr";
