@@ -1,5 +1,6 @@
 import AppKit
 import Carbon
+import PasteItCore
 import QuartzCore
 import SwiftUI
 
@@ -53,7 +54,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
     func toggle(source: TimelinePanelOpenSource) {
         if isPreparingShow || panel?.isVisible == true {
             isPreparingShow = false
-            hide()
+            hide(reason: .hotkeyToggle)
         } else {
             show(source: source)
         }
@@ -185,10 +186,12 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         })
     }
 
+    private var closeReasonForHide: PanelCloseReason = .appDeactivate
     private var preserveContextForHide = false
     private var shouldEndAnalyticsSessionOnHide = true
 
     func hide(
+        reason: PanelCloseReason = .appDeactivate,
         preserveContext: Bool = false,
         endAnalyticsSession: Bool = true,
         completion: (@Sendable () -> Void)? = nil
@@ -196,6 +199,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
         appState.removalFeedback.dismiss()
         removalToastController.hide(animated: false)
         if panelAnimation != .hiding {
+            closeReasonForHide = reason
             preserveContextForHide = preserveContext
             shouldEndAnalyticsSessionOnHide = endAnalyticsSession
         } else if !endAnalyticsSession {
@@ -262,10 +266,12 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
                 panel.orderOut(nil)
                 panel.alphaValue = 1
                 self.panelAnimation = .none
+                let closeReason = self.closeReasonForHide
+                self.closeReasonForHide = .appDeactivate
                 let endAnalytics = self.shouldEndAnalyticsSessionOnHide
                 self.shouldEndAnalyticsSessionOnHide = true
                 if endAnalytics {
-                    Analytics.endPanelSession()
+                    Analytics.endPanelSession(reason: closeReason)
                 }
                 if !self.preserveContextForHide { self.appState.prepareForNextPanelShow() }
                 self.flushHideCompletions()
@@ -373,7 +379,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
             }
 
             if event.window !== self.panel {
-                self.hide()
+                self.hide(reason: .outsideClick)
             }
             return event
         }
@@ -427,7 +433,7 @@ final class TimelinePanelController: NSObject, NSWindowDelegate {
                 return
             }
         }
-        hide()
+        hide(reason: .outsideClick)
     }
 
     /// Ignore outside-dismiss when the click lands on a detached preview window

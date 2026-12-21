@@ -62,8 +62,8 @@ app_install
 panel_opened (source, history_count_bucket)
   → [typed search — searches + zero-result flag on session_summary only]
   → clip_staged (trigger, clip_type, tab, age_bucket)
-  → panel_closed (did_stage, duration_ms_bucket)
-  → session_summary (stages, searches, search_had_zero_results)
+  → panel_closed (did_stage, duration_ms_bucket, close_reason, did_preview, did_click_card)
+  → session_summary (stages, searches, search_had_zero_results, previews, edits_started, edits_saved)
 ```
 
 **North-star session KPI:** share of panel sessions with `did_stage = true`.
@@ -126,7 +126,7 @@ update_interaction
 
 | Path | Status |
 | --- | --- |
-| Pin / folder / edit / delete | Not wired (defer — more events) |
+| Pin / folder / delete | Not wired (defer — more events) |
 | Capture pause / ignored apps / MCP toggle | Not wired |
 
 ---
@@ -191,7 +191,9 @@ Optional later: pin/folder/MCP once those events exist.
 | **Session duration** | Trends | `panel_closed` → Breakdown `duration_ms_bucket` |
 | **Panel → Stage** | Funnel | `panel_opened` → `clip_staged`. Prefer short window (e.g. 10–30 min). Ideal: same `session_id` if PostHog funnel supports property matching; else person + time window |
 | **Sessions with stage** | Trends + Formula | See Overview empty-open pair (`did_stage`) |
-| **Session intensity** | Trends | `session_summary` — average of `stages` / `searches` (as PostHog allows) |
+| **Empty-open close reason** | Trends | `panel_closed` where `did_stage = false` → Breakdown `close_reason` (`escape` / `outside_click` / `hotkey_toggle` / `app_deactivate`) |
+| **Empty-open interaction** | Trends | `panel_closed` where `did_stage = false` → Breakdown `did_preview` / `did_click_card` |
+| **Session intensity** | Trends | `session_summary` — average of `stages` / `searches` / `previews` / `edits_started` / `edits_saved` (as PostHog allows) |
 | **Search zero-result rate** | Trends + Formula | Among `session_summary` with `searches > 0`, share with `search_had_zero_results = true` |
 
 ### 3.4 Stage breakdowns
@@ -219,7 +221,7 @@ Optional later: pin/folder/MCP once those events exist.
 | --- | --- | --- |
 | **Update funnel** | Funnel or Trends | Filter `update_interaction` by `action`: `check` → `found` → `download` → `install`. Validate enum values in Live events first |
 | **Update by source** | Trends | `update_interaction` → Breakdown `source` |
-| **Update failures** | Trends | `update_interaction` where `action`/`result` indicates fail (from live samples) |
+| **Update failures** | Trends | `update_interaction` where `action = fail` → Breakdown `result` (`appcast_offline` vs `appcast_failed` vs `download_failed`; post-UX-13 archive failures are deduplicated and appcast fetch errors no longer pollute `download_failed`) |
 | **From → to version** | Trends | Breakdown `from_version` (and `to_version` when present) |
 
 ---

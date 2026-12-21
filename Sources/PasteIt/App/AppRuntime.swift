@@ -469,7 +469,7 @@ final class AppRuntime: NSObject {
             // Wait until the panel has dismissed so the previous app is key.
             await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
                 if panelController.isVisible {
-                    panelController.hide {
+                    panelController.hide(reason: .staged) {
                         continuation.resume()
                     }
                 } else {

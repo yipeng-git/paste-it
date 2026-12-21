@@ -60,7 +60,7 @@ struct TimelineView: View {
                 if manualCopyReady {
                     Button(L10n.tr("action.returnToApp", default: "Return to App")) {
                         clearIssue()
-                        appState.panelController?.hide()
+                        appState.panelController?.hide(reason: .staged)
                     }
                 }
                 if !accessibilityTrusted {
@@ -395,16 +395,19 @@ struct TimelineView: View {
             deleteHelp: deleteTitle,
             onSingleClick: {
                 resignSearch()
+                Analytics.notePanelCardClick()
                 appState.handlePreviewAwareCardClick(item.id)
             },
             onDoubleClick: {
                 resignSearch()
+                Analytics.notePanelCardClick()
                 appState.dismissPreview()
                 appState.selectOnly(item.id)
                 activate(item, trigger: "double_click")
             },
             onCommandClick: {
                 resignSearch()
+                Analytics.notePanelCardClick()
                 appState.toggleMultiSelect(item.id)
             },
             onCopy: {
@@ -527,7 +530,7 @@ struct TimelineView: View {
                 actionIssue = L10n.tr("action.copiedManual", default: "Copied. Return to your app and press ⌘V. Enable Accessibility for direct paste.")
             } else {
                 appState.setStatus(L10n.tr("action.copied", default: "Copied to Clipboard"))
-                if dismissPanel { appState.panelController?.hide() }
+                if dismissPanel { appState.panelController?.hide(reason: .staged) }
             }
         }
     }
@@ -583,7 +586,7 @@ struct TimelineView: View {
             var didRecoverPanel = false
             defer {
                 if deferredPanelSession && !didRecoverPanel {
-                    Analytics.endPanelSession()
+                    Analytics.endPanelSession(reason: .staged)
                 }
                 isWorking = false
             }
@@ -597,7 +600,7 @@ struct TimelineView: View {
             stack?.suspendPasteIntercept()
             defer { stack?.resumePasteIntercept() }
             deferredPanelSession = true
-            await dismissTimelinePanel(endAnalyticsSession: false)
+            await dismissTimelinePanel(reason: .staged, endAnalyticsSession: false)
             try? await Task.sleep(nanoseconds: 100_000_000)
             for (index, item) in ordered.enumerated() {
                 guard SystemPasteSynthesizer.isAccessibilityTrusted,
@@ -648,10 +651,13 @@ struct TimelineView: View {
     }
 
     /// Starts the panel slide-out immediately and returns after it has orderOut.
-    private func dismissTimelinePanel(endAnalyticsSession: Bool = true) async {
+    private func dismissTimelinePanel(
+        reason: PanelCloseReason = .appDeactivate,
+        endAnalyticsSession: Bool = true
+    ) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             if let panelController = appState.panelController {
-                panelController.hide(preserveContext: true, endAnalyticsSession: endAnalyticsSession) {
+                panelController.hide(reason: reason, preserveContext: true, endAnalyticsSession: endAnalyticsSession) {
                     continuation.resume()
                 }
             } else {
@@ -709,7 +715,7 @@ struct TimelineView: View {
                 } else if isSearchActive || isSearchFocused {
                     resignSearch()
                 } else {
-                    appState.panelController?.hide()
+                    appState.panelController?.hide(reason: .escape)
                 }
             }
             .keyboardShortcut(.escape, modifiers: [])

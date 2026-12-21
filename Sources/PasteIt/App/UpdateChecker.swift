@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import Network
 import PasteItCore
 import Sparkle
 
@@ -13,7 +14,12 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     private var pendingCheckSource: String?
     /// Source for the in-flight update cycle (`auto` / `menu` / `settings`).
     private var cycleSource: String = "auto"
+    private var cycleState = SparkleUpdateCycleState()
     private var promptState = AutomaticUpdatePromptState()
+    private var isNetworkReachable = true
+    private var pathMonitor: NWPathMonitor?
+    private let pathMonitorQueue = DispatchQueue(label: "app.pasteit.updater.network", qos: .utility)
+    private var offlineRetryTask: Task<Void, Never>?
     private var observations = Set<AnyCancellable>()
 
     var isUpdaterActive: Bool { updaterController != nil }
@@ -29,6 +35,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
             userDriverDelegate: self
         )
         observeUpdaterSettings()
+        startNetworkMonitor()
     }
 
     /// Manual check from menu or Settings → About. Sparkle presents its own UI.
@@ -104,6 +111,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
         willInstallUpdateOnQuit item: SUAppcastItem,
         immediateInstallationBlock immediateInstallHandler: @escaping () -> Void
     ) -> Bool {
+        cycleState.beginInstall()
         promptState.updatePrepared()
         // Let Sparkle finish the automatic cycle and keep its installer alive.
         // Holding the installation block would stall all subsequent checks.
@@ -115,6 +123,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
         didFinishUpdateCycleFor updateCheck: SPUUpdateCheck,
         error: Error?
     ) {
+        cycleState.finishCycle()
         guard promptState.finishCycle(failed: error != nil) else { return }
         // Sparkle has cleared sessionInProgress before invoking this delegate.
         // Start synchronously: deferring would race its next scheduling probe.
@@ -135,6 +144,17 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
                 code: SparkleUpdateAbortDisposition.backgroundCheckSkippedForInstallLocationCode
             )
         }
+        if updateCheck == .updatesInBackground, !isNetworkReachable {
+            // Avoid failing immediately on wake before Wi-Fi reconnects; retry on reconnect.
+            cycleState.skipBackgroundCheckOffline()
+            throw NSError(
+                domain: SparkleUpdateAbortDisposition.pasteItUpdaterGateDomain,
+                code: SparkleUpdateAbortDisposition.backgroundCheckSkippedOfflineCode
+            )
+        }
+        offlineRetryTask?.cancel()
+        offlineRetryTask = nil
+        cycleState.beginCheck()
         switch updateCheck {
         case .updatesInBackground:
             cycleSource = "auto"
@@ -175,6 +195,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
         willDownloadUpdate item: SUAppcastItem,
         with request: NSMutableURLRequest
     ) {
+        cycleState.beginDownload(targetVersion: item.displayVersionString)
         Analytics.updateInteraction(
             action: "download",
             source: cycleSource,
@@ -194,6 +215,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     }
 
     func updater(_ updater: SPUUpdater, failedToDownloadUpdate item: SUAppcastItem, error: Error) {
+        cycleState.recordDownloadFailure()
         Analytics.updateInteraction(
             action: "fail",
             source: cycleSource,
@@ -244,6 +266,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
     }
 
     func updater(_ updater: SPUUpdater, willInstallUpdate item: SUAppcastItem) {
+        cycleState.beginInstall()
         Analytics.updateInteraction(
             action: "install",
             source: cycleSource,
@@ -258,7 +281,14 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
         didAbortWithError error: Error
     ) {
         let nsError = error as NSError
-        switch SparkleUpdateAbortDisposition.classify(domain: nsError.domain, code: nsError.code) {
+        let underlying = SparkleUpdateAbortDisposition.deepestUnderlyingError(from: nsError)
+        let outcome = cycleState.dispositionForAbort(
+            domain: nsError.domain,
+            code: nsError.code,
+            underlyingDomain: underlying?.domain,
+            underlyingCode: underlying?.code
+        )
+        switch outcome.disposition {
         case .ignore:
             return
         case .dismiss(let result):
@@ -266,6 +296,7 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
                 action: "dismiss",
                 source: cycleSource,
                 fromVersion: currentVersion(),
+                toVersion: outcome.targetVersion,
                 result: result
             )
         case .fail(let result):
@@ -273,12 +304,49 @@ final class UpdateChecker: NSObject, ObservableObject, SPUUpdaterDelegate, @Main
                 action: "fail",
                 source: cycleSource,
                 fromVersion: currentVersion(),
+                toVersion: outcome.targetVersion,
                 result: result
             )
         }
     }
 
     // MARK: - Private
+
+    private func startNetworkMonitor() {
+        let monitor = NWPathMonitor()
+        monitor.pathUpdateHandler = { [weak self] path in
+            let reachable = path.status == .satisfied
+            Task { @MainActor [weak self] in
+                self?.handleNetworkPathStatus(reachable)
+            }
+        }
+        pathMonitor = monitor
+        monitor.start(queue: pathMonitorQueue)
+    }
+
+    private func handleNetworkPathStatus(_ reachable: Bool) {
+        isNetworkReachable = reachable
+        guard reachable else {
+            offlineRetryTask?.cancel()
+            offlineRetryTask = nil
+            return
+        }
+        guard cycleState.consumeDeferredBackgroundCheckOnReconnect() else { return }
+        offlineRetryTask?.cancel()
+        offlineRetryTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled,
+                  let self,
+                  self.isNetworkReachable,
+                  let updater = self.updaterController?.updater,
+                  !BundleInstallLocation.current.requiresMoveToApplicationsForUpdates,
+                  updater.automaticallyChecksForUpdates,
+                  !updater.sessionInProgress else {
+                return
+            }
+            updater.checkForUpdatesInBackground()
+        }
+    }
 
     private func currentVersion() -> String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"

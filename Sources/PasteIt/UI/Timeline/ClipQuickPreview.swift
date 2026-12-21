@@ -154,6 +154,7 @@ struct ClipQuickPreview: View {
     @MainActor
     private func beginTextEditing() {
         guard isTextLikePreview, !isEditingText else { return }
+        Analytics.notePanelEditStarted()
         isEditingText = true
         onEditingChanged(true)
         Task { @MainActor in
@@ -441,11 +442,13 @@ struct ClipQuickPreview: View {
                 htmlText: RichTextCodec.html(from: richText),
                 rtfData: RichTextCodec.rtf(from: richText)
             )
+            Analytics.notePanelEditSaved()
             baselineRich = (richText.copy() as? NSAttributedString) ?? NSAttributedString(attributedString: richText)
         } else {
             guard plainText != baselinePlain else { return }
             let title = resolvedTitle(from: plainText, fallbackType: clip.primaryType)
             historyStore.update(clip, title: title, plainText: plainText)
+            Analytics.notePanelEditSaved()
             baselinePlain = plainText
         }
     }
@@ -461,13 +464,19 @@ struct ClipQuickPreview: View {
     // MARK: - OCR
 
     private func beginOCREditing() {
+        guard !isEditingOCR else { return }
+        Analytics.notePanelEditStarted()
         ocrDraft = item.ocrText ?? ""
         isEditingOCR = true
         onEditingChanged(true)
     }
 
     private func saveOCREditing() {
+        let previousOCR = item.ocrText ?? ""
         historyStore.updateOCRText(for: item.id, text: ocrDraft, allowEmpty: true)
+        if ocrDraft != previousOCR {
+            Analytics.notePanelEditSaved()
+        }
         isEditingOCR = false
         ocrDraft = item.ocrText ?? ""
     }

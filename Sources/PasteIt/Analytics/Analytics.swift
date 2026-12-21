@@ -1,4 +1,5 @@
 import Foundation
+import PasteItCore
 import PostHog
 
 /// Anonymous product analytics (PostHog). Never send clipboard contents here.
@@ -11,7 +12,7 @@ enum Analytics {
     private static var didSetup = false
 
     /// Active timeline panel session (P0). Reset on `panel_closed`.
-    private static var panelSession = PanelSession()
+    private static var panelSession = PanelSessionTracker()
 
     /// Active Paste Stack session. Flushed as one `paste_stack_session` on close (quota-friendly).
     private static var pasteStackSession: PasteStackSession?
@@ -47,7 +48,7 @@ enum Analytics {
     static func stop() {
         guard didSetup, isEnabled else { return }
         if panelSession.isOpen {
-            endPanelSession()
+            endPanelSession(reason: .appDeactivate)
         }
         endPasteStackSession()
         capture("app_exit")
@@ -119,62 +120,70 @@ enum Analytics {
     static var isPanelSessionOpen: Bool { panelSession.isOpen }
 
     static func beginPanelSession(source: String, historyCount: Int) {
-        guard !panelSession.isOpen else { return }
-        panelSession = PanelSession(
-            isOpen: true,
-            sessionID: UUID().uuidString,
-            source: source,
-            openedAt: Date()
-        )
+        let sessionID = UUID().uuidString
+        guard panelSession.begin(sessionID: sessionID, source: source, openedAt: Date()) else { return }
         capture(
             "panel_opened",
             properties: [
                 "source": source,
                 "history_count_bucket": Buckets.historyCount(historyCount),
-                "session_id": panelSession.sessionID as Any
+                "session_id": sessionID
             ]
         )
     }
 
-    static func endPanelSession() {
-        guard panelSession.isOpen, let openedAt = panelSession.openedAt else {
-            panelSession = PanelSession()
+    static func endPanelSession(reason: PanelCloseReason = .appDeactivate) {
+        guard let outcome = panelSession.end(reason: reason, closedAt: Date()) else {
             return
         }
-        let durationMS = Int(Date().timeIntervalSince(openedAt) * 1000)
-        let didStage = panelSession.stages > 0
-        let sessionID = panelSession.sessionID
-        let stages = panelSession.stages
-        let searches = panelSession.searches
+        let closed = outcome.closed
+        let summary = outcome.summary
 
         capture(
             "panel_closed",
             properties: [
-                "duration_ms_bucket": Buckets.durationMS(durationMS),
-                "did_stage": didStage,
-                "session_id": sessionID as Any
+                "duration_ms_bucket": Buckets.durationMS(closed.durationMS),
+                "did_stage": closed.didStage,
+                "close_reason": closed.closeReason.rawValue,
+                "did_preview": closed.didPreview,
+                "did_click_card": closed.didClickCard,
+                "session_id": closed.sessionID
             ]
         )
         capture(
             "session_summary",
             properties: [
-                "opens": 1,
-                "stages": stages,
-                "searches": searches,
-                "search_had_zero_results": panelSession.searchHadZeroResults,
-                "session_id": sessionID as Any
+                "opens": summary.opens,
+                "stages": summary.stages,
+                "searches": summary.searches,
+                "search_had_zero_results": summary.searchHadZeroResults,
+                "previews": summary.previews,
+                "edits_started": summary.editsStarted,
+                "edits_saved": summary.editsSaved,
+                "session_id": summary.sessionID
             ]
         )
-        panelSession = PanelSession()
     }
 
     /// Debounced typed search during an open panel. In-memory only until `session_summary`.
     static func notePanelSearch(resultCount: Int) {
-        guard panelSession.isOpen else { return }
-        panelSession.searches += 1
-        if resultCount == 0 {
-            panelSession.searchHadZeroResults = true
-        }
+        panelSession.noteSearch(resultCount: resultCount)
+    }
+
+    static func notePanelCardClick() {
+        panelSession.noteCardClick()
+    }
+
+    static func notePanelPreview() {
+        panelSession.notePreview()
+    }
+
+    static func notePanelEditStarted() {
+        panelSession.noteEditStarted()
+    }
+
+    static func notePanelEditSaved() {
+        panelSession.noteEditSaved()
     }
 
     // MARK: - Paste Stack (one event per open→close)
@@ -253,9 +262,7 @@ enum Analytics {
         tab: String,
         ageBucket: String
     ) {
-        if panelSession.isOpen {
-            panelSession.stages += 1
-        }
+        panelSession.noteStage()
         var props: [String: Any] = [
             "mode": mode,
             "trigger": trigger,
@@ -334,16 +341,6 @@ enum Analytics {
     }
 
     // MARK: - Private
-
-    private struct PanelSession {
-        var isOpen = false
-        var sessionID: String?
-        var source: String?
-        var openedAt: Date?
-        var stages = 0
-        var searches = 0
-        var searchHadZeroResults = false
-    }
 
     private struct PasteStackSession {
         var openedAt: Date?

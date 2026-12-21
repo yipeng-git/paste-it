@@ -80,7 +80,13 @@ final class AppState: ObservableObject {
     @Published var scrollToStartRequest: Int = 0
     let keyboardSelectionScrollRequests = PassthroughSubject<UUID, Never>()
     /// When set, the timeline shows the space-bar quick preview for this item.
-    @Published var previewClip: ClipItem?
+    @Published var previewClip: ClipItem? {
+        didSet {
+            if let current = previewClip, current.id != oldValue?.id {
+                Analytics.notePanelPreview()
+            }
+        }
+    }
     /// Bumped to ask the open preview bubble to enter text-editing mode.
     @Published var previewEditRequest: Int = 0
     /// Bumped when ⇧Return is pressed on the timeline panel to paste the selection as plain text.

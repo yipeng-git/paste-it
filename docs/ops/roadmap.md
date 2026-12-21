@@ -34,7 +34,7 @@ P0 protects reliable delivery, high-impact core journeys, predictable actions, a
 | 3 | UX-03 | P0 | Clear removal scope and deletion recovery | Implemented — verification pending | — |
 | 4 | UX-10 | P1 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
 | 5 | UX-11 | P1 | Task-oriented settings and configurable shortcuts | In progress (custom shortcuts implemented & verified; settings grouping remaining) | UX-01 |
-| 6 | UX-13 | P0 | Update download reliability and empty-open/edit diagnostics | Planned | — |
+| 6 | UX-13 | P0 | Update download reliability and empty-open/edit diagnostics | Implemented — verification pending | — |
 | 7 | UX-07 | P0 | Discoverable search and understandable results | Planned | UX-01 |
 | 8 | UX-05 | P0 | Discoverable and recoverable Paste Stack sessions | Planned | UX-02 |
 | 9 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07, UX-13 |
@@ -342,9 +342,9 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 **Acceptance criteria.**
 
-- [ ] Root cause of `download_failed` on current and upgrading versions is identified, fixed, and verified with `update_interaction` error classification tests.
-- [ ] `panel_closed` reports `close_reason` and preview/card-click flags accurately across all dismiss paths without leaking content or inflating event volume.
-- [ ] Preview/edit counts are recorded on `session_summary`, and `AnalyticsCatalog` + `docs/analytics.md` stay in sync while respecting opt-out.
+- [x] Root cause of `download_failed` on current and upgrading versions is identified, fixed, and verified with `update_interaction` error classification tests. (Live PostHog confirmation awaits next release `0.2.14`.)
+- [x] `panel_closed` reports `close_reason` and preview/card-click flags accurately across all dismiss paths without leaking content or inflating event volume. (Verified in `PanelSessionAnalyticsStateTests` and source audit; live PostHog ingestion awaits `0.2.14`.)
+- [x] Preview/edit counts are recorded on `session_summary`, and `AnalyticsCatalog` + `docs/analytics.md` stay in sync while respecting opt-out.
 
 **Implementation entry points:** [UpdateChecker](../../Sources/PasteIt/App/UpdateChecker.swift), [Analytics](../../Sources/PasteIt/Analytics/Analytics.swift), [AnalyticsCatalog](../../Sources/PasteIt/Analytics/AnalyticsCatalog.swift), [TimelinePanelController](../../Sources/PasteIt/UI/TimelinePanelController.swift), [analytics.md](../analytics.md).
 
@@ -407,4 +407,29 @@ Implementation is complete in source. The table deliberately remains **Implement
 - Earlier Computer Use attempts timed out, and a prior run read the main timeline without modifying records. In this refinement, automatic approval review rejected a fresh accessibility-tree inspection because the real panel could expose private clipboard contents. The final native rendering uses a separate synthetic backdrop window to exclude unrelated desktop content and compare dark, white, and colored backgrounds. No live pointer test was completed. Automated checks exercise the displayed toast callback and verify restoration in a temporary store; these do not substitute for a real mouse click.
 - Still pending: clicking the primary-action selector; actual double-click / numeric / Return delivery and focus restoration; permission-denied and permission-return flows; active-Stack interaction; live toast Undo and hover timing, and destructive-confirmation cancellation; dark-appearance and accessibility-setting checks, plus long-label checks of the settings/confirmation layouts. No live deletion of user records was attempted. Keep the remaining acceptance boxes open until these checks can be performed.
 
-**Next action:** finish the outstanding signed-app interaction checks for UX-01–UX-03 and UX-10 (UX-11 custom shortcuts are already implemented & verified; settings grouping remains), then immediately execute UX-13 (update download reliability and empty-open/edit diagnostics), followed by UX-07 and UX-05.
+**Next action:** finish the outstanding signed-app interaction checks for UX-01–UX-03 and UX-10 (UX-11 custom shortcuts are already implemented & verified; settings grouping remains), verify live UX-13 telemetry after `0.2.14` ships, and continue with UX-07 and UX-05.
+
+### UX-13 — December 21, 2026
+
+Implemented both Part A (Sparkle phase-aware error classification, archive failure deduplication, and offline background-check deferral) and Part B (`panel_closed` & `session_summary` diagnostic metadata).
+
+**Root-cause findings (30d PostHog telemetry, test cohort `442603` excluded)**
+
+- Live `docs/appcast.xml` and `0.2.13` DMGs (`arm64` `5,845,525 B`, `universal` `9,182,162 B`) all served `HTTP 200` with matching sizes; 31/31 users who started downloading `0.2.12 → 0.2.13` succeeded.
+- Of 153 `download_failed` events across 26 users, **133 (86.9%)** were appcast fetch failures (100 offline with `$network_wifi = false`, median `check → fail` 98 ms) because Sparkle's `SUAppcastDriver.m:293` wraps fetch errors as `SUDownloadError (2001)`, which was unconditionally mapped to `download_failed`.
+- **7 (4.6%)** were duplicate aborts within ~4 ms of `failedToDownloadUpdate` because `SPUCoreBasedUpdateDriver.m:273–276` fires both `failedToDownloadUpdate` and `didAbortWithError`.
+- Only **13 (8.5%)** across 6 users were real archive download failures (5/6 later succeeded automatically).
+
+**Delivered behavior**
+
+- Extended `Sources/PasteItCore/SparkleUpdateAbortDisposition.swift` with `SparkleUpdateCyclePhase`, `backgroundCheckSkippedOfflineCode`, nested `NSUnderlyingErrorKey` unwrapping (`deepestUnderlyingError`), offline `NSURLError` detection, phase-aware `classify(...)`, and `SparkleUpdateCycleState` (per-cycle failure deduplication + offline deferral persistence across `finishCycle()`).
+- Updated `Sources/PasteIt/App/UpdateChecker.swift` with `NWPathMonitor` reachability tracking: background checks skip silently while offline and retry once 5 seconds after reconnect (if automatic checks remain enabled and no session is active).
+- Added `Sources/PasteItCore/PanelSessionAnalyticsState.swift` (`PanelCloseReason`, `PanelClosedMetrics`, `PanelSessionSummaryMetrics`, `PanelSessionTracker`) and wired `Analytics.swift`, `TimelinePanelController.swift`, `TimelineView.swift`, `AppRuntime.swift`, `AppState.swift`, and `ClipQuickPreview.swift` to emit `close_reason`, `did_preview`, `did_click_card` on `panel_closed` and `previews`, `edits_started`, `edits_saved` on `session_summary` (privacy-safe low-cardinality metadata only, opt-out preserved).
+- Synced `AnalyticsCatalog.swift`, `docs/analytics.md`, and `docs/ops/analytics-dashboard.md`.
+
+**Verification**
+
+- `swift test`: passed (139 tests in 27 suites; 1 pre-existing known issue in `OCRServiceTests.swift:75`). Added tests in `SparkleUpdateAbortDispositionTests.swift` and `PanelSessionAnalyticsStateTests.swift`.
+- `swift build`: passed cleanly with zero errors.
+- Packaged Developer ID signed arm64 build via `./scripts/package-release.sh --local-verify`, verified `codesign --verify --deep --strict`, installed to `/Applications/Paste It.app`, verified `Authority=Developer ID Application: Yipeng Zhang (6K42AAA3AH)`, and confirmed running process (`PasteIt`).
+- Remaining verification: live PostHog confirmation of `appcast_offline` / `appcast_failed` / `download_failed` separation, reconnect-triggered background check, and `panel_closed` / `session_summary` fields once the next release ships.
