@@ -257,8 +257,9 @@ struct InteractiveOnboardingView: View {
         case .focusAndOpen:
             return state.isInputFocused
                 ? L10n.tr(
-                    "onboarding.v2.open.subtitle",
-                    default: "Your cursor is blinking inside the input box. Press ⇧⌘V to pop up Paste It."
+                    "onboarding.v2.open.subtitleDynamic",
+                    default: "Your cursor is blinking inside the input box. Press %@ to pop up Paste It.",
+                    controller.showTimelineShortcutDisplay
                 )
                 : L10n.tr(
                     "onboarding.v2.focus.subtitle",
@@ -281,8 +282,9 @@ struct InteractiveOnboardingView: View {
             )
         case .completed:
             return L10n.tr(
-                "onboarding.v2.done.subtitle",
-                default: "Copied, opened with ⇧⌘V, and pasted. Paste It runs quietly in your menu bar."
+                "onboarding.v2.done.subtitleDynamic",
+                default: "Copied, opened with %@, and pasted. Paste It runs quietly in your menu bar.",
+                controller.showTimelineShortcutDisplay
             )
         }
     }
@@ -579,13 +581,20 @@ struct InteractiveOnboardingView: View {
                 }
                 Text(
                     state.isInputFocused
-                        ? L10n.tr(
-                            "onboarding.v2.open.inlinePrompt",
-                            default: "Now hold ⇧ + ⌘ and press V to open Paste It:"
-                        )
+                        ? (controller.isDefaultShowTimelineShortcut
+                            ? L10n.tr(
+                                "onboarding.v2.open.inlinePrompt",
+                                default: "Now hold ⇧ + ⌘ and press V to open Paste It:"
+                            )
+                            : L10n.tr(
+                                "onboarding.v2.open.inlinePromptDynamic",
+                                default: "Now press %@ to open Paste It:",
+                                controller.showTimelineShortcutDisplay
+                            ))
                         : L10n.tr(
-                            "onboarding.v2.focus.inlineBeforeFocus",
-                            default: "After clicking the input box above, press ⇧⌘V:"
+                            "onboarding.v2.focus.inlineBeforeFocusDynamic",
+                            default: "After clicking the input box above, press %@:",
+                            controller.showTimelineShortcutDisplay
                         )
                 )
                 .font(.system(size: 12.5, weight: state.isInputFocused ? .semibold : .regular))
@@ -593,13 +602,22 @@ struct InteractiveOnboardingView: View {
             }
 
             HStack(spacing: 14) {
-                InteractiveKeyChordView(
-                    tokens: [.shift, .command, .v],
-                    state: state,
-                    minWidth: 46,
-                    height: 42
-                )
-                .opacity(state.isInputFocused ? 1 : 0.42)
+                if controller.isDefaultShowTimelineShortcut {
+                    InteractiveKeyChordView(
+                        tokens: [.shift, .command, .v],
+                        state: state,
+                        minWidth: 46,
+                        height: 42
+                    )
+                    .opacity(state.isInputFocused ? 1 : 0.42)
+                } else {
+                    ShortcutKeyChordDisplay(
+                        binding: controller.showTimelineShortcutBinding
+                    )
+                    .scaleEffect(1.25)
+                    .padding(.horizontal, 12)
+                    .opacity(state.isInputFocused ? 1 : 0.42)
+                }
 
                 if controller.showHotkeyFallbackHint {
                     Button(L10n.tr("onboarding.v2.open.fallback", default: "Open Timeline")) {
@@ -613,8 +631,9 @@ struct InteractiveOnboardingView: View {
             if controller.showHotkeyFallbackHint && state.hotkeyRegistrationFailed {
                 Text(
                     L10n.tr(
-                        "onboarding.v2.open.conflict",
-                        default: "⇧⌘V may be used by another app."
+                        "onboarding.v2.open.conflictDynamic",
+                        default: "%@ may be used by another app.",
+                        controller.showTimelineShortcutDisplay
                     )
                 )
                 .font(.system(size: 11))

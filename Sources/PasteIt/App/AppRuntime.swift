@@ -58,6 +58,7 @@ final class AppRuntime: NSObject {
             historyStore: historyStore
         )
         hotkeyManager = HotkeyManager(
+            settings: settings,
             showTimeline: { [panelController] in panelController.toggle(source: .hotkey) },
             togglePasteStack: { [pasteStackController, appState] in
                 if OnboardingWindowController.shared.handlePowerLabGlobalShortcut(.togglePasteStack) {
@@ -88,6 +89,7 @@ final class AppRuntime: NSObject {
         )
         appState.pasteStackController = pasteStackController
         appState.panelController = panelController
+        appState.hotkeyManager = hotkeyManager
         panelController.detachedWindowController = detachedWindowController
         detachedWindowController.timelinePanelController = panelController
         panelController.pasteStackPanelController = pasteStackPanelController
@@ -108,8 +110,8 @@ final class AppRuntime: NSObject {
         hotkeyManager.openSettings = { [weak self] in
             self?.openSettings()
         }
-        hotkeyManager.onChordTriggered = { chord in
-            SettingsKeycapMonitor.shared.pulseTriggeredChord(chord)
+        hotkeyManager.onBindingTriggered = { binding in
+            SettingsKeycapMonitor.shared.pulseTriggeredBinding(binding)
         }
     }
 
@@ -241,12 +243,15 @@ final class AppRuntime: NSObject {
     /// Shared app menu used by the timeline's "…" button.
     func makeAppMenu() -> NSMenu {
         let menu = NSMenu()
-        menu.addItem(makeMenuItem(title: L10n.tr("menu.openPaste", default: "Open Paste"), action: #selector(openTimeline), keyEquivalent: "v", shiftCommand: true))
+        menu.addItem(makeMenuItem(
+            title: L10n.tr("menu.openPaste", default: "Open Paste"),
+            action: #selector(openTimeline),
+            binding: settings.hotKeyBinding(for: .showTimeline)
+        ))
         menu.addItem(makeMenuItem(
             title: pasteStackController.toggleMenuTitle,
             action: #selector(togglePasteStack),
-            keyEquivalent: "c",
-            shiftCommand: true
+            binding: settings.hotKeyBinding(for: .togglePasteStack)
         ))
         if !pasteStackController.items.isEmpty {
             menu.addItem(makeMenuItem(
@@ -258,8 +263,7 @@ final class AppRuntime: NSObject {
         menu.addItem(makeMenuItem(
             title: L10n.tr("menu.pastePlain", default: "Paste Without Formatting"),
             action: #selector(pasteWithoutFormattingMenu),
-            keyEquivalent: "v",
-            controlCommand: true
+            binding: settings.hotKeyBinding(for: .pastePlain)
         ))
         menu.addItem(NSMenuItem.separator())
         if historyStore.canUndoRemoval {
@@ -335,6 +339,22 @@ final class AppRuntime: NSObject {
     var pasteStackToggleTitle: String { pasteStackController.toggleMenuTitle }
     var pasteStackItemCount: Int { pasteStackController.items.count }
     var isPasteStackCollecting: Bool { pasteStackController.isCollecting }
+
+    private func makeMenuItem(
+        title: String,
+        action: Selector?,
+        binding: HotKeyBinding,
+        enabled: Bool = true
+    ) -> NSMenuItem {
+        let keyEquiv = binding.menuKeyEquivalent(layoutTranslator: HotKeyBinding.translateKeyCodeWithCurrentLayout)
+        let item = NSMenuItem(title: title, action: action, keyEquivalent: keyEquiv)
+        item.target = action == nil ? nil : self
+        item.isEnabled = enabled
+        if !keyEquiv.isEmpty {
+            item.keyEquivalentModifierMask = binding.modifiers.eventModifierFlags
+        }
+        return item
+    }
 
     private func makeMenuItem(
         title: String,

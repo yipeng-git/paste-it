@@ -2080,6 +2080,192 @@ BATCH2.update({
         "de": "Star auf GitHub",
         "es": "Star en GitHub",
         "pl": "Gwiazdka na GitHubie"
+    },
+    "settings.shortcut.pressKeys": {
+        "fr": "Appuyez sur le raccourci…",
+        "de": "Tastenkombination drücken…",
+        "es": "Pulsa el atajo…",
+        "pl": "Naciśnij skrót…"
+    },
+    "settings.shortcut.clickToRecord": {
+        "fr": "Cliquer pour modifier le raccourci",
+        "de": "Zum Ändern klicken",
+        "es": "Haz clic para cambiar el atajo",
+        "pl": "Kliknij, aby zmienić skrót"
+    },
+    "settings.shortcut.escToCancel": {
+        "fr": "Appuyez sur Échap pour annuler",
+        "de": "Esc zum Abbrechen drücken",
+        "es": "Pulsa Esc para cancelar",
+        "pl": "Naciśnij Esc, aby anulować"
+    },
+    "settings.shortcut.resetOne": {
+        "fr": "Rétablir le raccourci par défaut",
+        "de": "Standardkürzel wiederherstellen",
+        "es": "Restaurar atajo predeterminado",
+        "pl": "Przywróć domyślny skrót"
+    },
+    "settings.shortcut.resetAll": {
+        "fr": "Rétablir les défauts",
+        "de": "Standards wiederherstellen",
+        "es": "Restaurar valores predeterminados",
+        "pl": "Przywróć domyślne"
+    },
+    "settings.shortcut.error.missingModifier": {
+        "fr": "Incluez ⌘, ⌃ ou ⌥ (ou une touche F1–F20).",
+        "de": "Nutze ⌘, ⌃ oder ⌥ (oder eine Funktionstaste F1–F20).",
+        "es": "Incluye ⌘, ⌃ u ⌥ (o una tecla F1–F20).",
+        "pl": "Użyj ⌘, ⌃ lub ⌥ (albo klawisza funkcyjnego F1–F20)."
+    },
+    "settings.shortcut.error.unsupportedKey": {
+        "fr": "Cette touche ne peut pas servir de raccourci global.",
+        "de": "Diese Taste kann nicht als globales Kürzel verwendet werden.",
+        "es": "Esta tecla no se puede usar como atajo global.",
+        "pl": "Ten klawisz nie może być skrótem globalnym."
+    },
+    "settings.shortcut.error.reserved": {
+        "fr": "Ce raccourci est réservé par macOS ou l’édition standard.",
+        "de": "Dieses Kürzel ist für macOS oder Standardbearbeitung reserviert.",
+        "es": "Este atajo está reservado por macOS o la edición estándar.",
+        "pl": "Ten skrót jest zarezerwowany przez macOS lub standardową edycję."
+    },
+    "settings.shortcut.error.conflict": {
+        "fr": "Déjà utilisé par « %@ ». Choisissez un autre raccourci.",
+        "de": "Bereits von „%@“ verwendet. Wähle ein anderes Kürzel.",
+        "es": "Ya lo usa «%@». Elige otro atajo.",
+        "pl": "Ten skrót jest już używany przez „%@”. Wybierz inny."
+    },
+    "settings.shortcut.error.registerFailed": {
+        "fr": "Impossible d’enregistrer ce raccourci (peut-être utilisé par macOS ou une autre app). %@ conservé.",
+        "de": "Kürzel konnte nicht registriert werden (evtl. von macOS oder einer anderen App belegt). %@ behalten.",
+        "es": "No se pudo registrar el atajo (puede estar en uso por macOS u otra app). Se mantiene %@.",
+        "pl": "Nie można zarejestrować skrótu (może być zajęty przez macOS lub inną aplikację). Zachowano %@."
+    },
+    "settings.plainTextFootnoteDynamic": {
+        "fr": "%@ colle une fois en texte brut, puis restaure le presse-papiers d’origine (Accessibilité requise pour le collage automatique). Dans la chronologie, ⇧↩ colle la sélection en texte brut.",
+        "de": "%@ fügt einmal als reinen Text ein und stellt dann die ursprüngliche Zwischenablage wieder her (Bedienungshilfen für automatisches Einfügen nötig). In der Zeitleiste fügt ⇧↩ die Auswahl als reinen Text ein.",
+        "es": "%@ pega una vez como texto sin formato y restaura el portapapeles original (requiere Accesibilidad para pegar automáticamente). En la cronología, ⇧↩ pega la selección sin formato.",
+        "pl": "%@ wkleja raz jako zwykły tekst i przywraca oryginalny schowek (automatyczne wklejanie wymaga Dostępności). Na osi czasu ⇧↩ wkleja zaznaczenie jako zwykły tekst."
+    },
+    "settings.stackFootnoteDynamic": {
+        "fr": "%@ ouvre ou ferme la pile de collage. Tant qu’elle contient des éléments, ⌘V dans n’importe quelle app colle le suivant (Accessibilité requise). Les contrôles sont dans le panneau de pile et le menu ⋯.",
+        "de": "%@ öffnet oder schließt den Einfüge-Stapel. Solange Einträge vorhanden sind, fügt ⌘V in jeder App den nächsten ein (Bedienungshilfen nötig). Die Steuerung befindet sich im Stapel-Fenster und im ⋯-Menü.",
+        "es": "%@ abre o cierra la pila de pegado. Mientras tenga elementos, ⌘V en cualquier app pega el siguiente (requiere Accesibilidad). Los controles están en el panel de la pila y en el menú ⋯.",
+        "pl": "%@ otwiera lub zamyka stos wklejania. Gdy stos zawiera elementy, ⌘V w dowolnej aplikacji wkleja kolejny (wymaga Dostępności). Sterowanie znajduje się w panelu stosu i menu ⋯."
+    },
+    "settings.guidePracticeSubtitleDynamic": {
+        "fr": "Testez la copie, l’ouverture avec %@ et le collage dans une zone d’essai.",
+        "de": "Kopieren, %@ und Einfügen direkt im Übungsfeld ausprobieren.",
+        "es": "Prueba copiar, abrir con %@ y pegar en un cuadro de práctica real.",
+        "pl": "Wypróbuj kopiowanie, %@ i wklejanie w polu ćwiczeń na żywo."
+    },
+    "stack.closeHelpDynamic": {
+        "fr": "Fermer la pile de collage (%@)",
+        "de": "Einfüge-Stapel schließen (%@)",
+        "es": "Cerrar pila de pegado (%@)",
+        "pl": "Zamknij stos wklejania (%@)"
+    },
+    "onboarding.v2.open.subtitleDynamic": {
+        "fr": "Votre curseur clignote dans la zone de saisie. Appuyez sur %@ pour afficher Paste It.",
+        "de": "Der Cursor blinkt im Eingabefeld. Drücke %@, um Paste It zu öffnen.",
+        "es": "El cursor parpadea en el cuadro de texto. Pulsa %@ para abrir Paste It.",
+        "pl": "Kursor miga w polu tekstowym. Naciśnij %@, aby otworzyć Paste It."
+    },
+    "onboarding.v2.done.subtitleDynamic": {
+        "fr": "Copié, ouvert avec %@ et collé. Paste It reste discret dans votre barre des menus.",
+        "de": "Kopiert, mit %@ geöffnet und eingefügt. Paste It läuft ruhig in deiner Menüleiste.",
+        "es": "Copiado, abierto con %@ y pegado. Paste It funciona discretamente en la barra de menús.",
+        "pl": "Skopiowano, otwarto przez %@ i wklejono. Paste It działa dyskretnie w pasku menu."
+    },
+    "onboarding.v2.open.inlinePromptDynamic": {
+        "fr": "Appuyez maintenant sur %@ pour ouvrir Paste It :",
+        "de": "Drücke jetzt %@, um Paste It zu öffnen:",
+        "es": "Ahora pulsa %@ para abrir Paste It:",
+        "pl": "Teraz naciśnij %@, aby otworzyć Paste It:"
+    },
+    "onboarding.v2.focus.inlineBeforeFocusDynamic": {
+        "fr": "Après avoir cliqué dans la zone ci-dessus, appuyez sur %@ :",
+        "de": "Klicke oben ins Eingabefeld und drücke dann %@:",
+        "es": "Tras hacer clic en el cuadro de arriba, pulsa %@:",
+        "pl": "Po kliknięciu pola powyżej naciśnij %@:"
+    },
+    "onboarding.v2.open.conflictDynamic": {
+        "fr": "%@ est peut-être déjà utilisé par une autre app.",
+        "de": "%@ wird möglicherweise von einer anderen App verwendet.",
+        "es": "Puede que otra app esté usando %@.",
+        "pl": "Skrót %@ może być używany przez inną aplikację."
+    },
+    "settings.tab.shortcuts": {
+        "fr": "Raccourcis",
+        "de": "Kurzbefehle",
+        "es": "Atajos",
+        "pl": "Skróty"
+    },
+    "settings.shortcuts.globalHeader": {
+        "fr": "Raccourcis globaux",
+        "de": "Globale Kurzbefehle",
+        "es": "Atajos globales",
+        "pl": "Skróty globalne"
+    },
+    "settings.shortcuts.inAppHeader": {
+        "fr": "Chronologie et menu",
+        "de": "Zeitleiste & Menü",
+        "es": "Cronología y menú",
+        "pl": "Oś czasu i menu"
+    },
+    "settings.shortcuts.quickPaste": {
+        "fr": "Coller l’élément 1–9",
+        "de": "Eintrag 1–9 einfügen",
+        "es": "Pegar elemento 1–9",
+        "pl": "Wklej element 1–9"
+    },
+    "settings.shortcuts.plainPasteSelected": {
+        "fr": "Coller la sélection en texte brut",
+        "de": "Auswahl als reinen Text einfügen",
+        "es": "Pegar selección sin formato",
+        "pl": "Wklej zaznaczenie jako zwykły tekst"
+    },
+    "settings.shortcuts.quickPreview": {
+        "fr": "Aperçu rapide",
+        "de": "Schnellvorschau",
+        "es": "Vista previa rápida",
+        "pl": "Szybki podgląd"
+    },
+    "settings.shortcuts.editClip": {
+        "fr": "Modifier l’élément sélectionné",
+        "de": "Ausgewählten Eintrag bearbeiten",
+        "es": "Editar elemento seleccionado",
+        "pl": "Edytuj zaznaczony element"
+    },
+    "settings.shortcuts.searchHistory": {
+        "fr": "Rechercher dans l’historique",
+        "de": "Verlauf durchsuchen",
+        "es": "Buscar en el historial",
+        "pl": "Szukaj w historii"
+    },
+    "settings.shortcuts.undoRemoval": {
+        "fr": "Annuler la suppression",
+        "de": "Löschen rückgängig machen",
+        "es": "Deshacer eliminación",
+        "pl": "Cofnij usunięcie"
+    },
+    "settings.shortcut.edit": {
+        "fr": "Modifier",
+        "de": "Bearbeiten",
+        "es": "Editar",
+        "pl": "Edytuj"
+    },
+    "settings.shortcuts.globalHint": {
+        "fr": "Cliquez sur Modifier pour enregistrer un nouveau raccourci.",
+        "de": "Klicke auf Bearbeiten, um einen neuen Kurzbefehl aufzuzeichnen.",
+        "es": "Haz clic en Editar para grabar un nuevo atajo.",
+        "pl": "Kliknij Edytuj, aby nagrać nową kombinację."
+    },
+    "settings.shortcuts.inAppFooter": {
+        "fr": "Raccourcis intégrés pour parcourir, prévisualiser et modifier les éléments.",
+        "de": "Integrierte Kurzbefehle zum Durchsuchen, Ansehen und Bearbeiten.",
+        "es": "Atajos integrados para explorar, previsualizar y editar elementos.",
+        "pl": "Wbudowane skróty do przeglądania, podglądu i edycji elementów."
     }
 })
 

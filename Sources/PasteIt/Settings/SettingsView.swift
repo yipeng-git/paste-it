@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import SwiftUI
 import PasteItCore
 
@@ -7,12 +8,14 @@ struct SettingsView: View {
     static let sidebarWidth: CGFloat = 236
 
     enum Page: Hashable {
-        case general, history, organization, privacy, about
+        case general, shortcuts, history, organization, privacy, about
 
         var title: String {
             switch self {
             case .general:
                 L10n.tr("settings.tab.general", default: "General")
+            case .shortcuts:
+                L10n.tr("settings.tab.shortcuts", default: "Shortcuts")
             case .history:
                 L10n.tr("settings.tab.historyStorage", default: "History & Storage")
             case .organization:
@@ -28,6 +31,8 @@ struct SettingsView: View {
             switch self {
             case .general:
                 L10n.tr("settings.tab.general", default: "General")
+            case .shortcuts:
+                L10n.tr("settings.tab.shortcuts", default: "Shortcuts")
             case .history:
                 L10n.tr("settings.sidebar.historyStorage", default: "History & Storage")
             case .organization:
@@ -42,6 +47,7 @@ struct SettingsView: View {
         var symbol: String {
             switch self {
             case .general: "gearshape.fill"
+            case .shortcuts: "command"
             case .history: "clipboard.fill"
             case .organization: "square.3.layers.3d"
             case .privacy: "hand.raised.fill"
@@ -52,6 +58,7 @@ struct SettingsView: View {
         var tint: Color {
             switch self {
             case .general: .gray
+            case .shortcuts: .purple
             case .history: .teal
             case .organization: .indigo
             case .privacy: .blue
@@ -71,6 +78,8 @@ struct SettingsView: View {
     @State private var selectedPage: Page? = .general
     @State private var accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
     @State private var storageSummary = StorageUsageSummary()
+    @State private var recordingAction: GlobalHotKeyAction?
+    @State private var shortcutErrors: [GlobalHotKeyAction: String] = [:]
 
     private struct PendingCleanup: Identifiable {
         let id = UUID()
@@ -94,6 +103,7 @@ struct SettingsView: View {
             List(selection: $selectedPage) {
                 Section {
                     navigationRow(.general)
+                    navigationRow(.shortcuts)
                     navigationRow(.history)
                     navigationRow(.organization)
                 }
@@ -129,14 +139,20 @@ struct SettingsView: View {
         .toggleStyle(.switch)
         .frame(minWidth: 760, minHeight: 540)
         .onAppear {
+            SettingsKeycapMonitor.shared.watchedBindings = Array(settings.allHotKeyBindings.values)
             SettingsKeycapMonitor.shared.retainMonitoring()
             accessibilityTrusted = SystemPasteSynthesizer.isAccessibilityTrusted
             refreshStorageSummary()
         }
+        .onChange(of: settings.allHotKeyBindings) { _, updated in
+            SettingsKeycapMonitor.shared.watchedBindings = Array(updated.values)
+        }
         .onDisappear {
+            cancelShortcutRecording()
             SettingsKeycapMonitor.shared.releaseMonitoring()
         }
         .onChange(of: selectedPage) { _, page in
+            cancelShortcutRecording()
             if page == .history {
                 refreshStorageSummary()
             }
@@ -151,6 +167,9 @@ struct SettingsView: View {
             if selectedPage == .history {
                 refreshStorageSummary()
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            cancelShortcutRecording()
         }
         .sheet(item: $pendingCleanup) { cleanup in
             VStack(alignment: .leading, spacing: 16) {
@@ -228,6 +247,8 @@ struct SettingsView: View {
         switch selectedPage ?? .general {
         case .general:
             general
+        case .shortcuts:
+            shortcuts
         case .history:
             historyAndStorage
         case .organization:
@@ -336,32 +357,103 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+        }
+        .formStyle(.grouped)
+    }
 
+    // MARK: - Shortcuts
+
+    private var shortcuts: some View {
+        Form {
             Section {
-                keycapShortcutRow(
-                    L10n.tr("menu.openPaste", default: "Open Paste"),
-                    tokens: [.shift, .command, .v],
-                    summary: "⇧⌘V"
+                shortcutRecorderRow(
+                    .showTimeline,
+                    title: shortcutActionTitle(.showTimeline)
                 )
-                keycapShortcutRow(
-                    L10n.tr("stack.open", default: "Open Paste Stack"),
-                    tokens: [.shift, .command, .c],
-                    summary: "⇧⌘C"
+                shortcutRecorderRow(
+                    .togglePasteStack,
+                    title: shortcutActionTitle(.togglePasteStack)
                 )
-                keycapShortcutRow(
-                    L10n.tr("menu.pastePlain", default: "Paste Without Formatting"),
-                    tokens: [.control, .command, .v],
-                    summary: "⌃⌘V"
-                )
-                keycapShortcutRow(
-                    L10n.tr("settings.shortcutPauseCapture", default: "Pause / Resume Capture (in menu)"),
-                    tokens: [.shift, .command, .t],
-                    summary: "⇧⌘T"
+                shortcutRecorderRow(
+                    .pastePlain,
+                    title: shortcutActionTitle(.pastePlain)
                 )
             } header: {
-                Text(L10n.tr("settings.group.shortcuts", default: "Keyboard Shortcuts"))
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.tr("settings.shortcuts.globalHeader", default: "Global Shortcuts"))
+                        Text(L10n.tr("settings.shortcuts.globalHint", default: "Click Edit to record a new shortcut combination."))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .textCase(nil)
+                    }
+                    Spacer()
+                    if settings.hasCustomHotKeys {
+                        Button(L10n.tr("settings.shortcut.resetAll", default: "Restore Defaults")) {
+                            resetAllShortcuts()
+                        }
+                        .buttonStyle(.borderless)
+                        .font(.caption)
+                    }
+                }
             } footer: {
-                Text(L10n.tr("settings.plainTextFootnote", default: "⌃⌘V pastes once as plain text, then restores the original clipboard (Accessibility required to auto-paste). In the timeline, ⇧↩ pastes the selection as plain text."))
+                Text(L10n.tr(
+                    "settings.plainTextFootnoteDynamic",
+                    default: "%@ pastes once as plain text, then restores the original clipboard (Accessibility required to auto-paste). In the timeline, ⇧↩ pastes the selection as plain text.",
+                    shortcutDisplayString(for: .pastePlain)
+                ))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+
+            Section {
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcutPauseCapture", default: "Pause / Resume Capture (in menu)"),
+                    binding: HotKeyBinding(keyCode: UInt16(kVK_ANSI_T), modifiers: [.shift, .command]),
+                    parts: [.modifier(.shift), .modifier(.command), .keyCode(UInt16(kVK_ANSI_T), label: "T")],
+                    summary: "⇧⌘T"
+                )
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcuts.quickPaste", default: "Paste Item 1–9"),
+                    binding: nil,
+                    parts: [.modifier(.command), .digitRange],
+                    isDigitRangeChord: true,
+                    summary: "⌘1–9"
+                )
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcuts.plainPasteSelected", default: "Paste Selected as Plain Text"),
+                    binding: HotKeyBinding(keyCode: UInt16(kVK_Return), modifiers: [.shift]),
+                    parts: [.modifier(.shift), .keyCode(UInt16(kVK_Return), label: "↩")],
+                    summary: "⇧↩"
+                )
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcuts.quickPreview", default: "Quick Preview"),
+                    binding: HotKeyBinding(keyCode: UInt16(kVK_Space), modifiers: []),
+                    parts: [.keyCode(UInt16(kVK_Space), label: "Space")],
+                    summary: "Space"
+                )
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcuts.editClip", default: "Edit Selected Clip"),
+                    binding: HotKeyBinding(keyCode: UInt16(kVK_ANSI_E), modifiers: [.command]),
+                    parts: [.modifier(.command), .keyCode(UInt16(kVK_ANSI_E), label: "E")],
+                    summary: "⌘E"
+                )
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcuts.searchHistory", default: "Search History"),
+                    binding: HotKeyBinding(keyCode: UInt16(kVK_ANSI_F), modifiers: [.command]),
+                    parts: [.modifier(.command), .keyCode(UInt16(kVK_ANSI_F), label: "F")],
+                    summary: "⌘F"
+                )
+                liveBuiltInShortcutRow(
+                    L10n.tr("settings.shortcuts.undoRemoval", default: "Undo Removal"),
+                    binding: HotKeyBinding(keyCode: UInt16(kVK_ANSI_Z), modifiers: [.command]),
+                    parts: [.modifier(.command), .keyCode(UInt16(kVK_ANSI_Z), label: "Z")],
+                    summary: "⌘Z"
+                )
+            } header: {
+                Text(L10n.tr("settings.shortcuts.inAppHeader", default: "Timeline & Menu"))
+            } footer: {
+                Text(L10n.tr("settings.shortcuts.inAppFooter", default: "Built-in shortcuts for browsing, previewing, and editing clips."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -369,15 +461,145 @@ struct SettingsView: View {
         .formStyle(.grouped)
     }
 
-    private func keycapShortcutRow(
+    private func liveBuiltInShortcutRow(
         _ title: String,
-        tokens: [InteractiveKeyToken],
+        binding: HotKeyBinding?,
+        parts: [ShortcutKeyPart],
+        isDigitRangeChord: Bool = false,
         summary: String
     ) -> some View {
         LabeledContent {
-            CompactKeyChordView(tokens: tokens, accessibilitySummary: summary)
+            LiveStaticKeyChordView(
+                parts: parts,
+                binding: binding,
+                isDigitRangeChord: isDigitRangeChord,
+                accessibilitySummary: summary
+            )
         } label: {
             Text(title)
+        }
+    }
+
+    private func shortcutActionTitle(_ action: GlobalHotKeyAction) -> String {
+        switch action {
+        case .showTimeline:
+            return L10n.tr("menu.openPaste", default: "Open Paste")
+        case .togglePasteStack:
+            return L10n.tr("stack.open", default: "Open Paste Stack")
+        case .pastePlain:
+            return L10n.tr("menu.pastePlain", default: "Paste Without Formatting")
+        }
+    }
+
+    private func shortcutDisplayString(for action: GlobalHotKeyAction) -> String {
+        settings.hotKeyBinding(for: action)
+            .displayString(layoutTranslator: HotKeyBinding.translateKeyCodeWithCurrentLayout)
+    }
+
+    private func shortcutRecorderRow(_ action: GlobalHotKeyAction, title: String) -> some View {
+        ShortcutRecorderRow(
+            title: title,
+            binding: settings.hotKeyBinding(for: action),
+            isDefault: settings.isDefaultHotKey(for: action),
+            isRecording: recordingAction == action,
+            errorMessage: shortcutErrors[action],
+            onStartRecording: {
+                recordingAction = action
+                shortcutErrors[action] = nil
+                appState.hotkeyManager?.setRecordingSuspended(true)
+            },
+            onCancelRecording: {
+                if recordingAction == action {
+                    cancelShortcutRecording()
+                }
+            },
+            onRecord: { candidate in
+                commitShortcut(candidate, for: action)
+            },
+            onReset: {
+                resetShortcut(for: action)
+            }
+        )
+    }
+
+    private func cancelShortcutRecording() {
+        guard recordingAction != nil else { return }
+        recordingAction = nil
+        appState.hotkeyManager?.setRecordingSuspended(false)
+    }
+
+    private func commitShortcut(_ candidate: HotKeyBinding, for action: GlobalHotKeyAction) {
+        recordingAction = nil
+        let result: HotKeyUpdateResult
+        if let manager = appState.hotkeyManager {
+            result = manager.updateBinding(candidate, for: action)
+            manager.setRecordingSuspended(false)
+        } else {
+            if let error = HotKeyValidator.validate(candidate, for: action, existing: settings.allHotKeyBindings) {
+                result = .validationFailed(error)
+            } else {
+                settings.setHotKeyBinding(candidate, for: action)
+                result = .updated(candidate)
+            }
+        }
+        applyHotKeyResult(result, for: action)
+    }
+
+    private func resetShortcut(for action: GlobalHotKeyAction) {
+        cancelShortcutRecording()
+        let result: HotKeyUpdateResult
+        if let manager = appState.hotkeyManager {
+            result = manager.resetBinding(for: action)
+        } else {
+            settings.resetHotKeyBinding(for: action)
+            result = .updated(action.defaultBinding)
+        }
+        applyHotKeyResult(result, for: action)
+    }
+
+    private func resetAllShortcuts() {
+        cancelShortcutRecording()
+        if let manager = appState.hotkeyManager {
+            let results = manager.resetAllBindings()
+            for (action, result) in results {
+                applyHotKeyResult(result, for: action)
+            }
+        } else {
+            settings.resetAllHotKeyBindings()
+            shortcutErrors.removeAll()
+        }
+    }
+
+    private func applyHotKeyResult(_ result: HotKeyUpdateResult, for action: GlobalHotKeyAction) {
+        switch result {
+        case .updated:
+            shortcutErrors.removeValue(forKey: action)
+        case .validationFailed(let error):
+            shortcutErrors[action] = validationErrorMessage(error)
+        case .registrationFailed(let restored):
+            let restoredText = restored.displayString(layoutTranslator: HotKeyBinding.translateKeyCodeWithCurrentLayout)
+            shortcutErrors[action] = L10n.tr(
+                "settings.shortcut.error.registerFailed",
+                default: "Couldn’t register this shortcut (it may be used by macOS or another app). Kept %@.",
+                restoredText
+            )
+        }
+    }
+
+    private func validationErrorMessage(_ error: HotKeyValidationError) -> String {
+        switch error {
+        case .missingModifier:
+            return L10n.tr("settings.shortcut.error.missingModifier", default: "Include ⌘, ⌃, or ⌥ (or use a function key F1–F20).")
+        case .unsupportedKey:
+            return L10n.tr("settings.shortcut.error.unsupportedKey", default: "That key can’t be used as a global shortcut.")
+        case .reservedSystemShortcut:
+            return L10n.tr("settings.shortcut.error.reserved", default: "That shortcut is reserved by macOS or standard editing.")
+        case .conflictsWithAction(let other):
+            return L10n.tr(
+                "settings.shortcut.error.conflict",
+                default: "Already used by “%@”. Choose a different shortcut.",
+                shortcutActionTitle(other)
+            )
         }
     }
 
@@ -559,15 +781,19 @@ struct SettingsView: View {
                 }
                 .padding(.vertical, 4)
 
-                keycapShortcutRow(
-                    L10n.tr("stack.open", default: "Open Paste Stack"),
-                    tokens: [.shift, .command, .c],
-                    summary: "⇧⌘C"
-                )
+                LabeledContent {
+                    ShortcutKeyChordDisplay(binding: settings.hotKeyBinding(for: .togglePasteStack), liveHighlight: true)
+                } label: {
+                    Text(L10n.tr("stack.open", default: "Open Paste Stack"))
+                }
             } header: {
                 Text(L10n.tr("settings.tab.stack", default: "Stack"))
             } footer: {
-                Text(L10n.tr("settings.stackFootnote", default: "⇧⌘C opens or closes Paste Stack. While the stack has items, ⌘V in any app pastes the next one (Accessibility required). Runtime controls live in the Stack panel and the ⋯ menu."))
+                Text(L10n.tr(
+                    "settings.stackFootnoteDynamic",
+                    default: "%@ opens or closes Paste Stack. While the stack has items, ⌘V in any app pastes the next one (Accessibility required). Runtime controls live in the Stack panel and the ⋯ menu.",
+                    shortcutDisplayString(for: .togglePasteStack)
+                ))
             }
 
             FoldersSettingsSectionContent(historyStore: historyStore)
@@ -677,7 +903,11 @@ struct SettingsView: View {
                         tint: .blue,
                         badge: L10n.tr("settings.guidePracticeBadge", default: "Hands-on"),
                         title: L10n.tr("settings.guidePracticeTitle", default: "Hands-On Practice"),
-                        subtitle: L10n.tr("settings.guidePracticeSubtitle", default: "Try copying, opening with ⇧⌘V, and pasting into a live practice box.")
+                        subtitle: L10n.tr(
+                            "settings.guidePracticeSubtitleDynamic",
+                            default: "Try copying, opening with %@, and pasting into a live practice box.",
+                            shortcutDisplayString(for: .showTimeline)
+                        )
                     ) {
                         OnboardingWindowController.shared.show(
                             settings: settings,

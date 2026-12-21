@@ -3,58 +3,74 @@ import Carbon
 import Foundation
 import PasteItCore
 
+enum HotKeyUpdateResult: Equatable {
+    case updated(HotKeyBinding)
+    case validationFailed(HotKeyValidationError)
+    case registrationFailed(restored: HotKeyBinding)
+}
+
 /// Registers system-wide hotkeys via Carbon, which is more reliable than
 /// `NSEvent.addGlobalMonitorForEvents` for menu-bar apps (especially unsigned
 /// debug builds launched from Terminal / Xcode).
 @MainActor
-final class HotkeyManager {
+final class HotkeyManager: ObservableObject {
+    typealias CustomRegistrar = (GlobalHotKeyAction, HotKeyBinding) -> Bool
+
+    private let settings: AppSettings
     private let showTimeline: () -> Void
     private let togglePasteStack: () -> Void
     private let pastePlain: () -> Bool
     private let editSelected: () -> Bool
+    private let customRegistrar: CustomRegistrar?
     var openSettings: (() -> Void)?
-    var onChordTriggered: (([InteractiveKeyToken]) -> Void)?
+    var onBindingTriggered: ((HotKeyBinding) -> Void)?
 
     private var eventHandler: EventHandlerRef?
-    private var hotKeyShow: EventHotKeyRef?
-    private var hotKeyStack: EventHotKeyRef?
-    private var hotKeyPastePlain: EventHotKeyRef?
+    private var hotKeyRefs: [GlobalHotKeyAction: EventHotKeyRef] = [:]
+    private var registeredActions: Set<GlobalHotKeyAction> = []
+    private(set) var activeBindings: [GlobalHotKeyAction: HotKeyBinding]
+    private(set) var isRecordingSuspended = false
+    @Published private(set) var failedActions: Set<GlobalHotKeyAction> = []
 
     private var localMonitor: Any?
-    private(set) var didRegisterShowTimelineHotKey = false
 
-    private enum HotKeyID: UInt32 {
-        case showTimeline = 1
-        case togglePasteStack = 2
-        case pastePlain = 3
+    var didRegisterShowTimelineHotKey: Bool {
+        registeredActions.contains(.showTimeline)
     }
 
     init(
+        settings: AppSettings,
         showTimeline: @escaping () -> Void,
         togglePasteStack: @escaping () -> Void,
         pastePlain: @escaping () -> Bool,
-        editSelected: @escaping () -> Bool
+        editSelected: @escaping () -> Bool,
+        customRegistrar: CustomRegistrar? = nil
     ) {
+        self.settings = settings
         self.showTimeline = showTimeline
         self.togglePasteStack = togglePasteStack
         self.pastePlain = pastePlain
         self.editSelected = editSelected
+        self.customRegistrar = customRegistrar
+        self.activeBindings = settings.allHotKeyBindings
+    }
+
+    func binding(for action: GlobalHotKeyAction) -> HotKeyBinding {
+        activeBindings[action] ?? settings.hotKeyBinding(for: action)
     }
 
     func start() {
         stop()
-        installCarbonHotKeys()
+        activeBindings = settings.allHotKeyBindings
+        if customRegistrar == nil {
+            installCarbonEventHandler()
+        }
+        registerAllActiveBindings()
         installLocalMonitor()
     }
 
     func stop() {
-        if let hotKeyShow { UnregisterEventHotKey(hotKeyShow) }
-        if let hotKeyStack { UnregisterEventHotKey(hotKeyStack) }
-        if let hotKeyPastePlain { UnregisterEventHotKey(hotKeyPastePlain) }
-        hotKeyShow = nil
-        hotKeyStack = nil
-        hotKeyPastePlain = nil
-
+        unregisterAllHotKeys()
         if let eventHandler {
             RemoveEventHandler(eventHandler)
         }
@@ -64,9 +80,94 @@ final class HotkeyManager {
             NSEvent.removeMonitor(localMonitor)
         }
         localMonitor = nil
+        isRecordingSuspended = false
+        SettingsKeycapMonitor.shared.isRecordingSuspended = false
     }
 
-    private func installCarbonHotKeys() {
+    func setRecordingSuspended(_ suspended: Bool) {
+        guard isRecordingSuspended != suspended else { return }
+        isRecordingSuspended = suspended
+        SettingsKeycapMonitor.shared.isRecordingSuspended = suspended
+        if suspended {
+            unregisterAllHotKeys()
+        } else {
+            registerAllActiveBindings()
+        }
+    }
+
+    @discardableResult
+    func updateBinding(_ newBinding: HotKeyBinding, for action: GlobalHotKeyAction) -> HotKeyUpdateResult {
+        if let validationError = HotKeyValidator.validate(newBinding, for: action, existing: activeBindings) {
+            return .validationFailed(validationError)
+        }
+        let previous = binding(for: action)
+        if newBinding == previous, (isRecordingSuspended || registeredActions.contains(action)) {
+            return .updated(newBinding)
+        }
+
+        unregisterHotKey(for: action)
+        if registerHotKey(for: action, binding: newBinding) {
+            activeBindings[action] = newBinding
+            settings.setHotKeyBinding(newBinding, for: action)
+            failedActions.remove(action)
+            if isRecordingSuspended {
+                unregisterHotKey(for: action)
+            }
+            return .updated(newBinding)
+        }
+
+        // Atomic rollback: restore previous binding in system registration and keep stored settings untouched.
+        activeBindings[action] = previous
+        if !isRecordingSuspended {
+            let restoredOK = registerHotKey(for: action, binding: previous)
+            if restoredOK {
+                failedActions.remove(action)
+            } else {
+                failedActions.insert(action)
+            }
+        }
+        return .registrationFailed(restored: previous)
+    }
+
+    @discardableResult
+    func resetBinding(for action: GlobalHotKeyAction) -> HotKeyUpdateResult {
+        updateBinding(action.defaultBinding, for: action)
+    }
+
+    @discardableResult
+    func resetAllBindings() -> [GlobalHotKeyAction: HotKeyUpdateResult] {
+        let previousAll = activeBindings
+        var results: [GlobalHotKeyAction: HotKeyUpdateResult] = [:]
+
+        // Unregister everything first so swapped defaults (e.g. ⇧⌘C ↔ ⇧⌘V) don't self-conflict.
+        unregisterAllHotKeys()
+        var nextFailed: Set<GlobalHotKeyAction> = []
+
+        for action in GlobalHotKeyAction.allCases {
+            let defaultBinding = action.defaultBinding
+            let previous = previousAll[action] ?? defaultBinding
+            if registerHotKey(for: action, binding: defaultBinding) {
+                activeBindings[action] = defaultBinding
+                settings.setHotKeyBinding(defaultBinding, for: action)
+                results[action] = .updated(defaultBinding)
+                if isRecordingSuspended {
+                    unregisterHotKey(for: action)
+                }
+            } else {
+                activeBindings[action] = previous
+                if !isRecordingSuspended, !registerHotKey(for: action, binding: previous) {
+                    nextFailed.insert(action)
+                }
+                results[action] = .registrationFailed(restored: previous)
+            }
+        }
+        failedActions = isRecordingSuspended ? [] : nextFailed
+        return results
+    }
+
+    // MARK: - Carbon Event Registration
+
+    private func installCarbonEventHandler() {
         var eventType = EventTypeSpec(
             eventClass: OSType(kEventClassKeyboard),
             eventKind: UInt32(kEventHotKeyPressed)
@@ -88,48 +189,67 @@ final class HotkeyManager {
             &eventHandler
         )
 
-        guard status == noErr else {
+        if status != noErr {
             NSLog("PasteIt: failed to install hotkey handler (\(status))")
-            return
         }
-
-        // ⇧⌘V — show timeline
-        hotKeyShow = registerHotKey(
-            id: .showTimeline,
-            keyCode: UInt32(kVK_ANSI_V),
-            modifiers: UInt32(cmdKey | shiftKey)
-        )
-        didRegisterShowTimelineHotKey = hotKeyShow != nil
-        // ⇧⌘C — toggle Paste Stack collecting
-        hotKeyStack = registerHotKey(
-            id: .togglePasteStack,
-            keyCode: UInt32(kVK_ANSI_C),
-            modifiers: UInt32(cmdKey | shiftKey)
-        )
-        // ⌃⌘V — paste current clipboard without formatting
-        hotKeyPastePlain = registerHotKey(
-            id: .pastePlain,
-            keyCode: UInt32(kVK_ANSI_V),
-            modifiers: UInt32(cmdKey | controlKey)
-        )
     }
 
-    private func registerHotKey(id: HotKeyID, keyCode: UInt32, modifiers: UInt32) -> EventHotKeyRef? {
+    private func registerAllActiveBindings() {
+        var nextFailed: Set<GlobalHotKeyAction> = []
+        for action in GlobalHotKeyAction.allCases {
+            let current = binding(for: action)
+            unregisterHotKey(for: action)
+            if !registerHotKey(for: action, binding: current) {
+                nextFailed.insert(action)
+            }
+        }
+        failedActions = nextFailed
+    }
+
+    private func registerHotKey(for action: GlobalHotKeyAction, binding: HotKeyBinding) -> Bool {
+        if let customRegistrar {
+            let ok = customRegistrar(action, binding)
+            if ok {
+                registeredActions.insert(action)
+            } else {
+                registeredActions.remove(action)
+            }
+            return ok
+        }
+
         var hotKeyRef: EventHotKeyRef?
-        let hotKeyID = EventHotKeyID(signature: fourCharCode("pasc"), id: id.rawValue)
+        let hotKeyID = EventHotKeyID(signature: fourCharCode("pasc"), id: action.carbonID)
         let status = RegisterEventHotKey(
-            keyCode,
-            modifiers,
+            UInt32(binding.keyCode),
+            binding.modifiers.carbonModifiers,
             hotKeyID,
             GetApplicationEventTarget(),
             0,
             &hotKeyRef
         )
-        if status != noErr {
-            NSLog("PasteIt: failed to register hotkey \(id.rawValue) (\(status))")
-            return nil
+        guard status == noErr, let hotKeyRef else {
+            NSLog("PasteIt: failed to register hotkey \(action.rawValue) (\(status))")
+            registeredActions.remove(action)
+            return false
         }
-        return hotKeyRef
+        hotKeyRefs[action] = hotKeyRef
+        registeredActions.insert(action)
+        return true
+    }
+
+    private func unregisterHotKey(for action: GlobalHotKeyAction) {
+        if let ref = hotKeyRefs.removeValue(forKey: action) {
+            UnregisterEventHotKey(ref)
+        }
+        registeredActions.remove(action)
+    }
+
+    private func unregisterAllHotKeys() {
+        for (_, ref) in hotKeyRefs {
+            UnregisterEventHotKey(ref)
+        }
+        hotKeyRefs.removeAll()
+        registeredActions.removeAll()
     }
 
     nonisolated private func handleCarbonEvent(_ event: EventRef) -> OSStatus {
@@ -147,23 +267,33 @@ final class HotkeyManager {
             return OSStatus(eventNotHandledErr)
         }
 
+        let rawID = hotKeyID.id
         Task { @MainActor in
-            switch HotKeyID(rawValue: hotKeyID.id) {
-            case .showTimeline:
-                self.onChordTriggered?([.shift, .command, .v])
-                self.showTimeline()
-            case .togglePasteStack:
-                self.onChordTriggered?([.shift, .command, .c])
-                self.togglePasteStack()
-            case .pastePlain:
-                self.onChordTriggered?([.control, .command, .v])
-                _ = self.pastePlain()
-            case nil:
-                break
+            guard !self.isRecordingSuspended,
+                  let action = GlobalHotKeyAction(carbonID: rawID) else {
+                return
             }
+            _ = self.dispatchAction(action)
         }
         return noErr
     }
+
+    @discardableResult
+    private func dispatchAction(_ action: GlobalHotKeyAction) -> Bool {
+        onBindingTriggered?(binding(for: action))
+        switch action {
+        case .showTimeline:
+            showTimeline()
+            return true
+        case .togglePasteStack:
+            togglePasteStack()
+            return true
+        case .pastePlain:
+            return pastePlain()
+        }
+    }
+
+    // MARK: - Local Key Monitor
 
     private func installLocalMonitor() {
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
@@ -177,52 +307,42 @@ final class HotkeyManager {
 
     @discardableResult
     private func handleLocal(_ event: NSEvent) -> Bool {
+        if isRecordingSuspended {
+            return false
+        }
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
-        guard flags.contains(.command) else { return false }
+        let candidate = HotKeyBinding(
+            keyCode: event.keyCode,
+            modifiers: HotKeyModifiers(eventModifierFlags: flags)
+        )
 
-        // ⌃⌘V — paste without formatting while Paste It is key.
-        if flags.contains(.control),
-           !flags.contains(.shift),
-           !flags.contains(.option),
-           event.keyCode == UInt16(kVK_ANSI_V) {
-            onChordTriggered?([.control, .command, .v])
-            return pastePlain()
+        // Dynamic match against configured global shortcuts while Paste It is key.
+        for action in GlobalHotKeyAction.allCases {
+            let current = binding(for: action)
+            if current == candidate {
+                return dispatchAction(action)
+            }
+        }
+
+        guard flags.contains(.command),
+              !flags.contains(.shift),
+              !flags.contains(.option),
+              !flags.contains(.control) else {
+            return false
         }
 
         // ⌘, opens the unified SettingsWindowController window while Paste It is key.
-        if !flags.contains(.shift),
-           !flags.contains(.option),
-           !flags.contains(.control),
-           event.keyCode == UInt16(kVK_ANSI_Comma),
-           let openSettings {
+        if event.keyCode == UInt16(kVK_ANSI_Comma), let openSettings {
             openSettings()
             return true
         }
 
         // ⌘E opens the editor for the currently selected clip while the panel is key.
-        if !flags.contains(.shift),
-           !flags.contains(.option),
-           !flags.contains(.control),
-           event.keyCode == UInt16(kVK_ANSI_E) {
+        if event.keyCode == UInt16(kVK_ANSI_E) {
             return editSelected()
         }
 
-        guard flags.contains(.shift), !flags.contains(.option), !flags.contains(.control) else {
-            return false
-        }
-
-        switch Int(event.keyCode) {
-        case kVK_ANSI_V:
-            onChordTriggered?([.shift, .command, .v])
-            showTimeline()
-            return true
-        case kVK_ANSI_C:
-            onChordTriggered?([.shift, .command, .c])
-            togglePasteStack()
-            return true
-        default:
-            return false
-        }
+        return false
     }
 }
 

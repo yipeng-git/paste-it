@@ -30,7 +30,7 @@ P0 protects predictable actions and user data. P1 improves task completion and r
 | 8 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07 |
 | 9 | UX-09 | P2 | Content-focused cards and a compact view | Planned | UX-06, UX-07 |
 | 10 | UX-10 | P2 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
-| 11 | UX-11 | P2 | Task-oriented settings and configurable shortcuts | Planned | UX-01 |
+| 11 | UX-11 | P2 | Task-oriented settings and configurable shortcuts | In progress (custom shortcuts implemented & verified) | UX-01 |
 | 12 | UX-12 | P2 | Visible capture state and understandable privacy controls | Planned | UX-02, UX-03 |
 
 Implement one item at a time, in the order above. Keep the status table current using Planned, In progress, Implemented — verification pending, Done, or Blocked. Mark an item Done only after its applicable acceptance checks pass. A blocked item must identify the specific missing prerequisite; continue independent work when possible.
@@ -195,7 +195,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Empty results explain the active scope and offer a useful next action.
 - [ ] Rapid typing, clearing, and tab switching preserve latest-query-wins behavior and responsiveness.
 
-**Implementation entry points:** [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [TimelineFilterButton](../../Sources/PasteIt/UI/Components/TimelineFilterButton.swift), [SearchService](../../Sources/PasteIt/Search/SearchService.swift), [AppState](../../Sources/PasteIt/App/AppState.swift).
+**Implementation entry points:** [TimelineView](../../Sources/PasteIt/UI/Timeline/TimelineView.swift), [TimelineFilterButton](../../Sources/PasteIt/UI/Components/TimelineFilterButton.swift), [SearchService](../../Sources/PasteIt/Search/SearchService.swift), [AppState](../../Sources/PasteIt/App/AppState.swift). Detailed design: [Direct type-to-search design](design-direct-search.md).
 
 ## UX-08 — Context continuity between consecutive uses
 
@@ -278,7 +278,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 - [ ] Routine settings are discoverable without opening About or interpreting polling internals.
 - [ ] Storage counts/usage are labeled accurately and agree with cleanup scope.
 
-**Implementation entry points:** [SettingsView](../../Sources/PasteIt/Settings/SettingsView.swift), [HotkeyManager](../../Sources/PasteIt/Core/HotkeyManager.swift), [AppSettings](../../Sources/PasteIt/App/AppSettings.swift), [AppRuntime](../../Sources/PasteIt/App/AppRuntime.swift).
+**Implementation entry points:** [SettingsView](../../Sources/PasteIt/Settings/SettingsView.swift), [HotkeyManager](../../Sources/PasteIt/Core/HotkeyManager.swift), [AppSettings](../../Sources/PasteIt/App/AppSettings.swift), [AppRuntime](../../Sources/PasteIt/App/AppRuntime.swift). Detailed design: [Custom global shortcuts design](design-custom-shortcuts.md).
 
 ## UX-12 — Visible capture state and understandable privacy controls
 

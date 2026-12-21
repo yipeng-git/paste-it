@@ -64,6 +64,9 @@ final class AppSettings: ObservableObject {
         PasteStackController.Direction.oldestFirst.rawValue
     @AppStorage("ignoredBundleIdentifiers") private var ignoredBundleIdentifiersRaw: String = defaultIgnoredApps.joined(separator: "\n")
     @AppStorage("ignoredPasteboardTypes") private var ignoredPasteboardTypesRaw: String = defaultIgnoredTypes.joined(separator: "\n")
+    @AppStorage(GlobalHotKeyAction.showTimeline.storageKey) private var hotKeyShowTimelineRaw: String = ""
+    @AppStorage(GlobalHotKeyAction.togglePasteStack.storageKey) private var hotKeyTogglePasteStackRaw: String = ""
+    @AppStorage(GlobalHotKeyAction.pastePlain.storageKey) private var hotKeyPastePlainRaw: String = ""
 
     /// Injectable preferences keep integration tests out of the user's defaults domain.
     init(defaults: UserDefaults = .standard) {
@@ -82,6 +85,57 @@ final class AppSettings: ObservableObject {
         _pasteStackDefaultDirectionRaw = AppStorage(wrappedValue: PasteStackController.Direction.oldestFirst.rawValue, "pasteStackDefaultDirection", store: defaults)
         _ignoredBundleIdentifiersRaw = AppStorage(wrappedValue: defaultIgnoredApps.joined(separator: "\n"), "ignoredBundleIdentifiers", store: defaults)
         _ignoredPasteboardTypesRaw = AppStorage(wrappedValue: defaultIgnoredTypes.joined(separator: "\n"), "ignoredPasteboardTypes", store: defaults)
+        _hotKeyShowTimelineRaw = AppStorage(wrappedValue: "", GlobalHotKeyAction.showTimeline.storageKey, store: defaults)
+        _hotKeyTogglePasteStackRaw = AppStorage(wrappedValue: "", GlobalHotKeyAction.togglePasteStack.storageKey, store: defaults)
+        _hotKeyPastePlainRaw = AppStorage(wrappedValue: "", GlobalHotKeyAction.pastePlain.storageKey, store: defaults)
+    }
+
+    // MARK: - Global Hotkeys
+
+    func hotKeyBinding(for action: GlobalHotKeyAction) -> HotKeyBinding {
+        let raw: String
+        switch action {
+        case .showTimeline: raw = hotKeyShowTimelineRaw
+        case .togglePasteStack: raw = hotKeyTogglePasteStackRaw
+        case .pastePlain: raw = hotKeyPastePlainRaw
+        }
+        return HotKeyBinding.decode(from: raw, fallback: action.defaultBinding)
+    }
+
+    func setHotKeyBinding(_ binding: HotKeyBinding, for action: GlobalHotKeyAction) {
+        let encoded = binding == action.defaultBinding ? "" : binding.encodeToJSON()
+        objectWillChange.send()
+        switch action {
+        case .showTimeline: hotKeyShowTimelineRaw = encoded
+        case .togglePasteStack: hotKeyTogglePasteStackRaw = encoded
+        case .pastePlain: hotKeyPastePlainRaw = encoded
+        }
+    }
+
+    var allHotKeyBindings: [GlobalHotKeyAction: HotKeyBinding] {
+        var result: [GlobalHotKeyAction: HotKeyBinding] = [:]
+        for action in GlobalHotKeyAction.allCases {
+            result[action] = hotKeyBinding(for: action)
+        }
+        return result
+    }
+
+    func isDefaultHotKey(for action: GlobalHotKeyAction) -> Bool {
+        hotKeyBinding(for: action) == action.defaultBinding
+    }
+
+    var hasCustomHotKeys: Bool {
+        GlobalHotKeyAction.allCases.contains { !isDefaultHotKey(for: $0) }
+    }
+
+    func resetHotKeyBinding(for action: GlobalHotKeyAction) {
+        setHotKeyBinding(action.defaultBinding, for: action)
+    }
+
+    func resetAllHotKeyBindings() {
+        for action in GlobalHotKeyAction.allCases {
+            setHotKeyBinding(action.defaultBinding, for: action)
+        }
     }
 
     var keepHistory: KeepHistory {

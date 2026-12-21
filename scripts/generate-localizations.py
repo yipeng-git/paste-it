@@ -1828,6 +1828,163 @@ STRINGS.update({
         "en": "Star on GitHub",
         "zh-Hans": "在 GitHub 点 Star",
         "ja": "GitHub で Star"
+    },
+    # Custom global shortcuts (UX-11 / Issue #6)
+    "settings.shortcut.pressKeys": {
+        "en": "Press shortcut…",
+        "zh-Hans": "请按下快捷键…",
+        "ja": "ショートカットを入力…"
+    },
+    "settings.shortcut.clickToRecord": {
+        "en": "Click to change shortcut",
+        "zh-Hans": "点击修改快捷键",
+        "ja": "クリックして変更"
+    },
+    "settings.shortcut.escToCancel": {
+        "en": "Press Esc to cancel",
+        "zh-Hans": "按 Esc 取消",
+        "ja": "Esc でキャンセル"
+    },
+    "settings.shortcut.resetOne": {
+        "en": "Restore default shortcut",
+        "zh-Hans": "恢复默认快捷键",
+        "ja": "デフォルトに戻す"
+    },
+    "settings.shortcut.resetAll": {
+        "en": "Restore Defaults",
+        "zh-Hans": "全部恢复默认",
+        "ja": "すべてデフォルトに戻す"
+    },
+    "settings.shortcut.error.missingModifier": {
+        "en": "Include ⌘, ⌃, or ⌥ (or use a function key F1–F20).",
+        "zh-Hans": "请包含 ⌘、⌃ 或 ⌥ 修饰键（或使用 F1–F20 功能键）。",
+        "ja": "⌘、⌃、または ⌥ を含めてください（F1〜F20 は単独で可）。"
+    },
+    "settings.shortcut.error.unsupportedKey": {
+        "en": "That key can’t be used as a global shortcut.",
+        "zh-Hans": "该按键不支持作为全局快捷键。",
+        "ja": "このキーはグローバルショートカットに使えません。"
+    },
+    "settings.shortcut.error.reserved": {
+        "en": "That shortcut is reserved by macOS or standard editing.",
+        "zh-Hans": "该快捷键为系统或通用编辑保留键，无法占用。",
+        "ja": "このショートカットは macOS または標準編集用に予約されています。"
+    },
+    "settings.shortcut.error.conflict": {
+        "en": "Already used by “%@”. Choose a different shortcut.",
+        "zh-Hans": "与“%@”冲突，请换一个快捷键。",
+        "ja": "「%@」で使用中です。別のショートカットを選んでください。"
+    },
+    "settings.shortcut.error.registerFailed": {
+        "en": "Couldn’t register this shortcut (it may be used by macOS or another app). Kept %@.",
+        "zh-Hans": "系统无法注册该快捷键（可能已被系统或其他应用占用），已保留 %@。",
+        "ja": "ショートカットを登録できませんでした（macOS または他のアプリで使用中の可能性があります）。%@ を維持します。"
+    },
+    "settings.plainTextFootnoteDynamic": {
+        "en": "%@ pastes once as plain text, then restores the original clipboard (Accessibility required to auto-paste). In the timeline, ⇧↩ pastes the selection as plain text.",
+        "zh-Hans": "%@ 会以纯文本粘贴一次，然后恢复原剪贴板（自动粘贴需要辅助功能权限）。在时间线中，⇧↩ 可将选中项粘贴为纯文本。",
+        "ja": "%@ は一度だけ書式なしでペーストし、元のクリップボードを復元します（自動ペーストにはアクセシビリティが必要です）。タイムラインでは ⇧↩ で選択項目をプレーンテキストとしてペーストできます。"
+    },
+    "settings.stackFootnoteDynamic": {
+        "en": "%@ opens or closes Paste Stack. While the stack has items, ⌘V in any app pastes the next one (Accessibility required). Runtime controls live in the Stack panel and the ⋯ menu.",
+        "zh-Hans": "%@ 可打开或关闭粘贴堆栈。当堆栈中有内容时，在任意应用中按 ⌘V 会粘贴下一项（需要辅助功能权限）。运行控制位于堆栈面板和 ⋯ 菜单中。",
+        "ja": "%@ でペーストスタックを開閉します。スタックに項目がある間は、どのアプリでも ⌘V で次の項目をペーストします（アクセシビリティが必要です）。操作はスタックパネルと ⋯ メニューにあります。"
+    },
+    "settings.guidePracticeSubtitleDynamic": {
+        "en": "Try copying, opening with %@, and pasting into a live practice box.",
+        "zh-Hans": "体验复制、用 %@ 打开时间线并粘贴到实时练习框。",
+        "ja": "コピーして %@ で開き、練習ボックスへペーストする流れを体験します。"
+    },
+    "stack.closeHelpDynamic": {
+        "en": "Close Paste Stack (%@)",
+        "zh-Hans": "关闭粘贴堆栈 (%@)",
+        "ja": "ペーストスタックを閉じる (%@)"
+    },
+    "onboarding.v2.open.subtitleDynamic": {
+        "en": "Your cursor is blinking inside the input box. Press %@ to pop up Paste It.",
+        "zh-Hans": "光标已在输入框中闪烁。按下 %@ 唤出 Paste It。",
+        "ja": "入力ボックス内でカーソルが点滅しています。%@ を押して Paste It を開いてください。"
+    },
+    "onboarding.v2.done.subtitleDynamic": {
+        "en": "Copied, opened with %@, and pasted. Paste It runs quietly in your menu bar.",
+        "zh-Hans": "已完成复制、用 %@ 唤出并粘贴。Paste It 会在菜单栏安静运行。",
+        "ja": "コピーして %@ で開き、ペーストできました。Paste It はメニューバーで静かに動作します。"
+    },
+    "onboarding.v2.open.inlinePromptDynamic": {
+        "en": "Now press %@ to open Paste It:",
+        "zh-Hans": "现在按下 %@ 打开 Paste It：",
+        "ja": "%@ を押して Paste It を開いてください："
+    },
+    "onboarding.v2.focus.inlineBeforeFocusDynamic": {
+        "en": "After clicking the input box above, press %@:",
+        "zh-Hans": "点击上方输入框后，按下 %@：",
+        "ja": "上の入力ボックスをクリックしてから、%@ を押してください："
+    },
+    "onboarding.v2.open.conflictDynamic": {
+        "en": "%@ may be used by another app.",
+        "zh-Hans": "%@ 可能已被其他应用占用。",
+        "ja": "%@ は他のアプリで使用されている可能性があります。"
+    },
+    # Dedicated Shortcuts settings tab
+    "settings.tab.shortcuts": {
+        "en": "Shortcuts",
+        "zh-Hans": "快捷键",
+        "ja": "ショートカット"
+    },
+    "settings.shortcuts.globalHeader": {
+        "en": "Global Shortcuts",
+        "zh-Hans": "全局快捷键",
+        "ja": "グローバルショートカット"
+    },
+    "settings.shortcuts.inAppHeader": {
+        "en": "Timeline & Menu",
+        "zh-Hans": "时间线与菜单",
+        "ja": "タイムラインとメニュー"
+    },
+    "settings.shortcuts.quickPaste": {
+        "en": "Paste Item 1–9",
+        "zh-Hans": "快速取用第 1–9 项",
+        "ja": "項目 1〜9 をペースト"
+    },
+    "settings.shortcuts.plainPasteSelected": {
+        "en": "Paste Selected as Plain Text",
+        "zh-Hans": "选中项粘贴为纯文本",
+        "ja": "選択項目を書式なしペースト"
+    },
+    "settings.shortcuts.quickPreview": {
+        "en": "Quick Preview",
+        "zh-Hans": "快速预览",
+        "ja": "クイックプレビュー"
+    },
+    "settings.shortcuts.editClip": {
+        "en": "Edit Selected Clip",
+        "zh-Hans": "编辑选中项",
+        "ja": "選択項目を編集"
+    },
+    "settings.shortcuts.searchHistory": {
+        "en": "Search History",
+        "zh-Hans": "搜索历史",
+        "ja": "履歴を検索"
+    },
+    "settings.shortcuts.undoRemoval": {
+        "en": "Undo Removal",
+        "zh-Hans": "撤销删除",
+        "ja": "削除を取り消す"
+    },
+    "settings.shortcut.edit": {
+        "en": "Edit",
+        "zh-Hans": "编辑",
+        "ja": "編集"
+    },
+    "settings.shortcuts.globalHint": {
+        "en": "Click Edit to record a new shortcut combination.",
+        "zh-Hans": "点击“编辑”即可录制新的快捷键组合。",
+        "ja": "「編集」をクリックして新しい組み合わせを記録します。"
+    },
+    "settings.shortcuts.inAppFooter": {
+        "en": "Built-in shortcuts for browsing, previewing, and editing clips.",
+        "zh-Hans": "用于浏览、预览和编辑剪贴内容的内置快捷键。",
+        "ja": "履歴の閲覧・プレビュー・編集に使う内蔵ショートカットです。"
     }
 })
 

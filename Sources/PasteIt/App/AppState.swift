@@ -91,6 +91,7 @@ final class AppState: ObservableObject {
     let searchService: SearchService
 
     weak var panelController: TimelinePanelController?
+    weak var hotkeyManager: HotkeyManager?
     var pasteStackController: PasteStackController?
 
     @Published private var debouncedQuery: String = ""

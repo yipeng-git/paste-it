@@ -21,6 +21,8 @@ Working guides and current product backlog maintained by project maintainers:
 
 - [`ops/roadmap.md`](ops/roadmap.md) — Active UX improvement backlog (`UX-01`–`UX-12`) and verification criteria.
 - [`ops/analytics-dashboard.md`](ops/analytics-dashboard.md) — PostHog KPI definitions, funnel rules, and insight recipes.
+- [`ops/design-custom-shortcuts.md`](ops/design-custom-shortcuts.md) — Technical design for customizable global shortcuts (UX-11 / Issue #6).
+- [`ops/design-direct-search.md`](ops/design-direct-search.md) — Technical design for IME-safe direct type-to-search and empty-result recovery (UX-07).
 
 ## 3. Frozen Archive (`docs/archive/`)
 

@@ -1438,6 +1438,130 @@ BATCH_CJK.update({
     "settings.starOnGitHub": {
         "zh-Hant": "在 GitHub 點 Star",
         "ko": "GitHub에서 Star"
+    },
+    "settings.shortcut.pressKeys": {
+        "zh-Hant": "請按下快捷鍵…",
+        "ko": "단축키를 누르세요…"
+    },
+    "settings.shortcut.clickToRecord": {
+        "zh-Hant": "點擊修改快捷鍵",
+        "ko": "클릭하여 단축키 변경"
+    },
+    "settings.shortcut.escToCancel": {
+        "zh-Hant": "按 Esc 取消",
+        "ko": "Esc 키로 취소"
+    },
+    "settings.shortcut.resetOne": {
+        "zh-Hant": "恢復預設快捷鍵",
+        "ko": "기본 단축키로 복원"
+    },
+    "settings.shortcut.resetAll": {
+        "zh-Hant": "全部恢復預設",
+        "ko": "기본값 복원"
+    },
+    "settings.shortcut.error.missingModifier": {
+        "zh-Hant": "請包含 ⌘、⌃ 或 ⌥ 修飾鍵（或使用 F1–F20 功能鍵）。",
+        "ko": "⌘, ⌃ 또는 ⌥ 보조키를 포함하세요(F1–F20 기능키는 단독 사용 가능)."
+    },
+    "settings.shortcut.error.unsupportedKey": {
+        "zh-Hant": "該按鍵不支援作為全域快捷鍵。",
+        "ko": "이 키는 전역 단축키로 사용할 수 없습니다."
+    },
+    "settings.shortcut.error.reserved": {
+        "zh-Hant": "該快捷鍵為系統或通用編輯保留鍵，無法佔用。",
+        "ko": "이 단축키는 macOS 또는 표준 편집용으로 예약되어 있습니다."
+    },
+    "settings.shortcut.error.conflict": {
+        "zh-Hant": "與「%@」衝突，請換一個快捷鍵。",
+        "ko": "‘%@’에서 이미 사용 중입니다. 다른 단축키를 선택하세요."
+    },
+    "settings.shortcut.error.registerFailed": {
+        "zh-Hant": "系統無法註冊該快捷鍵（可能已被系統或其他 App 佔用），已保留 %@。",
+        "ko": "단축키를 등록할 수 없습니다(macOS 또는 다른 앱에서 사용 중일 수 있음). %@ 유지됨."
+    },
+    "settings.plainTextFootnoteDynamic": {
+        "zh-Hant": "%@ 會以純文字貼上一次，然後恢復原剪貼簿（自動貼上需要輔助使用權限）。在時間軸中，⇧↩ 可將選取項目貼上為純文字。",
+        "ko": "%@ 는 일반 텍스트로 한 번 붙여넣은 뒤 원래 클립보드를 복원합니다(자동 붙여넣기에는 손쉬운 사용 권한 필요). 타임라인에서는 ⇧↩ 로 선택 항목을 일반 텍스트로 붙여넣습니다."
+    },
+    "settings.stackFootnoteDynamic": {
+        "zh-Hant": "%@ 可開啟或關閉貼上堆疊。當堆疊中有內容時，在任意 App 中按 ⌘V 會貼上下一項（需要輔助使用權限）。執行控制位於堆疊面板與 ⋯ 選單中。",
+        "ko": "%@ 로 붙여넣기 스택을 열거나 닫습니다. 스택에 항목이 있으면 어떤 앱에서든 ⌘V 로 다음 항목을 붙여넣습니다(손쉬운 사용 권한 필요). 실행 제어는 스택 패널과 ⋯ 메뉴에 있습니다."
+    },
+    "settings.guidePracticeSubtitleDynamic": {
+        "zh-Hant": "體驗複製、用 %@ 開啟時間軸並貼上到即時練習框。",
+        "ko": "복사하고 %@ 로 열어 연습 입력창에 붙여넣는 과정을 체험해 보세요."
+    },
+    "stack.closeHelpDynamic": {
+        "zh-Hant": "關閉貼上堆疊 (%@)",
+        "ko": "붙여넣기 스택 닫기 (%@)"
+    },
+    "onboarding.v2.open.subtitleDynamic": {
+        "zh-Hant": "游標已在輸入框中閃爍。按下 %@ 喚出 Paste It。",
+        "ko": "입력창 안에서 커서가 깜빡이고 있습니다. %@ 를 눌러 Paste It을 여세요."
+    },
+    "onboarding.v2.done.subtitleDynamic": {
+        "zh-Hant": "已完成複製、用 %@ 喚出並貼上。Paste It 會在選單列安靜執行。",
+        "ko": "복사, %@ 열기, 붙여넣기를 마쳤습니다. Paste It은 메뉴 막대에서 조용히 실행됩니다."
+    },
+    "onboarding.v2.open.inlinePromptDynamic": {
+        "zh-Hant": "現在按下 %@ 開啟 Paste It：",
+        "ko": "이제 %@ 를 눌러 Paste It을 여세요:"
+    },
+    "onboarding.v2.focus.inlineBeforeFocusDynamic": {
+        "zh-Hant": "點擊上方輸入框後，按下 %@：",
+        "ko": "위 입력창을 클릭한 뒤 %@ 를 누르세요:"
+    },
+    "onboarding.v2.open.conflictDynamic": {
+        "zh-Hant": "%@ 可能已被其他 App 佔用。",
+        "ko": "%@ 는 다른 앱에서 사용 중일 수 있습니다."
+    },
+    "settings.tab.shortcuts": {
+        "zh-Hant": "快捷鍵",
+        "ko": "단축키"
+    },
+    "settings.shortcuts.globalHeader": {
+        "zh-Hant": "全域快捷鍵",
+        "ko": "전역 단축키"
+    },
+    "settings.shortcuts.inAppHeader": {
+        "zh-Hant": "時間軸與選單",
+        "ko": "타임라인 및 메뉴"
+    },
+    "settings.shortcuts.quickPaste": {
+        "zh-Hant": "快速取用第 1–9 項",
+        "ko": "항목 1–9 붙여넣기"
+    },
+    "settings.shortcuts.plainPasteSelected": {
+        "zh-Hant": "選取項目貼上為純文字",
+        "ko": "선택 항목을 일반 텍스트로 붙여넣기"
+    },
+    "settings.shortcuts.quickPreview": {
+        "zh-Hant": "快速預覽",
+        "ko": "빠른 미리 보기"
+    },
+    "settings.shortcuts.editClip": {
+        "zh-Hant": "編輯選取項目",
+        "ko": "선택 항목 편집"
+    },
+    "settings.shortcuts.searchHistory": {
+        "zh-Hant": "搜尋歷史",
+        "ko": "기록 검색"
+    },
+    "settings.shortcuts.undoRemoval": {
+        "zh-Hant": "復原刪除",
+        "ko": "삭제 실행 취소"
+    },
+    "settings.shortcut.edit": {
+        "zh-Hant": "編輯",
+        "ko": "편집"
+    },
+    "settings.shortcuts.globalHint": {
+        "zh-Hant": "點擊「編輯」即可錄製新的快捷鍵組合。",
+        "ko": "편집을 클릭하여 새 단축키 조합을 기록합니다."
+    },
+    "settings.shortcuts.inAppFooter": {
+        "zh-Hant": "用於瀏覽、預覽和編輯剪貼內容的內建快捷鍵。",
+        "ko": "클립을 탐색, 미리 보기 및 편집하는 기본 단축키입니다."
     }
 })
 

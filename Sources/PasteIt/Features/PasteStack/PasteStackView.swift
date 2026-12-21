@@ -65,7 +65,7 @@ struct PasteStackView: View {
                 }
                 .buttonStyle(.plain)
                 .pasteItControlGlass()
-                .help(L10n.tr("stack.closeHelp", default: "Close Paste Stack (⇧⌘C)"))
+                .help(L10n.tr("stack.closeHelpDynamic", default: "Close Paste Stack (%@)", stack.toggleShortcutDisplay))
             }
 
             HStack(spacing: 8) {

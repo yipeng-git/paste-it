@@ -67,6 +67,11 @@ final class PasteStackController: ObservableObject {
     private var lastYieldedRemoteChangeCount: Int?
     private var isPassingRemoteCommandV = false
 
+    var toggleShortcutDisplay: String {
+        settings.hotKeyBinding(for: .togglePasteStack)
+            .displayString(layoutTranslator: HotKeyBinding.translateKeyCodeWithCurrentLayout)
+    }
+
     init(
         pasteController: PasteController,
         settings: AppSettings,

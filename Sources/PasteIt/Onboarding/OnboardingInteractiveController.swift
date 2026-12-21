@@ -78,6 +78,19 @@ final class OnboardingInteractiveController: ObservableObject {
         !isStopped && state.phase == .pickAndPaste
     }
 
+    var showTimelineShortcutDisplay: String {
+        settings.hotKeyBinding(for: .showTimeline)
+            .displayString(layoutTranslator: HotKeyBinding.translateKeyCodeWithCurrentLayout)
+    }
+
+    var showTimelineShortcutBinding: HotKeyBinding {
+        settings.hotKeyBinding(for: .showTimeline)
+    }
+
+    var isDefaultShowTimelineShortcut: Bool {
+        settings.isDefaultHotKey(for: .showTimeline)
+    }
+
     var analyticsMetadata: [String: Any] {
         state.analyticsMetadata(selectedModeRaw: settings.timelinePrimaryAction.rawValue)
     }
