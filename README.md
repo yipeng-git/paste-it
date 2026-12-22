@@ -96,7 +96,7 @@ swift run PasteIt
 ./scripts/run-app.sh
 ```
 
-Requires Xcode / Swift 6.2. Packaging and signing: [`docs/mac-packaging.md`](docs/mac-packaging.md). Updates plumbing: [`docs/mac-updates.md`](docs/mac-updates.md).
+Requires Xcode / Swift 6.2. Documentation index: [`docs/README.md`](docs/README.md). Packaging and signing: [`docs/mac-packaging.md`](docs/mac-packaging.md). Updates plumbing: [`docs/mac-updates.md`](docs/mac-updates.md).
 
 ## License
 

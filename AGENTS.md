@@ -19,7 +19,7 @@
 | `Sources/PasteIt/Settings/`、`Onboarding/` | 设置与引导界面 |
 | `Sources/PasteIt/AgentAPI/`、`Analytics/` | 本地 MCP 服务、匿名统计 |
 | `Sources/PasteItCore/`、`Tests/PasteItTests/` | 可独立测试的类型解析、文本处理、分类、本地化辅助及测试 |
-| `Resources/`、`scripts/`、`docs/` | 资源、生成与打包脚本、专题文档 |
+| `Resources/`、`scripts/`、`docs/`、`server.json` | 多语言资源、生成与打包脚本、专题文档、官方 MCP Registry 清单 |
 
 表中 `Storage/` 等缩写路径与同一行的完整路径具有相同父目录。
 
@@ -57,11 +57,19 @@
 
 ## 文档分层与维护
 
-- 目录索引见 [`docs/README.md`](docs/README.md)，分三层维护：
-  - `docs/` 根目录只放与 `main` 实时同步的常青文档与对外契约（`mcp.md`、`analytics.md`、`mac-packaging.md`、`mac-updates.md`、`appcast.xml`、`screenshots/paste-it-history-panel.png`），**不要移动或重命名这些外部引用路径**。
-  - `docs/ops/` 存放内部看板与活跃路线图（[`roadmap.md`](docs/ops/roadmap.md)、[`analytics-dashboard.md`](docs/ops/analytics-dashboard.md)）。
-  - `docs/archive/YYYY-MM-*.md` 存放冻结的历史调研与阶段验收记录；归档后只读不改，除追溯历史决策外无需读取或回填状态。
-- 实施草稿、临时验收截图（PNG）和市场宣传策划不提交进 `docs/`（社媒/推广类文档维护在本地 Obsidian 知识库）。
+目录索引见 [`docs/README.md`](docs/README.md)，按生命周期分三层维护，**按当前任务渐进读取对应单一真相源，默认跳过 `docs/archive/`**：
+
+| 任务场景 | 唯一读取 / 同步文档 |
+| --- | --- |
+| 当前 UX 改造进度、下一步待做项与验收标准 | [`docs/ops/roadmap.md`](docs/ops/roadmap.md)（先看顶部快照与交付顺序表） |
+| 专项交互技术设计（自定义全局热键 / 直接打字搜索） | [`docs/ops/design-custom-shortcuts.md`](docs/ops/design-custom-shortcuts.md) · [`docs/ops/design-direct-search.md`](docs/ops/design-direct-search.md) |
+| 匿名统计事件契约与 PostHog 看板口径 | [`docs/analytics.md`](docs/analytics.md)（对外公开契约） · [`docs/ops/analytics-dashboard.md`](docs/ops/analytics-dashboard.md) |
+| 本地只读 MCP 工具契约与 Registry 元数据 | [`docs/mcp.md`](docs/mcp.md) · 根目录 [`server.json`](server.json) |
+| Developer ID 签名打包、Sparkle 更新流与正式发版 | [`docs/mac-packaging.md`](docs/mac-packaging.md) · [`docs/mac-updates.md`](docs/mac-updates.md) |
+
+- **锁定外部路径**：`docs/` 根目录下的 `mcp.md`、`analytics.md`、`mac-packaging.md`、`mac-updates.md`、`appcast.xml`、`screenshots/paste-it-history-panel*.png` 被应用内设置、Sparkle `SUFeedURL`、官网 `/privacy` 与十语 `README` 直接引用，**不要移动或重命名**。
+- **历史归档只读**：`docs/archive/YYYY-MM-*.md` 存放冻结的历史调研与阶段验收记录，除追溯历史决策外无需读取或回填新状态。
+- **仅限代码与技术文档**：本仓库仅维护客户端代码、测试、打包脚本与技术契约文档；不向仓库提交实施草稿、临时验收截图（PNG）或非代码运营/宣传材料。
 
 ## 按改动范围验证
 

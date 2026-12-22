@@ -1,9 +1,19 @@
 # Product experience improvement roadmap
 
 Created: September 8, 2026
-Updated: December 21, 2026
+Updated: December 22, 2026
 
-Status: UX-01–UX-03 and UX-10 are implemented (live interaction verification pending); UX-11 custom shortcuts are implemented & verified (settings grouping remaining). Reprioritized on December 21, 2026 using live anonymous PostHog product telemetry: added UX-13 (P0) for update download reliability and empty-open/edit diagnostics, elevated UX-07 and UX-05 to P0, kept UX-08 as P1, downgraded UX-04 to P1, and deferred UX-06 to P2.
+## Current snapshot & next actions
+
+- **Implemented on `main` (Developer ID local-verify installed, awaiting live interaction check / `0.2.14` release):**
+  - `UX-13` (P0): Sparkle offline deferral + appcast vs. archive error separation + `panel_closed` / `session_summary` diagnostic metadata.
+  - `UX-07` (P0): Direct type-to-search from browsing state, unified Type/Date/Source-App filter chips, OCR match excerpts on image cards, and scope-aware empty recovery (`10` languages).
+  - `UX-01`–`UX-03` (P0) & `UX-10` (P1): Primary action alignment, Accessibility recovery, scoped removal + 3s Liquid Glass Undo toast, and hands-on onboarding loop.
+  - `UX-11` (P1, partial): Configurable global shortcuts implemented & verified (Settings task grouping / storage scope summary remaining).
+- **Immediate next steps (in priority order):**
+  1. Complete live signed-app manual verification on `main` (especially `UX-07` English + CJK IME direct typing & paste focus restoration, plus remaining `UX-01`–`UX-03` live checks) and ship **`0.2.14`** so `UX-13` telemetry & custom shortcuts reach production users.
+  2. Implement **`UX-05` (P0 — Discoverable and recoverable Paste Stack sessions)**: empty-queue collection guidance, obvious post-capture `⌘V` cue, and non-destructive collapse/pause vs. explicit clear.
+  3. Size **`UX-08` (P1 — 60s context continuity)** and **`UX-04` (P1 — draft editing guardrails)** once `0.2.14` `UX-13` diagnostic telemetry ingests.
 
 ## Purpose and evidence
 
