@@ -1,18 +1,18 @@
 # Product experience improvement roadmap
 
 Created: September 8, 2026
-Updated: December 22, 2026
+Updated: December 26, 2026
 
 ## Current snapshot & next actions
 
-- **Implemented on `main` (Developer ID local-verify installed, awaiting live interaction check / `0.2.14` release):**
-  - `UX-13` (P0): Sparkle offline deferral + appcast vs. archive error separation + `panel_closed` / `session_summary` diagnostic metadata.
-  - `UX-07` (P0): Direct type-to-search from browsing state, unified Type/Date/Source-App filter chips, OCR match excerpts on image cards, and scope-aware empty recovery (`10` languages).
-  - `UX-01`–`UX-03` (P0) & `UX-10` (P1): Primary action alignment, Accessibility recovery, scoped removal + 3s Liquid Glass Undo toast, and hands-on onboarding loop.
-  - `UX-11` (P1, partial): Configurable global shortcuts implemented & verified (Settings task grouping / storage scope summary remaining).
+- **Shipped in `0.2.14` (build `16`) / implemented on `main`:**
+  - `UX-07` (P0 — Done): Direct type-to-search from browsing state (English + CJK IME live-verified), unified Type/Date/Source-App filter chips, OCR match excerpts on image cards, and scope-aware empty recovery (`10` languages).
+  - `UX-13` (P0 — shipped, awaiting live PostHog telemetry confirmation): Sparkle offline deferral + appcast vs. archive error separation + `panel_closed` / `session_summary` diagnostic metadata.
+  - `UX-11` (P1, partial — shipped): Configurable global shortcuts and dedicated Shortcuts tab implemented & verified (Settings task grouping / storage scope summary remaining).
+  - `UX-01`–`UX-03` (P0) & `UX-10` (P1): Primary action alignment, Accessibility recovery, scoped removal + 3s Liquid Glass Undo toast, and hands-on onboarding loop (manual live interaction checkboxes remaining).
 - **Immediate next steps (in priority order):**
-  1. Complete live signed-app manual verification on `main` (especially `UX-07` English + CJK IME direct typing & paste focus restoration, plus remaining `UX-01`–`UX-03` live checks) and ship **`0.2.14`** so `UX-13` telemetry & custom shortcuts reach production users.
-  2. Implement **`UX-05` (P0 — Discoverable and recoverable Paste Stack sessions)**: empty-queue collection guidance, obvious post-capture `⌘V` cue, and non-destructive collapse/pause vs. explicit clear.
+  1. Implement **`UX-05` (P0 — Discoverable and recoverable Paste Stack sessions)**: empty-queue collection guidance, obvious post-capture `⌘V` cue, and non-destructive collapse/pause vs. explicit clear.
+  2. Verify live `0.2.14` `UX-13` diagnostic telemetry in PostHog and complete remaining `UX-01`–`UX-03` live interaction checks.
   3. Size **`UX-08` (P1 — 60s context continuity)** and **`UX-04` (P1 — draft editing guardrails)** once `0.2.14` `UX-13` diagnostic telemetry ingests.
 
 ## Purpose and evidence
@@ -45,7 +45,7 @@ P0 protects reliable delivery, high-impact core journeys, predictable actions, a
 | 4 | UX-10 | P1 | First successful reuse as the onboarding goal | Implemented — verification pending | UX-01, UX-02 |
 | 5 | UX-11 | P1 | Task-oriented settings and configurable shortcuts | In progress (custom shortcuts implemented & verified; settings grouping remaining) | UX-01 |
 | 6 | UX-13 | P0 | Update download reliability and empty-open/edit diagnostics | Implemented — verification pending | — |
-| 7 | UX-07 | P0 | Discoverable search and understandable results | Implemented — verification pending | UX-01 |
+| 7 | UX-07 | P0 | Discoverable search and understandable results | Done | UX-01 |
 | 8 | UX-05 | P0 | Discoverable and recoverable Paste Stack sessions | Planned | UX-02 |
 | 9 | UX-08 | P1 | Context continuity between consecutive uses | Planned | UX-07, UX-13 |
 | 10 | UX-04 | P1 | Predictable editing and preservation of originals | Planned | UX-01, UX-13 |
@@ -220,7 +220,7 @@ Implement one item at a time, in the order above. Keep the status table current 
 
 **Acceptance criteria.**
 
-- [ ] Direct typing works with English and Chinese/Japanese input methods without consuming composition keystrokes. (Unit-tested key routing & native `NSTextField` forwarding; live CJK IME verification pending.)
+- [x] Direct typing works with English and Chinese/Japanese input methods without consuming composition keystrokes. (Unit-tested key routing & native `NSTextField` forwarding; live-verified on signed build, Dec 26, 2026.)
 - [x] Source, date, and type controls combine consistently with text and supported operators. (Verified in `DirectSearchTests` and `TimelineStateTests`.)
 - [x] An OCR-only hit includes an understandable excerpt without opening every image. (Verified in `DirectSearchTests` and `ClipCardView` OCR excerpt overlay.)
 - [x] Empty results explain the active scope and offer a useful next action. (Verified in `DirectSearchTests`, `TimelineView`, and `TimelineStateTests`.)
@@ -462,4 +462,4 @@ Implemented direct type-to-search, unified Type/Date/Source-App filters with rem
   - Note: default parallel `swift test` hit a pre-existing temp-bundle race between `ModuleResourceBundleTests` and `LocalizationBundleTests`.
 - `swift build`: passed cleanly with zero errors.
 - Packaged Developer ID signed arm64 local-verify build and installed to `/Applications/Paste It.app`.
-- Pending live checks: real English + Chinese/Japanese IME composition from browsing state, Return / ⇧Return paste focus restoration, filter chips visual layout across light/dark appearances and long translations.
+- Live verification: user completed live signed-app interaction checks on December 26, 2026 prior to the `0.2.14` release; `UX-07` marked **Done**.
